@@ -7,16 +7,13 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { webglAvailable } from './three/core/quality';
 import { TopBar } from './ui/TopBar';
-import { Warehousing } from './ui/Warehousing';
 import { Hero } from './ui/Hero';
 import { Journey } from './ui/Journey';
-import { Services, How, Industries } from './ui/Lists';
 import { Network } from './ui/Network';
 import { Closing } from './ui/Closing';
 import { Contact } from './ui/Contact';
 import { Footer } from './ui/Footer';
-import { Challenge, Solutions, Why, Brands, Faq } from './ui/Sections';
-import { Inventory } from './ui/Inventory';
+import { Challenge, SolutionsOverview, Brands } from './ui/Sections';
 import { bindInPageLinks } from './ui/scroll';
 
 // The shared React Three Fiber canvas.
@@ -40,16 +37,9 @@ export function App() {
       <main id="main" tabIndex={-1}>
         <Hero webgl={webgl && !r3fLost} />
         <Challenge />
-        <Warehousing />
         <Journey />
-        <Solutions />
-        <Services />
-        <How />
-        <Why />
-        <Industries />
+        <SolutionsOverview />
         <Brands />
-        <Faq />
-        <Inventory />
         <Network />
         <Closing />
         <Contact />

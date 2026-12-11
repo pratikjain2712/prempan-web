@@ -5,8 +5,6 @@ import { NAV } from './TopBar';
 
 const FOOT_NAV = [
   ...NAV,
-  { href: '#industries', label: 'Industries' },
-  { href: '#how', label: 'How it works' },
   { href: '#contact', label: 'Contact' },
 ];
 

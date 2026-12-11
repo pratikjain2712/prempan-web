@@ -4,7 +4,7 @@
  * All copy comes from src/content.ts. No 3D here; no scroll animation.
  */
 import { lazy, Suspense, useRef, useState, type KeyboardEvent } from 'react';
-import { BRANDS, CHALLENGE, FAQ, SOLUTION, SOLUTIONS, SOLUTIONS_TITLE, VISIBILITY, WHY } from '../content';
+import { BRANDS, CHALLENGE, FAQ, SERVICES_ALSO, SOLUTION, SOLUTIONS, SOLUTIONS_TITLE, VISIBILITY, WHY } from '../content';
 import { HeroObjectScene } from '../three/core/HeroObjectScene';
 import { MODELS_CAMERA } from '../three/scenes/models/camera';
 import { useSectionProgress } from '../three/core/scroll';
@@ -259,6 +259,33 @@ export function Why() {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/*
+ * Homepage overview of the four business models: one row each, no 3D and no
+ * pinned scroll. The full business-model scene (Solutions) moves to the
+ * service pages.
+ */
+export function SolutionsOverview() {
+  return (
+    <section id="solutions" className="sec solo" aria-labelledby="solo-t">
+      <div className="sec-head">
+        <h2 id="solo-t">{SOLUTIONS_TITLE}</h2>
+      </div>
+      <ul className="solo-list">
+        {SOLUTIONS.map((m) => (
+          <li key={m.id}>
+            <h3>{m.tab}</h3>
+            <div>
+              <p className="solo-msg">{m.message}</p>
+              <p>{m.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="solo-also">{SERVICES_ALSO}</p>
     </section>
   );
 }

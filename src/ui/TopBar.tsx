@@ -4,10 +4,9 @@ import { onScrollFrame } from './scroll';
 
 export const NAV = [
   { href: '#solutions', label: 'Solutions' },
-  { href: '#services', label: 'Services' },
   { href: '#journey', label: 'How we work' },
+  { href: '#brands', label: 'Brands' },
   { href: '#network', label: 'Network' },
-  { href: '#faq', label: 'FAQ' },
 ];
 
 export function TopBar() {

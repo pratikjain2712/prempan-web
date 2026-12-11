@@ -90,7 +90,7 @@ export const SERVICES = [
   { name: 'Inventory management', text: 'Every location recorded as stock moves in and out.' },
   { name: 'Reverse logistics', text: 'Returns received, checked, restocked or written off.' },
   { name: 'Value-added services', text: 'Kitting, relabelling, bundling and quality checks.' },
-  { name: 'Quick commerce fulfilment', text: 'PO-ready stock dispatched to dark store warehouses on slot.' },
+  { name: 'Quick commerce fulfilment', text: 'PO-ready stock dispatched to the booked appointment.' },
   { name: 'C&F agent services', text: 'Receiving, billing and dispatch to your distributors.' },
 ] as const;
 
@@ -146,6 +146,10 @@ export const SOLUTION = {
 
 /** Ways a brand sells; each is a tab. */
 export const SOLUTIONS_TITLE = 'Solutions for every way you sell';
+
+/** One line under the homepage overview naming the services around the four models. */
+export const SERVICES_ALSO =
+  'Around all four: warehousing, transport and distribution, returns, value-added services and stock visibility for your team.';
 
 /** Business models (v3 Prompt 5). No delivery-time or platform-partnership claims. */
 export const SOLUTIONS = [
