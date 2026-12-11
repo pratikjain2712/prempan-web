@@ -21,14 +21,12 @@ export interface City {
 }
 
 /**
- * PLACEHOLDER. Pune is PREMPAN's published head office (prempan.com). The
- * other cities are Godamwale's listed warehouse cities, used at the client's
- * request until PREMPAN sends its confirmed list. While CITIES_ARE_PLACEHOLDER
- * is true the page shows a visible notice that these are not confirmed
- * PREMPAN locations. Replace the entries and set it to false when the real
- * list arrives.
+ * Confirmed by the client (December 2026): PREMPAN operates across these
+ * cities. Pune is the head office. Whether each other city has a PREMPAN
+ * warehouse or is served by transport is not yet confirmed, so the page shows
+ * only the city and state, never "warehouse".
  */
-export const CITIES_ARE_PLACEHOLDER = true;
+export const CITIES_ARE_PLACEHOLDER = false;
 
 export const CITIES: City[] = [
   { name: 'Pune', state: 'Maharashtra', lon: 73.8567, lat: 18.5204, kind: 'hq', note: 'Head office' },
