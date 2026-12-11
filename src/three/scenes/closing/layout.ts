@@ -54,8 +54,8 @@ export const TRUCK = {
 
 /** The signature carton's way: onto the track near the camera, the hero mark, into the truck. */
 export const CARTON_PATH = {
-  /** Enters along the track from here (just out of frame). */
-  enter: 5.6,
+  /** Waits on the track here at the start (in the opening view), then rolls to the hero mark. */
+  enter: 4.1,
   /** Hero mark under the lamp. */
   hero: 2.15,
   /**
@@ -93,6 +93,23 @@ export const DOCK_POLE = { x: -2.5, z: 2.75 };
 export const LAMP_AXIS: V3 = [-0.12, -1, -0.12];
 /** Light inside the cargo box (lamp 1), truck-local. */
 export const CARGO_LAMP_LOCAL: V3 = [0, 2.95, -2.0];
+
+/**
+ * Dock floodlight (an LED flood on a mast on the truck's livery side, +x,
+ * toward the camera), a cool fill from the camera side and a cool rim from
+ * the sky behind: they keep the truck body, livery and carton readable.
+ */
+export const FLOOD = {
+  pos: [7.5, 6.5, -0.5] as V3,
+  col: '#ffe6c8',
+  i: 1.4,
+  fillDir: [0.35, 0.5, 1] as V3,
+  fillCol: '#7f95bd',
+  fillI: 0.3,
+  rimDir: [-0.5, 0.45, -1] as V3,
+  rimCol: '#86a6e0',
+  rimI: 0.8,
+};
 
 /** Street lamps along the road (pole base x, z; head height). */
 export const STREET = [

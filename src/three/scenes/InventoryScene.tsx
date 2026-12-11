@@ -39,7 +39,7 @@ import { SignatureCarton } from '../objects/SignatureCarton';
 import { BarcodeScanner, poseScanner } from '../objects/BarcodeScanner';
 import { PANELS, PANEL_BEATS } from './inventory/demo';
 import { ARCH_Z, CARTON_PATH, CLUSTER, LABEL, MAP, PANEL, SLOTS } from './inventory/layout';
-import { inventoryPose } from './inventory/camera';
+import { inventoryPose, invLandWeight } from './inventory/camera';
 import { invState, CROSS_AT } from './inventory/timeline';
 import { createAtlas, panelGeometry, panelMaterial } from './inventory/panels';
 import { buildBackdrop, buildFloor, buildMap, buildReader, buildThreads } from './inventory/set';
@@ -52,6 +52,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const _p = new THREE.Vector3();
 const _t = new THREE.Vector3();
 const _q = new THREE.Quaternion();
+const _q2 = new THREE.Quaternion();
 const _e = new THREE.Euler();
 const _v = new THREE.Vector3();
 const _x = new THREE.Vector3();
@@ -159,7 +160,10 @@ export default function InventoryScene({ focus = -1 }: { focus?: number }) {
 
   useFrame((state, dt) => {
     if (state.scene.fog) state.scene.fog = null;
-    for (const r of rig.current) r.light.intensity = r.base * r.k;
+    // phones (the small split view) and low quality get more light: 0 desktop .. 1 phones
+    const lift = Math.max(QUALITY === 'low' ? 1 : 0.25, 1 - invLandWeight(state.size.width / Math.max(1, state.size.height)));
+    for (const r of rig.current) r.light.intensity = r.base * r.k * (1 + 1.3 * lift);
+    (state.scene as THREE.Scene & { environmentIntensity?: number }).environmentIntensity = 0.15 + 0.25 * lift;
     // reduced motion: a still pose; a panel chosen on the page is framed directly
     const f = focusRef.current;
     let p = progress.current;
@@ -215,9 +219,9 @@ export default function InventoryScene({ focus = -1 }: { focus?: number }) {
     rd.material.uniforms.uDone.value = S.done * (1 - S.threads * 0.6);
 
     // lights
-    if (scanLight.current) scanLight.current.intensity = 1.2 * S.glow + 0.8 * S.sweepI;
+    if (scanLight.current) scanLight.current.intensity = (1.2 * S.glow + 0.8 * S.sweepI) * (1 + 0.6 * lift);
     if (key.current) {
-      key.current.intensity = (QUALITY === 'high' ? 15 : 9) * (1 - S.cartonExit);
+      key.current.intensity = (QUALITY === 'high' ? 15 : 9) * (1 + 1.1 * lift) * (1 - S.cartonExit);
       key.current.target.updateMatrixWorld();
     }
 
@@ -247,7 +251,7 @@ export default function InventoryScene({ focus = -1 }: { focus?: number }) {
       }
       m.position.copy(_p);
       _q.copy(slotQ[i]);
-      if (tr < 1) _q.slerp(_q.clone().setFromEuler(_e.set(-0.5, slot.yaw * 0.4, 0)), (1 - tr) * 0.8);
+      if (tr < 1) _q.slerp(_q2.setFromEuler(_e.set(-0.5, slot.yaw * 0.4, 0)), (1 - tr) * 0.8);
       if (st > 0) _q.slerp(flatQ[i], st);
       m.quaternion.copy(_q);
       const sc = 0.35 + 0.65 * Math.pow(tr, 0.8);
@@ -259,7 +263,8 @@ export default function InventoryScene({ focus = -1 }: { focus?: number }) {
       u.uFocus.value = fe[i];
       // during the tour the panels out of focus step back a little
       const touring = S.active >= 0 || focusRef.current >= 0;
-      u.uDim.value = touring ? 0.35 + 0.65 * fe[i] : 1;
+      u.uDim.value = touring ? 0.35 + 0.2 * lift + (0.65 - 0.2 * lift) * fe[i] : 1;
+      u.uLift.value = lift;
       u.uDissolve.value = ps.dissolve;
       u.uOpacity.value = (touring ? 0.72 + 0.28 * fe[i] : 1) * (1 - Math.max(0, ps.dissolve - 0.9) * 10);
       u.uTime.value = t;

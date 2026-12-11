@@ -1,10 +1,11 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { NETWORK } from '../content';
 import { CITIES, CITIES_ARE_PLACEHOLDER, NETWORK_IS_CONCEPTUAL, type CityKind } from '../cities';
 import { HeroObjectScene } from '../three/core/HeroObjectScene';
 import { useSectionProgress } from '../three/core/scroll';
 import { REDUCED } from '../three/core/quality';
 import { NETWORK_CAMERA } from '../three/scenes/network/camera';
+import { useNearFrame } from './useNearFrame';
 
 const NetworkScene = lazy(() => import('../three/scenes/NetworkScene'));
 
@@ -28,16 +29,18 @@ export function Network() {
   const [revealed, setRevealed] = useState(REDUCED);
 
   // The location list fades in once the pins have landed on the map.
-  useEffect(() => {
-    if (REDUCED) return;
-    let raf = 0;
-    const tick = () => {
-      setRevealed(progress.current > 0.45);
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [progress]);
+  const wasRevealed = useRef(REDUCED);
+  useNearFrame(
+    sec,
+    () => {
+      const r = progress.current > 0.45;
+      if (r === wasRevealed.current) return;
+      wasRevealed.current = r;
+      setRevealed(r);
+    },
+    [progress],
+    !REDUCED,
+  );
 
   return (
     <section id="network" className="net3" ref={sec} aria-labelledby="network-t">
@@ -110,7 +113,7 @@ export function Network() {
       <p className="net3-credit">
         Map boundary:{' '}
         <a href="https://github.com/datameet/maps" target="_blank" rel="noopener noreferrer">
-          DataMeet India (CC BY 4.0)
+          DataMeet India (CC BY 4.0)<span className="sr-only"> (opens in a new tab)</span>
         </a>
       </p>
     </section>

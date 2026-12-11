@@ -526,7 +526,11 @@ void main(){
   // a lamp in the roof two metres in: hot core there, falling off to the walls and the far end
   float core = exp(-pow((vL.z - (${(TRUCK.rear + 1.6).toFixed(3)})) / 1.8, 2.0)) * (0.7 + 0.3 * hgt);
   float g = 0.5 + 0.42 * core - 0.16 * across * across - 0.12 * depth;
-  gl_FragColor = vec4(mix(uNight, heat(g), clamp(uI, 0.0, 1.0)), 1.0);
+  // a lit interior, not a flat orange: warm white near the lamp, ribbed walls
+  vec3 lit = mix(heat(g + 0.06), vec3(1.0, 0.86, 0.68) * (0.55 + 0.45 * core), 0.32);
+  float rib = 0.9 + 0.1 * smoothstep(0.35, 0.5, abs(fract(vL.z * 2.6) - 0.5)) * step(0.5, across);
+  float floorShade = mix(0.78, 1.0, smoothstep(0.0, 0.06, hgt));
+  gl_FragColor = vec4(mix(uNight, lit * rib * floorShade, clamp(uI, 0.0, 1.0)), 1.0);
 }`,
     side: THREE.BackSide,
     toneMapped: false,

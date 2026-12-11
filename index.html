@@ -4,14 +4,192 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PREMPAN: warehousing and logistics in India</title>
-    <meta name="claude:search" content="Homepage for PREMPAN, an Indian warehousing and logistics company. Visitors scroll through a cinematic night-time godown: a roller shutter opens, one carton is received, scanned, stored, packed and dispatched, then an India map of cities served. Ends with an enquiry form." />
+    <meta name="claude:search" content="Homepage for PREMPAN, an Indian warehousing and logistics company. A roller shutter page loader rolls up onto the lit godown: the signature PREMPAN carton on a roller conveyor. Visitors scroll as one carton is received, scanned, stored, packed and dispatched, then an India map of cities served. Ends with an enquiry form." />
     <meta name="description" content="PREMPAN runs warehousing, fulfilment and transport for brands across India: storage, B2B and B2C fulfilment, distribution and last-mile delivery." />
     <meta name="theme-color" content="#080D18" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+    <!--
+      Page loader: an industrial roller shutter in plain HTML/CSS, so it shows
+      before any script loads. It rolls up once the fonts are in and the hero
+      has drawn (the page calls prempanLoader.ready('scene')), after 4 s at
+      most, or on any scroll, tap or key. Once per session
+      (sessionStorage 'prempan-intro-seen'). aria-hidden; the page is in the
+      DOM underneath and focus is never trapped.
+    -->
+    <style>
+      html, body { background: #080d18; }
+      #ld {
+        --p: 0;
+        --s: clamp(30px, 4.4vw, 58px);
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        overflow: hidden;
+        font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #ld.ld-open { pointer-events: none; }
+      .ld-door {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(4, 7, 13, 0.55), rgba(4, 7, 13, 0) 9%, rgba(150, 180, 225, 0.05) 32%, rgba(4, 7, 13, 0) 52%, rgba(255, 170, 90, 0.035) 78%, rgba(4, 7, 13, 0) 91%, rgba(4, 7, 13, 0.55)),
+          linear-gradient(180deg, rgba(4, 7, 13, 0.5), rgba(4, 7, 13, 0) 30%),
+          repeating-linear-gradient(180deg,
+            #2b3c55 0, #1b293d 1.5px, #131f31 3px,
+            #111b2a calc(var(--s) * 0.42), #1b2a40 calc(var(--s) * 0.49), #0c1421 calc(var(--s) * 0.53),
+            #0f1826 calc(var(--s) * 0.6), #0b121e calc(var(--s) - 4px), #05080f calc(var(--s) - 1.5px), #2b3c55 var(--s));
+        transition: transform 1.15s cubic-bezier(0.7, 0, 0.22, 1);
+        will-change: transform;
+      }
+      /* warm light spilling out under the rising door */
+      .ld-door::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        height: 38vh;
+        background: linear-gradient(180deg, rgba(255, 196, 130, 0.7), rgba(255, 122, 26, 0.22) 9%, rgba(255, 122, 26, 0.06) 40%, rgba(255, 122, 26, 0));
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+      .ld-rail {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: calc(var(--s) * 0.9);
+        background: linear-gradient(180deg, #33465f 0, #1c2a3e 2px, #172335 45%, #0f1826 calc(100% - 7px), #030508 calc(100% - 6px), #030508);
+        box-shadow: 0 -6px 14px rgba(0, 0, 0, 0.45);
+      }
+      /* the light under the door warms the lowest slats */
+      .ld-rail::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 34vh;
+        background: radial-gradient(60% 100% at 50% 100%, rgba(255, 122, 26, 0.26), rgba(255, 122, 26, 0) 70%);
+        opacity: calc(0.25 + var(--p) * 0.75);
+        pointer-events: none;
+      }
+      .ld-word {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 44%;
+        transform: translateY(-50%);
+        display: grid;
+        justify-items: center;
+        gap: calc(var(--s) * 0.5);
+        color: #f5f7fa;
+      }
+      .ld-name {
+        display: flex;
+        align-items: center;
+        gap: 0.42em;
+        font-weight: 600;
+        font-size: clamp(38px, 9vw, 136px);
+        line-height: 1;
+        letter-spacing: 0.3em;
+        margin-right: -0.3em;
+        opacity: 0.9;
+      }
+      .ld-name svg { width: 0.9em; height: 0.9em; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+      .ld-name svg .t { stroke: #ffb15c; }
+      .ld-tag { font-weight: 500; font-size: clamp(10px, 1.05vw, 14px); letter-spacing: 0.42em; margin-right: -0.42em; color: #9ba8b8; opacity: 0.85; }
+      /* the slat grooves run over the paint, so the stencil breaks on every joint */
+      .ld-grooves {
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(180deg,
+          rgba(5, 8, 15, 0) 0, rgba(5, 8, 15, 0) calc(var(--s) * 0.5 - 1px), rgba(5, 8, 15, 0.7) calc(var(--s) * 0.5 - 1px), rgba(5, 8, 15, 0.7) calc(var(--s) * 0.5 + 1px),
+          rgba(5, 8, 15, 0) calc(var(--s) * 0.5 + 1px), rgba(5, 8, 15, 0) calc(var(--s) - 4px), rgba(5, 8, 15, 0.92) calc(var(--s) - 3px), rgba(5, 8, 15, 0.92) var(--s));
+        pointer-events: none;
+      }
+      .ld-line {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 100%;
+        height: 3px;
+        transform: translateX(-50%) scaleX(calc(0.06 + var(--p) * 0.94));
+        background: linear-gradient(90deg, rgba(255, 122, 26, 0), #ff7a1a 18%, #ffb15c 50%, #ff7a1a 82%, rgba(255, 122, 26, 0));
+        box-shadow: 0 0 18px 3px rgba(255, 122, 26, 0.55);
+        opacity: calc(0.45 + var(--p) * 0.55);
+      }
+      .ld-open .ld-door { transform: translateY(-104%); }
+      .ld-open .ld-door::after { opacity: 1; }
+      .ld-open .ld-line { opacity: 0; transition: opacity 0.35s ease; }
+      @media (prefers-reduced-motion: reduce) {
+        .ld-door, .ld-door::after { transition: none; }
+        #ld.ld-open { opacity: 0; transition: opacity 0.2s ease; }
+        .ld-open .ld-door { transform: none; }
+        .ld-open .ld-door::after { opacity: 0; }
+      }
+    </style>
   </head>
   <body>
+    <div id="ld" aria-hidden="true">
+      <div class="ld-door">
+        <div class="ld-word">
+          <span class="ld-name" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 20.5 7.5v9L12 21l-8.5-4.5v-9z" /><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9" /><path class="t" d="M7.75 5.25 16.25 9.75v3.1" /></svg>PREMPAN</span>
+          <span class="ld-tag">WAREHOUSING · FULFILMENT · LOGISTICS</span>
+        </div>
+        <div class="ld-grooves"></div>
+        <div class="ld-rail"></div>
+      </div>
+      <div class="ld-line"></div>
+    </div>
+    <script>
+      (function () {
+        var d = document, H = d.documentElement, el = d.getElementById('ld'), seen = false;
+        try { seen = sessionStorage.getItem('prempan-intro-seen') === '1'; } catch (e) {}
+        if (seen) { el.parentNode.removeChild(el); return; }
+        H.classList.add('ld-on');
+        var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var t0 = performance.now(), got = {}, p = 0, done = false, MIN = 900, CAP = 4000;
+        var ev = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+        function show() { el.style.setProperty('--p', p.toFixed(3)); }
+        function off() { ev.forEach(function (e) { removeEventListener(e, finish, true); }); }
+        function finish() {
+          if (done) return;
+          done = true;
+          p = 1;
+          show();
+          off();
+          try { sessionStorage.setItem('prempan-intro-seen', '1'); } catch (e) {}
+          setTimeout(function () {
+            el.classList.add('ld-open');
+            H.classList.remove('ld-on');
+            setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, reduced ? 260 : 1500);
+          }, reduced ? 0 : 180);
+        }
+        function step() {
+          if (done) return;
+          var t = performance.now() - t0;
+          if (got.fonts && got.scene && t > MIN) return finish();
+          // real readiness leads; a slow creep keeps it alive meanwhile
+          var real = (got.fonts ? 0.3 : 0) + (got.scene ? 0.6 : 0);
+          var goal = Math.min(0.94, Math.max(real, 0.55 * (1 - Math.exp(-t / 1600))));
+          p += (goal - p) * 0.07;
+          show();
+          requestAnimationFrame(step);
+        }
+        ev.forEach(function (e) { addEventListener(e, finish, { capture: true, passive: true }); });
+        window.prempanLoader = { ready: function (k) { got[k] = 1; }, finish: finish };
+        if (d.fonts && d.fonts.load) {
+          var f = function () { got.fonts = 1; };
+          Promise.all([d.fonts.load('600 64px Manrope'), d.fonts.load('200 64px Manrope')]).then(f, f);
+        } else got.fonts = 1;
+        setTimeout(finish, CAP);
+        requestAnimationFrame(step);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

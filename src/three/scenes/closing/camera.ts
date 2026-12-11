@@ -37,22 +37,30 @@ export type Key = { p: number; land: Framing; port: Framing };
 const D = Math.PI / 180;
 
 export const KEYS: Key[] = [
-  // out of the night: the open, lit truck at the dock
+  // the opening view: the whole PREMPAN truck at the dock in 3/4 rear view
+  // (the open, lit box and the livery side, cab and wheels), the carton
+  // waiting on the roller track in front of it
   {
     p: 0,
-    land: { c: [0.1, 2.0, -0.9], yaw: 30 * D, pitch: 12 * D, dist: 10.5, sx: 0.3, sy: 0.12, fov: 32 },
-    port: { c: [0.1, 2.0, -0.9], yaw: 22 * D, pitch: 12 * D, fit: [4.2, 0.95], sx: 0, sy: 0.3, fov: 44 },
+    land: { c: [0.3, 1.9, -1.6], yaw: 34 * D, pitch: 12 * D, dist: 13.5, sx: 0.28, sy: 0.1, fov: 32 },
+    port: { c: [0.3, 1.85, -2.7], yaw: 38 * D, pitch: 12 * D, fit: [7.0, 0.95], sx: 0, sy: 0.3, fov: 44 },
+  },
+  // the carton rolls into view along the track toward the open, lit truck
+  {
+    p: 0.1,
+    land: { c: [0.3, 1.75, 0.2], yaw: 34 * D, pitch: 14 * D, dist: 9.0, sx: 0.28, sy: 0.09, fov: 32 },
+    port: { c: [0.35, 1.75, -1.4], yaw: 33 * D, pitch: 14 * D, fit: [5.6, 0.95], sx: 0, sy: 0.3, fov: 44 },
   },
   // the carton arrives under the lamp, the glowing truck behind it
   {
     p: 0.2,
     land: { c: [0.3, 1.55, 1.45], yaw: 34 * D, pitch: 18 * D, dist: 4.2, sx: 0.28, sy: 0.08, fov: 32 },
-    port: { c: [0.3, 1.6, 1.4], yaw: 24 * D, pitch: 17 * D, fit: [2.2, 0.95], sx: 0, sy: 0.3, fov: 44 },
+    port: { c: [0.3, 1.6, 1.3], yaw: 27 * D, pitch: 17 * D, fit: [2.5, 0.95], sx: 0, sy: 0.3, fov: 44 },
   },
   {
     p: 0.27,
     land: { c: [0.3, 1.55, 1.35], yaw: 27 * D, pitch: 16 * D, dist: 3.9, sx: 0.28, sy: 0.08, fov: 32 },
-    port: { c: [0.3, 1.6, 1.3], yaw: 19 * D, pitch: 16 * D, fit: [2.1, 0.95], sx: 0, sy: 0.3, fov: 44 },
+    port: { c: [0.3, 1.6, 1.2], yaw: 22 * D, pitch: 16 * D, fit: [2.4, 0.95], sx: 0, sy: 0.3, fov: 44 },
   },
   // it rolls into the truck: follow it to the open rear
   {

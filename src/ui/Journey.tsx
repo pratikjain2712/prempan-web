@@ -1,10 +1,11 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { JOURNEY, JOURNEY_TITLE } from '../content';
 import { HeroObjectScene } from '../three/core/HeroObjectScene';
 import { useSectionProgress } from '../three/core/scroll';
 import { REDUCED } from '../three/core/quality';
 import { JOURNEY_CAMERA } from '../three/scenes/journey/camera';
 import { STAGES, STEP_OF_STAGE, stepAt } from '../three/scenes/journey/beats';
+import { useNearFrame } from './useNearFrame';
 
 const JourneyScene = lazy(() => import('../three/scenes/JourneyScene'));
 
@@ -27,28 +28,32 @@ export function Journey() {
   const progress = useSectionProgress(sec, 'pin', 0.72);
   const [active, setActive] = useState(REDUCED ? -1 : 0);
 
-  useEffect(() => {
-    if (REDUCED) return;
-    const s = sec.current!;
-    let raf = 0;
-    let last = -1;
-    const tick = () => {
+  const lastP = useRef(-1);
+  const lastStep = useRef(-1);
+  useNearFrame(
+    sec,
+    () => {
       const p = progress.current;
-      s.style.setProperty('--jp', p.toFixed(4));
+      if (p === lastP.current) return;
+      lastP.current = p;
+      sec.current!.style.setProperty('--jp', p.toFixed(4));
       const i = stepAt(p);
-      if (i !== last) {
-        last = i;
+      if (i !== lastStep.current) {
+        lastStep.current = i;
         setActive(i);
       }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [progress]);
+    },
+    [progress],
+    !REDUCED,
+  );
+
+  // Announced only when the visitor moves between steps, never on scroll.
+  const [said, setSaid] = useState('');
 
   const goTo = (i: number) => {
     const el = sec.current;
     if (!el || i < 0 || i >= JOURNEY.length) return;
+    setSaid(`Step ${i + 1} of ${JOURNEY.length}: ${JOURNEY[i].name}`);
     const [a, b] = SPANS[i];
     const top = el.getBoundingClientRect().top + window.scrollY;
     const len = el.offsetHeight - window.innerHeight;
@@ -93,10 +98,17 @@ export function Journey() {
               style={{ ['--span' as string]: (SPANS[i][1] - SPANS[i][0]).toFixed(3) }}
             >
               <div className="step-in">
-                <button type="button" className="step-name" onClick={() => goTo(i)} disabled={REDUCED}>
-                  <span className="step-n">{String(i + 1).padStart(2, '0')}</span>
-                  {s.name}
-                </button>
+                {REDUCED ? (
+                  <p className="step-name">
+                    <span className="step-n">{String(i + 1).padStart(2, '0')}</span>
+                    {s.name}
+                  </p>
+                ) : (
+                  <button type="button" className="step-name" onClick={() => goTo(i)}>
+                    <span className="step-n">{String(i + 1).padStart(2, '0')}</span>
+                    {s.name}
+                  </button>
+                )}
                 <h3>{s.title}</h3>
                 <p className="step-text">{s.text}</p>
               </div>
@@ -105,13 +117,17 @@ export function Journey() {
         </ol>
         {!REDUCED && (
           <nav className="step-nav" aria-label="Journey steps">
-            <button type="button" onClick={() => goTo(cur - 1)} disabled={cur === 0} aria-label="Previous step">
+            {/* aria-disabled, not disabled: a disabled button drops keyboard focus at the first or last step. */}
+            <button type="button" onClick={() => goTo(cur - 1)} aria-disabled={cur === 0} aria-label="Previous step">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
             </button>
-            <span className="step-count" aria-live="polite">
+            <span className="step-count">
               Step {cur + 1} of {JOURNEY.length}
             </span>
-            <button type="button" onClick={() => goTo(cur + 1)} disabled={cur === JOURNEY.length - 1} aria-label="Next step">
+            <span className="sr-only" aria-live="polite">
+              {said}
+            </span>
+            <button type="button" onClick={() => goTo(cur + 1)} aria-disabled={cur === JOURNEY.length - 1} aria-label="Next step">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
             </button>
           </nav>

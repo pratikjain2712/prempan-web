@@ -3,12 +3,13 @@
  * solutions by channel (tabs), visibility, why Prempan, brands and FAQ.
  * All copy comes from src/content.ts. No 3D here; no scroll animation.
  */
-import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { lazy, Suspense, useRef, useState, type KeyboardEvent } from 'react';
 import { BRANDS, CHALLENGE, FAQ, SOLUTION, SOLUTIONS, SOLUTIONS_TITLE, VISIBILITY, WHY } from '../content';
 import { HeroObjectScene } from '../three/core/HeroObjectScene';
 import { MODELS_CAMERA } from '../three/scenes/models/camera';
 import { useSectionProgress } from '../three/core/scroll';
 import { REDUCED } from '../three/core/quality';
+import { useNearFrame } from './useNearFrame';
 
 const BusinessModelsScene = lazy(() => import('../three/scenes/BusinessModelsScene'));
 
@@ -63,22 +64,20 @@ export function Solutions() {
 
   // Scroll steps through the models: the section is pinned and split into
   // equal bands, one per model. Reduced motion keeps it click-only.
-  useEffect(() => {
-    if (REDUCED) return;
-    let raf = 0;
-    let last = -1;
-    const tick = () => {
+  const lastBand = useRef(-1);
+  useNearFrame(
+    sec,
+    () => {
       const i = Math.min(n - 1, Math.floor(progress.current * n));
       phase.current = Math.min(1, Math.max(0, progress.current * n - i));
-      if (i !== last) {
-        last = i;
+      if (i !== lastBand.current) {
+        lastBand.current = i;
         setActive(i);
       }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [progress, n]);
+    },
+    [progress, n],
+    !REDUCED,
+  );
 
   const select = (i: number, focus: boolean) => {
     setActive(i);

@@ -12,7 +12,7 @@
  *   PORT  phones: copy over the top ~45 %, the map sits low (sy ~ -0.4)
  */
 import type { CameraPose, CameraPreset } from '../../core/presets';
-import { KEYS as INV_KEYS, landWeight, solve, type Framing, type Key } from '../inventory/camera';
+import { KEYS as INV_KEYS, centreLand, landWeight, solve, type Framing, type Key } from '../inventory/camera';
 import { HUB_WORLD, MAP, ROUTES, localToWorld, routePoint, tourRoute, type Vec3 } from './layout';
 
 const D = Math.PI / 180;
@@ -112,9 +112,10 @@ export function poseAt(p: number, aspect: number, which: 'land' | 'port', bias?:
   const a = KEYS[i];
   const b = KEYS[i + 1];
   const t = smooth(clamp01((p - a.p) / Math.max(1e-6, b.p - a.p)));
-  if (!bias) return mix(a[which], b[which], t, aspect);
+  const pick = (k: Key) => (which === 'land' ? centreLand(k.land) : k.port);
+  if (!bias) return mix(pick(a), pick(b), t, aspect);
   const shift = (f: Framing): Framing => ({ ...f, c: [f.c[0] + bias[0], f.c[1] + bias[1], f.c[2] + bias[2]] });
-  return mix(shift(a[which]), shift(b[which]), t, aspect);
+  return mix(shift(pick(a)), shift(pick(b)), t, aspect);
 }
 
 /**

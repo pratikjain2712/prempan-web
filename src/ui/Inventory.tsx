@@ -1,10 +1,11 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { INVENTORY } from '../content';
 import { HeroObjectScene } from '../three/core/HeroObjectScene';
 import { useSectionProgress } from '../three/core/scroll';
 import { REDUCED } from '../three/core/quality';
 import { INVENTORY_CAMERA } from '../three/scenes/inventory/camera';
 import { DEMO_LABEL, PANELS, PANEL_BEATS, panelAt } from '../three/scenes/inventory/demo';
+import { useNearFrame } from './useNearFrame';
 
 const InventoryScene = lazy(() => import('../three/scenes/InventoryScene'));
 
@@ -23,23 +24,25 @@ export function Inventory() {
   const [picked, setPicked] = useState(0);
   const active = REDUCED ? picked : scrolled;
 
-  useEffect(() => {
-    if (REDUCED) return;
-    let raf = 0;
-    let last = -2;
-    const tick = () => {
+  const lastPanel = useRef(-2);
+  useNearFrame(
+    sec,
+    () => {
       const i = panelAt(progress.current);
-      if (i !== last) {
-        last = i;
+      if (i !== lastPanel.current) {
+        lastPanel.current = i;
         setScrolled(i);
       }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [progress]);
+    },
+    [progress],
+    !REDUCED,
+  );
+
+  // Announced only when the visitor picks a panel, never on scroll.
+  const [said, setSaid] = useState('');
 
   const choose = (i: number) => {
+    setSaid(`Showing ${PANELS[i].name}.`);
     if (REDUCED) {
       setPicked(i);
       return;
@@ -85,7 +88,10 @@ export function Inventory() {
               </li>
             ))}
           </ul>
-          <figure className={`inv-readout${active === -1 ? ' idle' : ''}`} aria-live="polite">
+          <p className="sr-only" aria-live="polite">
+            {said}
+          </p>
+          <figure className={`inv-readout${active === -1 ? ' idle' : ''}`}>
             <figcaption>
               <span className="inv-ro-name">{shown.name}</span>
               <span className="inv-ro-tag">{DEMO_LABEL}</span>

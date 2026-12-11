@@ -3,9 +3,10 @@
  * progress p (0..1 over the pinned section), so scrolling back plays it
  * backwards exactly. Plain maths, no three.js.
  *
- *   p 0.00-0.13  rise out of the night: the open truck already glows warm,
- *                the dock lamp strikes up, the haze thins
- *   p 0.04-0.20  the signature carton rolls in along the track to the lamp
+ *   p 0.00-0.05  a brief lift out of the night: the scene is already there
+ *                (truck lit by the dock floodlight, the open box glowing
+ *                warm, the carton on the track); the lamps come up full
+ *   p 0.04-0.20  the signature carton rolls along the track to the lamp
  *   p 0.20-0.27  hero: it rests under the lamp, label to camera
  *   p 0.27-0.42  it rolls on, off the cantilevered end, into the truck,
  *                down beside the cartons already loaded
@@ -28,7 +29,7 @@ const WHEEL_R = 0.47;
 const DRIVE = 70;
 
 export const BEATS = {
-  rise: [0, 0.13],
+  rise: [0, 0.05],
   enter: [0.04, 0.2],
   roll: [0.27, 0.42],
   creep: [0.42, 0.49],
@@ -70,6 +71,8 @@ export type ClosingState = {
   dockLamp: number;
   cargo: number;
   street: number;
+  /** Dock floodlight / fill / rim level 0..1. */
+  flood: number;
   /** Haze density. */
   fog: number;
   /** Soft warm halo in the haze at the open rear (strongest as the scene rises). */
@@ -117,13 +120,16 @@ export function closingState(p: number, out?: ClosingState): ClosingState {
   s.tail = 0.28 + 0.72 * tail;
   s.head = tail;
 
-  s.dockLamp = rise * (1 - 0.8 * settle);
+  const lift = 0.7 + 0.3 * rise;
+  s.dockLamp = lift * (1 - 0.8 * settle);
+  s.flood = lift * (1 - 0.6 * settle);
   // the open truck glows from the very first frame (the hand-off from the map's warm light)
   // it stays lit until the doors are nearly shut
   s.cargo = (0.55 + 0.45 * smooth(win(p, 0, 0.1))) * (0.2 + 0.8 * smooth(clamp01(doors * 2.5)));
-  s.street = rise * (1 - 0.6 * settle);
+  s.street = lift * (1 - 0.6 * settle);
   const dark = 1 - rise;
-  s.fog = 0.045 + 0.11 * dark * dark + 0.11 * settle * settle;
-  s.halo = (0.3 + 1.6 * dark) * doors;
+  // a light haze only (it thickens again as the truck recedes into the night)
+  s.fog = 0.022 + 0.012 * dark + 0.12 * settle * settle;
+  s.halo = (0.12 + 0.35 * dark) * doors;
   return s;
 }

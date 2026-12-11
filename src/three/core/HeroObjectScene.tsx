@@ -11,17 +11,15 @@
  * itself). A poster shows until the first frame is drawn, and stays if WebGL
  * is unavailable.
  */
-import type React from 'react';
-import { Suspense, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
-import { View } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
-import { CameraRig, type CameraRigProps } from './CameraRig';
-import { LightingRig } from './Lighting';
-import { StageEnvironment, type EnvironmentProps } from './Environment';
-import { SceneContext } from './SceneContext';
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import type { CameraRigProps } from './CameraRig';
+import type { EnvironmentProps } from './Environment';
 import { useSectionProgress, type Range } from './scroll';
 import type { LightingName } from './presets';
-import { QUALITY, REDUCED } from './quality';
+import { scheduleSceneMount, trackSceneBox } from './activity';
+
+// three.js, React Three Fiber and drei load with this, after first paint.
+const SceneView = lazy(() => import('./SceneView'));
 
 export type HeroObjectSceneProps = {
   children: ReactNode;
@@ -42,16 +40,6 @@ export type HeroObjectSceneProps = {
   label?: string;
 };
 
-function MarkLive({ el }: { el: RefObject<HTMLDivElement> }) {
-  const done = useRef(false);
-  useFrame(() => {
-    if (done.current || !el.current) return;
-    done.current = true;
-    el.current.classList.add('is-live');
-  });
-  return null;
-}
-
 export function HeroObjectScene({
   children,
   lighting = 'sodiumNight',
@@ -69,18 +57,21 @@ export function HeroObjectScene({
 }: HeroObjectSceneProps) {
   const box = useRef<HTMLDivElement>(null);
   const progress = useSectionProgress(track ?? box, range, still);
+  // Lets the shared canvas pause its render loop while no scene is near the screen.
+  useEffect(() => (box.current ? trackSceneBox(box.current) : undefined), []);
+  // Build the scene when it gets near, or earlier when the page is idle (one scene at a time).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => (box.current ? scheduleSceneMount(box.current, () => setMounted(true)) : undefined), []);
   return (
     <div ref={box} className={`scene ${className}`} style={style} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
       {poster && <div className="scene-poster">{poster}</div>}
-      <View track={box as unknown as React.MutableRefObject<HTMLElement>} style={{ position: 'absolute', inset: 0 }}>
-        <SceneContext.Provider value={{ progress, quality: QUALITY, reduced: REDUCED }}>
-          <CameraRig preset={camera} span={cameraSpan} drift={drift} />
-          <LightingRig preset={lighting} shadows={environment?.shadow !== false} />
-          <StageEnvironment {...environment} />
-          <Suspense fallback={null}>{children}</Suspense>
-          <MarkLive el={box} />
-        </SceneContext.Provider>
-      </View>
+      {mounted && (
+        <Suspense fallback={null}>
+          <SceneView box={box} progress={progress} lighting={lighting} camera={camera} cameraSpan={cameraSpan} drift={drift} environment={environment}>
+            {children}
+          </SceneView>
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -13,8 +13,9 @@
  * scenes:
  *   LAND  desktop: the page copy covers the left ~40 %, so the subject sits
  *         centre-right (sx about +0.3 to +0.4)
- *   PORT  phones: the copy covers the top ~46 %, so the subject sits in the
- *         lower half (sy about -0.45 to -0.55)
+ *   PORT  phones: the 3D has its own box above the copy (top ~52vh, its
+ *         bottom faded by the scrim), so the subject sits a little above
+ *         the box's centre and a panel fills nearly its full width
  */
 import type { CameraPose, CameraPreset } from '../../core/presets';
 import { INV_BEATS, PANELS, PANEL_BEATS } from './demo';
@@ -43,7 +44,7 @@ function panelFraming(i: number, k: 0 | 1): { land: Framing; port: Framing } {
   const side = (i % 2 ? 1 : -1) * (5 - 2 * k) * D;
   return {
     land: { c: s.at, yaw: s.yaw + side, pitch: (-2 + 2 * k) * D, fit: [PANEL.w, 0.43 + 0.02 * k], sx: 0.36, sy: 0.02, fov: 30 },
-    port: { c: s.at, yaw: s.yaw + side * 0.6, pitch: (-1 + 2 * k) * D, fit: [PANEL.w, 0.86 + 0.02 * k], sx: 0, sy: -0.5, fov: 40 },
+    port: { c: s.at, yaw: s.yaw + side * 0.6, pitch: (-1 + 2 * k) * D, fit: [PANEL.w, 0.9 + 0.01 * k], sx: 0, sy: 0.06, fov: 40 },
   };
 }
 
@@ -66,38 +67,38 @@ export const KEYS: Key[] = [
   {
     p: 0,
     land: { c: [0, 0.62, -1.1], yaw: 13 * D, pitch: 8 * D, dist: 6.4, sx: 0.3, sy: 0.02, fov: 32 },
-    port: { c: [0, 0.7, -1.1], yaw: 10 * D, pitch: 10 * D, fit: [2.6, 0.95], sx: 0, sy: -0.45, fov: 42 },
+    port: { c: [0, 1.05, -1.0], yaw: 10 * D, pitch: 10 * D, fit: [2.5, 0.95], sx: 0, sy: 0.04, fov: 42 },
   },
   // the carton has come through the arch and stops, label to camera
   {
     p: INV_BEATS.carton[1],
     land: { c: [CX, 0.5, CZ - 0.4], yaw: 18 * D, pitch: 9 * D, dist: 4.4, sx: 0.3, sy: -0.02, fov: 32 },
-    port: { c: [CX, 0.4, CZ - 0.3], yaw: 14 * D, pitch: 11 * D, fit: [1.7, 0.95], sx: 0, sy: -0.48, fov: 42 },
+    port: { c: [CX, 0.6, CZ - 0.35], yaw: 14 * D, pitch: 11 * D, fit: [1.75, 0.95], sx: 0, sy: 0.04, fov: 42 },
   },
   // close on the label while it is read
   {
     p: scanEnd - 0.015,
     land: { c: [LABEL.at[0] - 0.05, LABEL.at[1] + 0.07, LABEL.at[2]], yaw: 11 * D, pitch: 9 * D, dist: 1.75, sx: 0.32, sy: 0, fov: 32 },
-    port: { c: [LABEL.at[0] - 0.05, LABEL.at[1] + 0.08, LABEL.at[2]], yaw: 9 * D, pitch: 10 * D, fit: [0.8, 0.95], sx: 0, sy: -0.5, fov: 42 },
+    port: { c: [LABEL.at[0] - 0.05, LABEL.at[1] + 0.08, LABEL.at[2]], yaw: 9 * D, pitch: 10 * D, fit: [0.8, 0.95], sx: 0, sy: 0.06, fov: 42 },
   },
   // pull back: the carton below, the lines of light rising out of it
   {
     p: INV_BEATS.emerge[0] + 0.035,
     land: { c: [0, 1.0, -0.9], yaw: 9 * D, pitch: 5 * D, fit: [3.6, 0.56], sx: 0.34, sy: 0.02, fov: 32 },
-    port: { c: [0, 0.85, -0.9], yaw: 6 * D, pitch: 7 * D, fit: [3.7, 1.0], sx: 0, sy: -0.46, fov: 42 },
+    port: { c: [0, 0.85, -0.9], yaw: 6 * D, pitch: 7 * D, fit: [3.5, 1.0], sx: 0, sy: 0.04, fov: 42 },
   },
   // the panels unfold into the dashboard
   {
     p: emergeEnd - 0.01,
     land: { c: [CLUSTER[0], CLUSTER[1] - 0.12, CLUSTER[2]], yaw: 6 * D, pitch: 7 * D, fit: [4.3, 0.56], sx: 0.36, sy: 0.04, fov: 32 },
-    port: { c: [CLUSTER[0], CLUSTER[1] - 0.12, CLUSTER[2]], yaw: 4 * D, pitch: 9 * D, fit: [4.3, 1.02], sx: 0, sy: -0.48, fov: 42 },
+    port: { c: [CLUSTER[0], CLUSTER[1] - 0.12, CLUSTER[2]], yaw: 4 * D, pitch: 9 * D, fit: [4.1, 1.02], sx: 0, sy: 0.06, fov: 42 },
   },
   ...tourKeys,
   // rise over the dashboard as it settles onto the floor and becomes the map
   {
     p: mapStart + (1 - mapStart) * 0.55,
     land: { c: [MAP.center[0], 0.2, MAP.center[2] + 0.4], yaw: 2 * D, pitch: 50 * D, fit: [5.2, 0.6], sx: 0.3, sy: 0.02, fov: 34 },
-    port: { c: [MAP.center[0], 0.2, MAP.center[2] + 0.4], yaw: 1 * D, pitch: 52 * D, fit: [5.2, 1.0], sx: 0, sy: -0.42, fov: 42 },
+    port: { c: [MAP.center[0], 0.2, MAP.center[2] + 0.4], yaw: 1 * D, pitch: 52 * D, fit: [5.2, 1.0], sx: 0, sy: 0.04, fov: 42 },
   },
   // India seen from above
   {
@@ -157,6 +158,14 @@ function mix(a: Framing, b: Framing, t: number, aspect: number) {
   return solve(f, aspect, dist);
 }
 
+/**
+ * At ≤900px the copy sits below the view (styles.css), not beside it, so a
+ * wide view there (portrait tablets) centres the subject instead of pushing
+ * it right for copy on the left.
+ */
+const SPLIT = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(max-width: 900px)') : null;
+export const centreLand = (f: Framing): Framing => (SPLIT?.matches ? { ...f, sx: 0 } : f);
+
 /** Pose for orientation set `which` at progress p and view aspect. */
 export function poseAt(p: number, aspect: number, which: 'land' | 'port'): CameraPose {
   let i = 0;
@@ -164,11 +173,18 @@ export function poseAt(p: number, aspect: number, which: 'land' | 'port'): Camer
   const a = KEYS[i];
   const b = KEYS[i + 1];
   const t = smooth(clamp01((p - a.p) / Math.max(1e-6, b.p - a.p)));
+  if (which === 'land') return mix(centreLand(a.land), centreLand(b.land), t, aspect);
   return mix(a[which], b[which], t, aspect);
 }
 
 /** How far toward the landscape set a view of this aspect is (phones 0, desktop 1). */
 export const landWeight = (aspect: number) => smooth(clamp01((aspect - 0.7) / (1.25 - 0.7)));
+/**
+ * The same for this scene alone: on phones its view is the near-square box
+ * above the copy (about 0.85-0.9), which takes the portrait set whole.
+ * (The network scene keeps landWeight; its first key is this scene's last.)
+ */
+export const invLandWeight = (aspect: number) => smooth(clamp01((aspect - 0.95) / (1.3 - 0.95)));
 
 /**
  * The blended camera pose for progress p and aspect (plain arrays). The
@@ -176,10 +192,10 @@ export const landWeight = (aspect: number) => smooth(clamp01((aspect - 0.7) / (1
  * at most 0.8, then blended, so tablets get a sensible in-between.
  */
 export function inventoryPose(p: number, aspect: number): CameraPose {
-  const k = landWeight(aspect);
+  const k = invLandWeight(aspect);
   const L = poseAt(p, Math.max(aspect, 1.2), 'land');
   if (k >= 1) return L;
-  const P = poseAt(p, Math.min(aspect, 0.8), 'port');
+  const P = poseAt(p, Math.min(aspect, 0.95), 'port');
   if (k <= 0) return P;
   const m = (x: Vec3, y: Vec3): Vec3 => [lerp(y[0], x[0], k), lerp(y[1], x[1], k), lerp(y[2], x[2], k)];
   return { position: m(L.position, P.position), target: m(L.target, P.target), fov: lerp(P.fov, L.fov, k) };

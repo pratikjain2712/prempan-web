@@ -67,5 +67,35 @@ export function bindInPageLinks() {
     goTo(id);
   };
   document.addEventListener('click', onClick);
-  return () => document.removeEventListener('click', onClick);
+
+  // Direct loads of /#section: the page is rendered by script and sections
+  // reach their final heights only once fonts load, so the browser's own jump
+  // to the fragment lands at the top or short. Land again as the layout
+  // settles, unless the reader has started scrolling.
+  let id = '';
+  try {
+    id = decodeURIComponent(location.hash.slice(1));
+  } catch {
+    /* ignore */
+  }
+  let stopped = !id || !document.getElementById(id);
+  const stop = () => (stopped = true);
+  const land = () => {
+    if (!stopped) document.getElementById(id)?.scrollIntoView({ block: 'start' });
+  };
+  const userEvents = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+  if (!stopped) {
+    userEvents.forEach((t) => window.addEventListener(t, stop, { passive: true, once: true }));
+    land();
+    requestAnimationFrame(land);
+    void document.fonts?.ready.then(() => requestAnimationFrame(land));
+    window.addEventListener('load', land, { once: true });
+    window.setTimeout(stop, 4000);
+  }
+  return () => {
+    document.removeEventListener('click', onClick);
+    stopped = true;
+    userEvents.forEach((t) => window.removeEventListener(t, stop));
+    window.removeEventListener('load', land);
+  };
 }

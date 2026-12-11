@@ -109,7 +109,8 @@ export function Contact() {
 
   const input = (f: Field, label: string, type = 'text', extra: Record<string, string | boolean> = {}) => (
     <label className={`fld${show(f) ? ' bad' : ''}`} htmlFor={`f-${f}`}>
-      <span>{label}</span>
+      <span id={`l-${f}`}>{label}</span>
+      {/* Named by the label text alone; the error is its description, not part of its name. */}
       <input
         id={`f-${f}`}
         name={f}
@@ -117,8 +118,9 @@ export function Contact() {
         value={v[f]}
         onChange={set(f)}
         onBlur={blur(f)}
+        aria-labelledby={`l-${f}`}
         aria-invalid={!!show(f)}
-        aria-required="true"
+        required
         aria-describedby={show(f) ? `e-${f}` : undefined}
         {...extra}
       />
@@ -177,7 +179,7 @@ export function Contact() {
             </button>
           </div>
         ) : (
-          <form className="form" onSubmit={submit} noValidate>
+          <form className="form" onSubmit={submit} noValidate aria-labelledby="contact-title">
             <div className="row">
               {input('name', 'Name', 'text', { autoComplete: 'name' })}
               {input('company', 'Company', 'text', { autoComplete: 'organization' })}
@@ -188,15 +190,16 @@ export function Contact() {
             </div>
             <div className="row">
               <label className={`fld${show('service') ? ' bad' : ''}`} htmlFor="f-service">
-                <span>Service required</span>
+                <span id="l-service">Service required</span>
                 <select
                   id="f-service"
                   name="service"
                   value={v.service}
                   onChange={set('service')}
                   onBlur={blur('service')}
+                  aria-labelledby="l-service"
                   aria-invalid={!!show('service')}
-                  aria-required="true"
+                  required
                   aria-describedby={show('service') ? 'e-service' : undefined}
                 >
                   <option value="">Choose a service</option>

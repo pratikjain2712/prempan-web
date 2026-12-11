@@ -40,7 +40,7 @@ import { coneMaterial } from './hero/shaders';
 import { bakeItems, describe, gather, surfFromRough, type Item } from './warehouse/bake';
 import { propMaterial } from './warehouse/shaders';
 import { backdrop, cargoLight, coneGeometry, glowMesh, groundMesh, staticItems } from './closing/set';
-import { BED, CARGO, CARGO_LAMP_LOCAL, DOCK_LAMP, LAMP_AXIS, streetHead, TRUCK } from './closing/layout';
+import { BED, CARGO, CARGO_LAMP_LOCAL, DOCK_LAMP, FLOOD, LAMP_AXIS, streetHead, TRUCK } from './closing/layout';
 import { closingState, type ClosingState } from './closing/timeline';
 import { closingPose, CLOSING_CAMERA } from './closing/camera';
 
@@ -77,6 +77,51 @@ function pinGrime(m: THREE.Material) {
   if (!s.isShaderMaterial || !s.fragmentShader.includes(from) || !s.vertexShader.includes('vWP = wp.xyz;')) return;
   s.vertexShader = 'varying vec3 vGP;\n' + s.vertexShader.replace('vWP = wp.xyz;', 'vWP = wp.xyz; vGP = position;');
   s.fragmentShader = 'varying vec3 vGP;\n' + s.fragmentShader.replace(from, 'alb *= 0.93 + 0.1 * vnoise(vGP.xy * 9.0 + vGP.z * 4.0);');
+  s.needsUpdate = true;
+}
+
+/**
+ * Dock floodlight, fill and rim for this scene's lit solids, so the truck
+ * reads on a phone at normal brightness: a neutral-warm LED flood on a mast
+ * on the truck's livery side (a point light, so it falls away as the truck
+ * drives off), a soft cool fill from the camera side and a cool rim from
+ * the sky behind. Injected into this scene's copies of the prop material.
+ */
+const FLOOD_GLSL = /* glsl */ `
+uniform vec3 uFloodPos;
+uniform vec3 uFloodCol;
+uniform vec3 uFillDir;
+uniform vec3 uFillCol;
+uniform vec3 uRimDir;
+uniform vec3 uRimCol;
+`;
+function addFlood(m: THREE.Material, U: Record<string, THREE.IUniform>, liftDark = false) {
+  const s = m as THREE.ShaderMaterial;
+  const at = 'float F = 0.04 + 0.96';
+  const surf = 'float spec = S.x, gloss = S.y, metal = S.z;';
+  const out = 'gl_FragColor = vec4(fogged(c, dist), alpha);';
+  if (!s.isShaderMaterial || !s.fragmentShader.includes(at) || !s.fragmentShader.includes(out) || s.uniforms.uFloodPos) return;
+  Object.assign(s.uniforms, U);
+  s.fragmentShader =
+    FLOOD_GLSL +
+    s.fragmentShader
+      .replace(
+        at,
+        `{
+    vec3 d = uFloodPos - P;
+    float dd = dot(d, d);
+    vec3 L = d * inversesqrt(dd);
+    float ndl = max(dot(N, L), 0.0);
+    vec3 c = uFloodCol / (1.0 + 0.0035 * dd);
+    dif += c * ndl + uFillCol * (0.55 + 0.45 * dot(N, uFillDir));
+    vec3 H = normalize(L + V);
+    spc += c * ndl * pow(max(dot(N, H), 0.0), gloss) * (gloss + 8.0) / 40.0;
+  }
+  ` + at,
+      )
+      // the navy cab and black running gear would sink into the navy night: lift very dark paints a little
+      .replace(surf, liftDark ? `alb *= clamp(0.05 / max(dot(alb, vec3(0.2126, 0.7152, 0.0722)), 1e-3), 1.0, 3.2);\n  ${surf}` : surf)
+      .replace(out, `c += uRimCol * pow(1.0 - max(dot(N, V), 0.0), 2.5) * max(dot(N, uRimDir), 0.0);\n  ` + out);
   s.needsUpdate = true;
 }
 
@@ -151,6 +196,18 @@ export default function ClosingScene() {
     }),
     [],
   );
+  // dock floodlight, fill and rim (addFlood); levels set per frame
+  const flood = useMemo(
+    () => ({
+      uFloodPos: { value: new THREE.Vector3(...FLOOD.pos) },
+      uFloodCol: { value: new THREE.Color() },
+      uFillDir: { value: new THREE.Vector3(...FLOOD.fillDir).normalize() },
+      uFillCol: { value: new THREE.Color() },
+      uRimDir: { value: new THREE.Vector3(...FLOOD.rimDir).normalize() },
+      uRimCol: { value: new THREE.Color() },
+    }),
+    [],
+  );
 
   const set = useMemo(() => {
     const night = backdrop();
@@ -208,6 +265,7 @@ export default function ClosingScene() {
             side: src.side,
           })
         : propMaterial(L, ex);
+      addFlood(mat, flood);
       m.material = mat;
       m.castShadow = false;
       m.receiveShadow = false;
@@ -215,7 +273,7 @@ export default function ClosingScene() {
     });
     inst.setCount(1);
     return { inst, dispose: () => (inst.dispose(), made.forEach((m) => m.dispose())) };
-  }, [L, extra]);
+  }, [L, extra, flood]);
   useEffect(() => () => hero.dispose(), [hero]);
 
   /* ---------------------------------------------------------- bake the shared objects */
@@ -234,6 +292,7 @@ export default function ClosingScene() {
     const bake = (items: Item[], name: string, moving = true) => {
       const b = bakeItems(items.map(oneSided), L, extra, name);
       if (moving) b.meshes.forEach((m) => pinGrime(m.material as THREE.Material));
+      b.meshes.forEach((m) => addFlood(m.material as THREE.Material, flood, moving));
       undo.push(b.dispose);
       return b.meshes;
     };
@@ -282,6 +341,7 @@ export default function ClosingScene() {
       );
       const solid = wb.meshes[0];
       pinGrime(solid.material as THREE.Material);
+      addFlood(solid.material as THREE.Material, flood, true);
       const mesh = new THREE.InstancedMesh(solid.geometry, solid.material, pivots.length);
       mesh.frustumCulled = false;
       syncInstances(mesh, pivots);
@@ -295,7 +355,7 @@ export default function ClosingScene() {
       undo.push(hide(srcs), wb.dispose);
     }
     return () => undo.reverse().forEach((u) => u());
-  }, [L, extra]);
+  }, [L, extra, flood]);
 
   /* ---------------------------------------------------------- per frame */
   const state = useRef<ClosingState | null>(null);
@@ -329,12 +389,15 @@ export default function ClosingScene() {
     li[1] = 2.4 * s.cargo;
     // the open rear as the warm opening (it only matters while docked)
     const docked = 1 - Math.min(1, s.travel / 1.2);
-    L.uSpillI.value = 1.0 * s.cargo * docked * s.rise;
-    L.uSpillRefl.value = 0.55 * s.cargo * docked * s.rise;
+    L.uSpillI.value = 1.0 * s.cargo * docked * (0.5 + 0.5 * s.rise);
+    L.uSpillRefl.value = 0.55 * s.cargo * docked * (0.5 + 0.5 * s.rise);
     L.uFogDen.value = s.fog;
     extra.uBeacon.value = 1.5 * s.tail * (0.4 + 0.6 * s.rise);
     (extra.uYardCol.value as THREE.Color).set('#ff8a2a').multiplyScalar(2.4 * s.street);
     set.cargo.material.uniforms.uI.value = s.cargo;
+    (flood.uFloodCol.value as THREE.Color).set(FLOOD.col).multiplyScalar(FLOOD.i * s.flood);
+    (flood.uFillCol.value as THREE.Color).set(FLOOD.fillCol).multiplyScalar(FLOOD.fillI * s.flood);
+    (flood.uRimCol.value as THREE.Color).set(FLOOD.rimCol).multiplyScalar(FLOOD.rimI * s.flood);
     if (set.coneMat) set.coneMat.uniforms.uI.value = 0.05 * s.dockLamp;
 
     // ground: truck, headlamps, tail lamps, street lamps

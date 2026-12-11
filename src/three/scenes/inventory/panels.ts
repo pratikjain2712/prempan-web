@@ -323,6 +323,8 @@ void main() {
 const FRAG = /* glsl */ `
 uniform sampler2D map;
 uniform float uV0, uUx, uUy, uReveal, uFocus, uDim, uDissolve, uOpacity, uTime;
+// 0 desktop .. 1 phones: brighter glass, stronger edge, higher text contrast for the small view
+uniform float uLift;
 uniform vec3 uNight, uSteel, uSodium, uEmber, uPaper, uFog;
 varying vec2 vUv;
 varying vec3 vView;
@@ -344,6 +346,8 @@ void main() {
   vec3 col = mix(uNight, uSteel * 1.25, 0.35 + 0.65 * ly);
   col += uSodium * 0.07 * exp(-length(vec2(lx, ly * 0.7)) * 3.0);
   float ga = 0.66 + 0.16 * uFocus;
+  col = mix(col, uSteel * 1.8 + vec3(0.035, 0.045, 0.065), 0.32 * uLift);
+  ga += 0.14 * uLift;
 #ifdef HI
   float fres = pow(1.0 - clamp(abs(vFacing), 0.0, 1.0), 3.0);
   col += vec3(0.55, 0.65, 0.8) * fres * 0.35;
@@ -383,15 +387,15 @@ void main() {
   }
   vec4 tex = texture2D(map, vec2(sp.x / ${f(LW)}, uV0 + (1.0 - sp.y / ${f(LH)}) * ${f(1 / N)}));
   float inPanel = step(0.0, lx) * step(lx, 1.0) * step(0.0, ly) * step(ly, 1.0);
-  float ta = tex.a * m * inside * inPanel * uUy * (0.62 + 0.38 * uDim);
-  col = mix(col, tex.rgb, ta);
+  float ta = tex.a * m * inside * inPanel * uUy * mix(0.62 + 0.38 * uDim, 0.88 + 0.12 * uDim, uLift);
+  col = mix(col, min(tex.rgb * (1.0 + 0.3 * uLift), vec3(1.0)), ta);
   float alpha = ga * inside;
 
   // sodium edge line and spill
   float bias = 0.45 + 0.55 * (1.0 - ly) + 0.15 * (1.0 - lx);
   float hot = 1.0 + 2.0 * (1.0 - uUy);
-  float line = exp(-pow(d / 0.0016, 2.0)) * bias * (0.5 + 0.6 * uFocus) * hot;
-  float spill = (d > 0.0 ? exp(-d / 0.018) * 0.16 + exp(-d / 0.06) * 0.05 : 0.0) * bias * (0.3 + 0.7 * uFocus) * hot;
+  float line = exp(-pow(d / 0.0016, 2.0)) * bias * (0.5 + 0.6 * uFocus) * hot * (1.0 + 0.7 * uLift);
+  float spill = (d > 0.0 ? exp(-d / 0.018) * 0.16 + exp(-d / 0.06) * 0.05 : 0.0) * bias * (0.3 + 0.7 * uFocus) * hot * (1.0 + 0.5 * uLift);
   vec3 glow = mix(uSodium, uEmber, clamp(line * 0.5, 0.0, 1.0)) * (line + spill);
   col += glow * inside;
   alpha = max(alpha, clamp(line + spill, 0.0, 1.0));
@@ -432,6 +436,7 @@ export function panelMaterial(tex: THREE.Texture, i: number) {
       uDissolve: { value: 0 },
       uOpacity: { value: 1 },
       uTime: { value: 0 },
+      uLift: { value: 0 },
       uNight: { value: srgb(BRAND.night) },
       uSteel: { value: srgb(BRAND.steel) },
       uSodium: { value: srgb(BRAND.sodium) },

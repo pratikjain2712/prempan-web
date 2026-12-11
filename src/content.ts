@@ -5,7 +5,7 @@
 export const HERO = {
   title: 'Moving business forward.',
   sub: 'Smarter warehousing. Seamless logistics.',
-  lede: 'Storage, fulfilment and transport for brands across India, run from one godown floor to your customer’s door.',
+  lede: 'Storage, fulfilment and transport for growing brands, run from one godown floor to your customer’s door.',
   primary: { label: 'Explore our solutions', href: '#solutions' },
   secondary: { label: 'Talk to our team', href: '#contact' },
 };
@@ -213,7 +213,7 @@ export const WHY = {
   title: 'Why brands choose Prempan',
   reasons: [
     { name: 'Lower cost', text: 'Shared space, better stock placement and one partner instead of several vendors.' },
-    { name: 'More sales', text: 'Orders leave on time and shelves stay stocked, across every channel you sell on.' },
+    { name: 'More sales', text: 'Orders are packed and dispatched to plan, so your shelves stay stocked across the channels you sell on.' },
     { name: 'Less to manage', text: 'No godown lease, no warehouse staff to hire, no platform penalties to chase. We run the operation.' },
   ],
 } as const;
@@ -240,7 +240,7 @@ export const INDUSTRIES_ALL = [
 
 export const FAQ = [
   { q: 'What does Prempan do?', a: 'We store, fulfil and transport goods for brands: warehousing, B2B and ecommerce fulfilment, quick commerce supply, C&F agent services and distribution.' },
-  { q: 'Do you supply quick commerce platforms like Blinkit and Zepto?', a: 'Yes. We prepare purchase orders to each platform’s packing and labelling rules and dispatch to their warehouses on the booked appointment.' },
+  { q: 'Can you supply our stock to quick commerce platforms?', a: 'Yes. We prepare purchase orders to each platform’s packing and labelling rules and dispatch to their warehouses on the booked appointment.' },
   { q: 'Can I get shared space instead of a whole warehouse?', a: 'Yes. You can start in shared space and move to dedicated space as your volumes grow.' },
   { q: 'Can my team see stock and orders?', a: 'Yes. You get stock by SKU and batch, order status and regular inward, outward and returns reports. Talk to us about how your team will see them.' },
   { q: 'Do you handle returns?', a: 'Yes. Returns are received, checked, and then restocked or set aside as damaged, and your stock updates accordingly.' },

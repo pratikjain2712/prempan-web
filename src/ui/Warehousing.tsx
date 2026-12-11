@@ -1,10 +1,11 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import { WAREHOUSING } from '../content';
 import { HeroObjectScene } from '../three/core/HeroObjectScene';
 import { useSectionProgress } from '../three/core/scroll';
 import { REDUCED } from '../three/core/quality';
 import { WAREHOUSE_CAMERA } from '../three/scenes/warehouse/camera';
 import { BEATS, HOTSPOTS, type HotspotId } from '../three/scenes/warehouse/hotspots';
+import { useNearFrame } from './useNearFrame';
 
 const WarehouseScene = lazy(() => import('../three/scenes/WarehouseScene'));
 
@@ -29,14 +30,15 @@ export function Warehousing() {
   const progress = useSectionProgress(sec, 'pin', 0.5);
   const [active, setActive] = useState(REDUCED ? -1 : 0);
 
-  useEffect(() => {
-    if (REDUCED) return;
-    let raf = 0;
-    let last = -1;
-    const tick = () => {
+  // Last values written, so a still frame touches neither React nor the DOM.
+  const lastBeat = useRef(-1);
+  const lastDot = useRef<Partial<Record<HotspotId, string>>>({});
+  useNearFrame(
+    sec,
+    () => {
       const i = beatAt(progress.current);
-      if (i !== last) {
-        last = i;
+      if (i !== lastBeat.current) {
+        lastBeat.current = i;
         setActive(i);
       }
       // Hotspots are placed over the scene's own box (on phones it is only the top of the pin).
@@ -49,15 +51,18 @@ export function Warehousing() {
           const s = HOTSPOTS[id];
           if (!el) return;
           const on = s.seen && k === i;
-          el.style.transform = `translate3d(${(s.x * w).toFixed(1)}px, ${(s.y * h).toFixed(1)}px, 0)`;
+          const tf = `translate3d(${(s.x * w).toFixed(1)}px, ${(s.y * h).toFixed(1)}px, 0)`;
+          const key = tf + on;
+          if (lastDot.current[id] === key) return;
+          lastDot.current[id] = key;
+          el.style.transform = tf;
           el.classList.toggle('on', on);
         });
       }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [progress]);
+    },
+    [progress],
+    !REDUCED,
+  );
 
   const goTo = (i: number) => {
     const el = sec.current;
@@ -106,7 +111,7 @@ export function Warehousing() {
               const on = active === -1 || active === i;
               return (
                 <li key={s.id} className={on ? 'on' : undefined}>
-                  <button type="button" onClick={() => goTo(i)} aria-current={active === i ? 'step' : undefined} disabled={REDUCED}>
+                  <button type="button" onClick={() => goTo(i)} aria-current={active === i ? 'step' : undefined} disabled={REDUCED} role={REDUCED ? 'none' : undefined}>
                     <span className="wh-name">{s.name}</span>
                   </button>
                   <p className="wh-desc">{s.text}</p>

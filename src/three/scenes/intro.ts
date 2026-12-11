@@ -1,9 +1,19 @@
 /**
- * Opening intro clock, shared by the DOM logo sting and the 3D scene.
- * `introStart` is set when the logo sting begins; the scene reads
- * introElapsed() to bring its lamps up on time (not on scroll). Reduced motion
- * or a returning visitor skips straight to "done".
+ * Page loader bridge. The shutter loader itself is plain HTML/CSS/JS inlined
+ * in index.html (#ld), so it shows before any bundle loads; it rolls up once
+ * the fonts are in and the hero has drawn its first 3D frame (or its poster
+ * has loaded when WebGL is unavailable), or after a 4 s cap. The page calls
+ * loaderReady('scene') to report the hero is drawn.
+ *
+ * The old opening clock (startIntro / lampsOn) is kept for the kit's shutter
+ * demo (HeroShutterScene); the homepage no longer uses it.
  */
+type LoaderApi = { ready: (key: 'fonts' | 'scene') => void; finish: () => void };
+
+export function loaderReady(key: 'fonts' | 'scene') {
+  (window as Window & { prempanLoader?: LoaderApi }).prempanLoader?.ready(key);
+}
+
 let start = -1;
 let skipped = false;
 export const INTRO = {
