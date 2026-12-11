@@ -19,11 +19,11 @@ function validate(v: Values) {
   const e: Partial<Record<Field, string>> = {};
   if (v.name.trim().length < 2) e.name = 'Please enter your name.';
   if (v.company.trim().length < 2) e.company = 'Please enter your company name.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = 'Please enter a valid business email.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = 'Please enter a valid email address.';
   const digits = v.phone.replace(/\D/g, '');
   if (digits.length < 10 || digits.length > 15) e.phone = 'Please enter a phone number with 10 to 15 digits.';
   if (!v.service) e.service = 'Please choose a service.';
-  if (v.volume.trim().length < 2) e.volume = 'Please describe your monthly storage or shipments.';
+  if (v.volume.trim().length < 2) e.volume = 'Please give an approximate monthly volume.';
   return e;
 }
 
@@ -134,7 +134,7 @@ export function Contact() {
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="contact-in">
         <div className="contact-lead">
-          <h2 id="contact-title">Let’s move your business forward.</h2>
+          <h2 id="contact-title">Tell us what you need to move.</h2>
           <p>
             Tell us what you store, what you ship and where it needs to go. We’ll come back with a plan for space,
             handling and transport sized to your volumes.
@@ -183,7 +183,7 @@ export function Contact() {
               {input('company', 'Company', 'text', { autoComplete: 'organization' })}
             </div>
             <div className="row">
-              {input('email', 'Business email', 'email', { autoComplete: 'email', inputMode: 'email', spellCheck: false })}
+              {input('email', 'Email', 'email', { autoComplete: 'email', inputMode: 'email', spellCheck: false })}
               {input('phone', 'Phone', 'tel', { autoComplete: 'tel', inputMode: 'tel' })}
             </div>
             <div className="row">
@@ -210,7 +210,7 @@ export function Contact() {
                   </em>
                 )}
               </label>
-              {input('volume', 'Monthly storage or shipment requirement', 'text', {
+              {input('volume', 'Approximate monthly volume', 'text', {
                 placeholder: 'e.g. 3,000\u00a0sq\u00a0ft or 8,000\u00a0orders a month…',
                 autoComplete: 'off',
               })}
@@ -231,6 +231,12 @@ export function Contact() {
             <button className="btn solid big" type="submit" disabled={status.kind === 'sending'}>
               {status.kind === 'sending' ? 'Sending…' : 'Discuss Your Logistics Requirements'}
             </button>
+            {!ENDPOINT && status.kind === 'idle' && (
+              <p className="form-pending">
+                This form is not connected to an inbox yet. Until it is, please call or email the PREMPAN team using the
+                details alongside.
+              </p>
+            )}
             {status.kind === 'offline' && (
               <div className="form-note" role="status">
                 <p>

@@ -53,14 +53,14 @@ main, .kit-head { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .scene-poster { transition: none; } }
 /* The inventory entry is laid out like the homepage: the scene fills the pinned screen, the copy sits over a dark
    left side (desktop, ~40 %) or over the top ~46 % (phones). */
-#inventory.kit-entry { height: 440vh; }
-#inventory .kit-pin { display: block; }
-#inventory .kit-scene { position: absolute; inset: 0; height: auto; }
-#inventory .kit-pin::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to right, rgba(8, 13, 24, 0.9) 0%, rgba(8, 13, 24, 0.6) 30%, transparent 46%); }
-#inventory .kit-copy { position: absolute; z-index: 2; left: 0; top: 12vh; width: 36%; }
-#inventory .kit-copy dl { display: none; }
+#inventory.kit-entry, #network.kit-entry { height: 440vh; }
+#inventory .kit-pin, #network .kit-pin { display: block; }
+#inventory .kit-scene, #network .kit-scene { position: absolute; inset: 0; height: auto; }
+#inventory .kit-pin::after, #network .kit-pin::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to right, rgba(8, 13, 24, 0.9) 0%, rgba(8, 13, 24, 0.6) 30%, transparent 46%); }
+#inventory .kit-copy, #network .kit-copy { position: absolute; z-index: 2; left: 0; top: 12vh; width: 36%; }
+#inventory .kit-copy dl, #network .kit-copy dl { display: none; }
 .kit-models button[aria-pressed='true'] { color: var(--paper); border-color: var(--sodium); }
 @media (max-width: 820px) {
-  #inventory .kit-pin::after { background: linear-gradient(to bottom, rgba(8, 13, 24, 0.95) 0%, rgba(8, 13, 24, 0.85) 38%, rgba(8, 13, 24, 0.4) 48%, transparent 56%); }
-  #inventory .kit-copy { width: auto; right: 0; top: 2vh; font-size: 0.85rem; }
+  #inventory .kit-pin::after, #network .kit-pin::after { background: linear-gradient(to bottom, rgba(8, 13, 24, 0.95) 0%, rgba(8, 13, 24, 0.85) 38%, rgba(8, 13, 24, 0.4) 48%, transparent 56%); }
+  #inventory .kit-copy, #network .kit-copy { width: auto; right: 0; top: 2vh; font-size: 0.85rem; }
 }

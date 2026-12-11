@@ -253,3 +253,21 @@ export const CONTACT_INFO = {
   email: 'support@prempan.com',
   whatsapp: 'https://wa.me/919373066982',
 } as const;
+
+/* India network (Prompt 7). The map only names locations listed in src/cities.ts. */
+export const NETWORK = {
+  title: 'Connected logistics for growing businesses.',
+  text: 'Logistics and distribution support designed to connect business operations with their destinations.',
+  conceptNote:
+    'The routes on this map illustrate how a logistics network connects. They are not a map of PREMPAN’s coverage.',
+  placeholderNote:
+    'Placeholder locations for preview, not confirmed PREMPAN locations. The final list will replace them.',
+  cta: 'Tell us where your stock needs to go',
+} as const;
+
+/* Closing delivery (Prompt 8). */
+export const CLOSING = {
+  title: 'From our warehouse floor to your customer’s door.',
+  text: 'Let’s build a smarter, more connected logistics operation for your business.',
+  cta: 'Let’s move your business forward.',
+} as const;

@@ -1,125 +1,118 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { NETWORK } from '../content';
+import { CITIES, CITIES_ARE_PLACEHOLDER, NETWORK_IS_CONCEPTUAL, type CityKind } from '../cities';
+import { HeroObjectScene } from '../three/core/HeroObjectScene';
+import { useSectionProgress } from '../three/core/scroll';
+import { REDUCED } from '../three/core/quality';
+import { NETWORK_CAMERA } from '../three/scenes/network/camera';
+
+const NetworkScene = lazy(() => import('../three/scenes/NetworkScene'));
+
+const KIND_LABEL: Record<CityKind, string> = { hq: 'Head office', warehouse: 'Warehouse', service: 'Served by transport' };
+
 /*
- * Cities served. The 3D moment draws the map; this panel carries the words,
- * counts and a searchable list, all derived from CITIES (src/cities.ts).
- * Search results are broadcast as a `prempan:cities` CustomEvent
- * (detail: { names: string[] | null }, null = no filter) so the map can dim
- * the cities that do not match.
+ * India network. A pinned section: scroll drives the map scene (the
+ * dashboard's dots settle, India rises as a raised dark surface, orange
+ * routes light, the confirmed locations appear, the camera travels the
+ * routes, then settles toward the hub for the closing delivery). Only
+ * locations in src/cities.ts are named; while that list holds just the head
+ * office, the routes are a labelled concept, not coverage.
+ * Choosing a location in the list highlights its pin (hover, focus or click).
  */
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { CITIES, CITIES_ARE_SAMPLE, type City, type CityKind } from '../cities';
-
-const KIND_LABEL: Record<CityKind, string> = { hq: 'Head office', warehouse: 'Warehouse', service: 'Delivery' };
-const KIND_ORDER: Record<CityKind, number> = { hq: 0, warehouse: 1, service: 2 };
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-const norm = (s: string) => s.toLocaleLowerCase('en-IN').normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
-
 export function Network() {
-  const [query, setQuery] = useState('');
-  const uid = useId().replace(/:/g, '');
-  const list = useRef<HTMLDivElement>(null);
-  const [scrolls, setScrolls] = useState(false);
+  const sec = useRef<HTMLElement>(null);
+  const progress = useSectionProgress(sec, 'pin', 0.7);
+  const [focus, setFocus] = useState<string | null>(null);
+  const [pinned, setPinned] = useState<string | null>(null);
+  const shown = focus ?? pinned;
+  const [revealed, setRevealed] = useState(REDUCED);
 
-  const sorted = useMemo(
-    () => [...CITIES].sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || a.name.localeCompare(b.name)),
-    [],
-  );
-  const states = new Set(CITIES.map((c) => c.state)).size;
-  const q = norm(query);
-  const matches = (c: City) => !q || norm(c.name).includes(q) || norm(c.state).includes(q);
-  const groups = useMemo(() => {
-    const m = new Map<string, City[]>();
-    sorted.filter(matches).forEach((c) => m.set(c.state, [...(m.get(c.state) ?? []), c]));
-    return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sorted, q]);
-  const matchCount = groups.reduce((n, [, l]) => n + l.length, 0);
-
+  // The location list fades in once the pins have landed on the map.
   useEffect(() => {
-    const names = q ? groups.flatMap(([, l]) => l.map((c) => c.name)) : null;
-    window.dispatchEvent(new CustomEvent('prempan:cities', { detail: { names } }));
-  }, [groups, q]);
-
-  // Only make the list a focusable scroll region when it actually scrolls.
-  useEffect(() => {
-    const el = list.current;
-    if (!el) return;
-    const check = () => setScrolls(el.scrollHeight > el.clientHeight + 1);
-    check();
-    const ro = new ResizeObserver(check);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [groups]);
+    if (REDUCED) return;
+    let raf = 0;
+    const tick = () => {
+      setRevealed(progress.current > 0.45);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [progress]);
 
   return (
-    <section id="network" className="network" data-track aria-labelledby="network-t">
-      <div className="net-pin">
-        <div className="view poster-network" data-moment="network" />
-      </div>
-      <div className="net-panel">
-        <h2 id="network-t">Serving businesses across India</h2>
-        <p className="net-lede">
-          Headquartered in Pune. Tell us where your stock needs to be and we’ll plan storage and transport around it.
-        </p>
-        {CITIES_ARE_SAMPLE && (
-          <p className="net-sample" role="note">
-            Sample data for preview: the cities shown are placeholders, not confirmed coverage.
-          </p>
-        )}
-        {CITIES.length > 1 && (
-          <p className="net-counts">
-            {plural(CITIES.length, 'city', 'cities')} across {plural(states, 'state', 'states')}
-          </p>
-        )}
-        <label className="net-search" htmlFor={`${uid}-q`}>
-          <span>Find your city</span>
-          <input
-            id={`${uid}-q`}
-            type="search"
-            name="city"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Pune, or a state such as Gujarat"
-            autoComplete="off"
-            spellCheck={false}
-            aria-controls={`${uid}-list`}
-          />
-        </label>
-        <p className="sr-only" role="status" aria-live="polite">
-          {q ? plural(matchCount, 'city matches', 'cities match') : ''}
-        </p>
-        <div
-          id={`${uid}-list`}
-          ref={list}
-          className="net-list"
-          {...(scrolls ? { tabIndex: 0, role: 'region', 'aria-label': 'Cities by state' } : {})}
+    <section id="network" className="net3" ref={sec} aria-labelledby="network-t">
+      <div className="net3-pin">
+        <HeroObjectScene
+          className="net3-view"
+          camera={NETWORK_CAMERA}
+          lighting="studioDark"
+          range="pin"
+          track={sec}
+          still={0.7}
+          drift={0}
+          poster={<div className="net3-poster" />}
+          label="Map of India with logistics routes"
+          environment={{ background: 'transparent', floor: 0, shadow: false, haze: false }}
         >
-          {groups.length > 0 ? (
-            groups.map(([state, cities]) => (
-              <div key={state} className="net-state">
-                <h3>{state}</h3>
-                <ul>
-                  {cities.map((c) => (
-                    <li key={c.name} className={`kind-${c.kind}`}>
-                      <span translate="no">{c.name}</span>
-                      <span className="net-kind">{KIND_LABEL[c.kind]}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          ) : (
-            <p className="net-empty">
-              No listed city matches “{query.trim()}”. <a href="#contact">Ask us about coverage for your city.</a>
-            </p>
-          )}
+          <Suspense fallback={null}>
+            <NetworkScene highlight={shown} />
+          </Suspense>
+        </HeroObjectScene>
+        <div className="net3-scrim" aria-hidden="true" />
+
+        <div className="net3-copy">
+          <h2 id="network-t">{NETWORK.title}</h2>
+          <p className="net3-text">{NETWORK.text}</p>
+
+          <div className={`net3-places${revealed ? ' is-in' : ''}`}>
+            {CITIES.length > 1 && (
+              <p className="net3-count">
+                {CITIES.length} locations across {new Set(CITIES.map((c) => c.state)).size} states
+              </p>
+            )}
+            <ul aria-label="PREMPAN locations" className={CITIES.length > 1 ? 'is-many' : undefined}>
+              {CITIES.map((c) => (
+                <li key={c.name}>
+                  <button
+                    type="button"
+                    aria-pressed={pinned === c.name}
+                    onMouseEnter={() => setFocus(c.name)}
+                    onMouseLeave={() => setFocus(null)}
+                    onFocus={() => setFocus(c.name)}
+                    onBlur={() => setFocus(null)}
+                    onClick={() => setPinned((p) => (p === c.name ? null : c.name))}
+                  >
+                    <span className={`net3-dot kind-${c.kind}`} aria-hidden="true" />
+                    <span className="net3-name" translate="no">{c.name}</span>
+                    <span className="net3-kind">
+                      {CITIES.length > 1 ? (c.kind === 'hq' ? 'Head office' : c.state) : `${c.note ?? KIND_LABEL[c.kind]}, ${c.state}`}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {CITIES_ARE_PLACEHOLDER && (
+              <p className="net3-note net3-placeholder" role="note">
+                {NETWORK.placeholderNote}
+              </p>
+            )}
+            {NETWORK_IS_CONCEPTUAL && (
+              <p className="net3-note" role="note">
+                {NETWORK.conceptNote}
+              </p>
+            )}
+            <a className="net3-cta" href="#contact">
+              {NETWORK.cta}
+            </a>
+          </div>
         </div>
-        <p className="net-credit">
-          Map boundary:{' '}
-          <a href="https://github.com/datameet/maps" target="_blank" rel="noopener noreferrer">
-            DataMeet India (CC BY 4.0)
-          </a>
-        </p>
       </div>
+      <p className="net3-credit">
+        Map boundary:{' '}
+        <a href="https://github.com/datameet/maps" target="_blank" rel="noopener noreferrer">
+          DataMeet India (CC BY 4.0)
+        </a>
+      </p>
     </section>
   );
 }
