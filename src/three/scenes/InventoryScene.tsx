@@ -297,7 +297,10 @@ export default function InventoryScene({ focus = -1 }: { focus?: number }) {
     nb.uAspect.value = aspect;
 
     // map
-    R.map.set(S.map, t);
+    // The India map now belongs to the network section alone; here the panels
+    // just fold down and fade, so the two maps are never on screen together.
+    R.map.set(0, t);
+    R.map.group.visible = false;
   });
 
   return (
