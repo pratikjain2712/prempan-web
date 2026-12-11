@@ -39,7 +39,8 @@ export function Warehousing() {
         last = i;
         setActive(i);
       }
-      const box = pin.current;
+      // Hotspots are placed over the scene's own box (on phones it is only the top of the pin).
+      const box = (pin.current?.querySelector('.wh-scene') as HTMLElement | null) ?? pin.current;
       if (box) {
         const w = box.clientWidth;
         const h = box.clientHeight;

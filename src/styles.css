@@ -1237,3 +1237,15 @@ h2 {
   .close3 { height: auto; }
   .close3-pin { position: relative; height: 100vh; }
 }
+
+/* Phones: the 3D sits at the top of each pinned section and the words below it,
+ * so the hero object leads (warehousing, inventory, network). */
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .wh, .inv, .net3 { --split: 52vh; }
+  .wh-scene, .wh-dots, .inv-scene, .net3-view { inset: auto; top: var(--bar); left: 0; right: 0; height: var(--split); }
+  .wh-copy, .inv-copy, .net3-copy { top: calc(var(--bar) + var(--split) + 1.5vh); bottom: auto; }
+  .wh-scrim, .inv-scrim, .net3-scrim {
+    background: linear-gradient(to bottom, var(--night) 0, transparent calc(var(--bar) + 4vh), transparent calc(var(--bar) + var(--split) - 12vh), var(--night) calc(var(--bar) + var(--split)), var(--night) 100%);
+  }
+  .wh-list { margin-top: 12px; }
+}
