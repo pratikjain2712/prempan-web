@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Mark } from './Mark';
 import { onScrollFrame } from './scroll';
+import { homeHref, pageHref } from '../site';
 
 export const NAV = [
-  { href: '#solutions', label: 'Solutions' },
-  { href: '#journey', label: 'How we work' },
-  { href: '#brands', label: 'Brands' },
-  { href: '#network', label: 'Network' },
+  { href: pageHref('warehousing'), label: 'Warehousing' },
+  { href: homeHref('#solutions'), label: 'Solutions' },
+  { href: pageHref('stock'), label: 'Stock visibility' },
+  { href: pageHref('industries'), label: 'Industries' },
+  { href: homeHref('#network'), label: 'Network' },
 ];
 
 export function TopBar() {
@@ -54,7 +56,7 @@ export function TopBar() {
 
   return (
     <header className={`top${solid || open ? ' solid' : ''}${open ? ' open' : ''}`}>
-      <a className="brand" href="#top" translate="no" aria-label="PREMPAN, back to top">
+      <a className="brand" href={pageHref('home')} translate="no" aria-label="PREMPAN home">
         <Mark />
         <span>PREMPAN</span>
       </a>
@@ -65,7 +67,7 @@ export function TopBar() {
           </a>
         ))}
       </nav>
-      <a className="btn fill top-cta" href="#contact">
+      <a className="btn fill top-cta" href={pageHref('contact')}>
         Get in touch
       </a>
       <button
@@ -87,7 +89,7 @@ export function TopBar() {
               {n.label}
             </a>
           ))}
-          <a className="btn fill" href="#contact">
+          <a className="btn fill" href={pageHref('contact')}>
             Get in touch
           </a>
         </nav>

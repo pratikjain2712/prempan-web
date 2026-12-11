@@ -1,17 +1,14 @@
 import { CONTACT_INFO } from '../content';
 import { telHref } from './Contact';
 import { Mark } from './Mark';
-import { NAV } from './TopBar';
+import { PAGES, pageHref } from '../site';
 
-const FOOT_NAV = [
-  ...NAV,
-  { href: '#contact', label: 'Contact' },
-];
+const FOOT_NAV = PAGES.filter((p) => p.id !== 'home').map((p) => ({ href: pageHref(p.id), label: p.nav }));
 
 export function Footer() {
   return (
     <footer className="foot">
-      <a className="brand" href="#top" translate="no" aria-label="PREMPAN, back to top">
+      <a className="brand" href={pageHref('home')} translate="no" aria-label="PREMPAN home">
         <Mark />
         <span>PREMPAN</span>
       </a>

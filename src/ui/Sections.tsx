@@ -11,6 +11,10 @@ import { useSectionProgress } from '../three/core/scroll';
 import { REDUCED } from '../three/core/quality';
 import { useNearFrame } from './useNearFrame';
 
+import { pageHref, type PageId } from '../site';
+
+const SOLUTION_PAGE: Record<string, PageId> = { b2b: 'b2b', ecom: 'ecom', qc: 'qc', cf: 'cf' };
+
 const BusinessModelsScene = lazy(() => import('../three/scenes/BusinessModelsScene'));
 
 export function Challenge() {
@@ -52,13 +56,15 @@ export function Challenge() {
  * The selector is a real tablist (arrow keys, Home, End), and the panel with
  * the model's message and services sits outside the view.
  */
-export function Solutions() {
+export function Solutions({ only }: { only?: number } = {}) {
   const sec = useRef<HTMLElement>(null);
   const progress = useSectionProgress(sec, 'pin', 0);
-  const [active, setActive] = useState(0);
+  const single = only !== undefined;
+  const [active, setActive] = useState(only ?? 0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const list = useRef<HTMLDivElement>(null);
-  const n = SOLUTIONS.length;
+  // One model (a service page): the whole pinned scroll is that model's band.
+  const n = single ? 1 : SOLUTIONS.length;
   /** Progress through the current model's band (0..1): drives in-scene action such as loading and wrapping the B2B pallet. */
   const phase = useRef(REDUCED ? 1 : 0);
 
@@ -70,12 +76,13 @@ export function Solutions() {
     () => {
       const i = Math.min(n - 1, Math.floor(progress.current * n));
       phase.current = Math.min(1, Math.max(0, progress.current * n - i));
+      if (single) return;
       if (i !== lastBand.current) {
         lastBand.current = i;
         setActive(i);
       }
     },
-    [progress, n],
+    [progress, n, single],
     !REDUCED,
   );
 
@@ -119,7 +126,7 @@ export function Solutions() {
   const s = SOLUTIONS[active];
 
   return (
-    <section id="solutions" className="solutions bm" ref={sec} aria-labelledby="solutions-t">
+    <section id="solutions" className={`solutions bm${single ? ' one' : ''}`} ref={sec} aria-labelledby="solutions-t">
       <div className="bm-pin">
       <div className="bm-view">
         <HeroObjectScene
@@ -139,33 +146,34 @@ export function Solutions() {
         </HeroObjectScene>
       </div>
       <div className="bm-side">
-        <h2 id="solutions-t">{SOLUTIONS_TITLE}</h2>
-        <div ref={list} className="bm-tabs" role="tablist" aria-label="Business models" onKeyDown={onKey}>
-          {SOLUTIONS.map((m, i) => (
-            <button
-              key={m.id}
-              ref={(el) => (tabs.current[i] = el)}
-              id={`tab-${m.id}`}
-              type="button"
-              role="tab"
-              aria-selected={i === active}
-              aria-controls={`panel-${m.id}`}
-              tabIndex={i === active ? 0 : -1}
-              className="bm-tab"
-              onClick={() => select(i, false)}
-            >
-              {m.tab}
-            </button>
-          ))}
-        </div>
+        <h2 id="solutions-t">{single ? s.title : SOLUTIONS_TITLE}</h2>
+        {!single && (
+          <div ref={list} className="bm-tabs" role="tablist" aria-label="Business models" onKeyDown={onKey}>
+            {SOLUTIONS.map((m, i) => (
+              <button
+                key={m.id}
+                ref={(el) => (tabs.current[i] = el)}
+                id={`tab-${m.id}`}
+                type="button"
+                role="tab"
+                aria-selected={i === active}
+                aria-controls={`panel-${m.id}`}
+                tabIndex={i === active ? 0 : -1}
+                className="bm-tab"
+                onClick={() => select(i, false)}
+              >
+                {m.tab}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="bm-panels">
-          {SOLUTIONS.map((m, i) => (
+          {SOLUTIONS.map((m, i) =>
+            single && i !== active ? null : (
             <div
               key={m.id}
               id={`panel-${m.id}`}
-              role="tabpanel"
-              aria-labelledby={`tab-${m.id}`}
-              tabIndex={0}
+              {...(single ? {} : { role: 'tabpanel', 'aria-labelledby': `tab-${m.id}`, tabIndex: 0 })}
               hidden={i !== active}
               className="bm-panel"
             >
@@ -183,7 +191,8 @@ export function Solutions() {
                 ))}
               </ul>
             </div>
-          ))}
+            ),
+          )}
         </div>
       </div>
       </div>
@@ -203,7 +212,7 @@ const MOCK = [
 
 export function Visibility() {
   return (
-    <section id="visibility" className="sec visibility" aria-labelledby="visibility-t">
+    <section id="stock-views" className="sec visibility" aria-labelledby="visibility-t">
       <div className="vis-copy">
         <div className="sec-head">
           <h2 id="visibility-t">{VISIBILITY.title}</h2>
@@ -277,7 +286,9 @@ export function SolutionsOverview() {
       <ul className="solo-list">
         {SOLUTIONS.map((m) => (
           <li key={m.id}>
-            <h3>{m.tab}</h3>
+            <h3>
+              <a href={pageHref(SOLUTION_PAGE[m.id])}>{m.tab}</a>
+            </h3>
             <div>
               <p className="solo-msg">{m.message}</p>
               <p>{m.text}</p>
@@ -285,7 +296,10 @@ export function SolutionsOverview() {
           </li>
         ))}
       </ul>
-      <p className="solo-also">{SERVICES_ALSO}</p>
+      <p className="solo-also">
+        {SERVICES_ALSO} See <a href={pageHref('warehousing')}>warehousing</a>,{' '}
+        <a href={pageHref('stock')}>stock visibility</a> and the <a href={pageHref('industries')}>industries we serve</a>.
+      </p>
     </section>
   );
 }

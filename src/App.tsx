@@ -13,7 +13,13 @@ import { Network } from './ui/Network';
 import { Closing } from './ui/Closing';
 import { Contact } from './ui/Contact';
 import { Footer } from './ui/Footer';
-import { Challenge, SolutionsOverview, Brands } from './ui/Sections';
+import { Challenge, SolutionsOverview, Solutions, Brands, Why, Faq, Visibility } from './ui/Sections';
+import { Warehousing } from './ui/Warehousing';
+import { Services, How, Industries } from './ui/Lists';
+import { Inventory } from './ui/Inventory';
+import { PageHead, Details, PageCta } from './ui/Page';
+import { SOLUTIONS } from './content';
+import { PAGE_ID, type PageId } from './site';
 import { bindInPageLinks } from './ui/scroll';
 
 // The shared React Three Fiber canvas.
@@ -35,16 +41,81 @@ export function App() {
       )}
       <TopBar />
       <main id="main" tabIndex={-1}>
-        <Hero webgl={webgl && !r3fLost} />
-        <Challenge />
-        <Journey />
-        <SolutionsOverview />
-        <Brands />
-        <Network />
-        <Closing />
-        <Contact />
+        <PageBody page={PAGE_ID} webgl={webgl && !r3fLost} />
       </main>
       <Footer />
     </>
   );
+}
+
+const MODEL_INDEX: Partial<Record<PageId, number>> = { b2b: 0, ecom: 1, qc: 2, cf: 3 };
+
+/** What each page shows. Inner pages reuse the homepage's sections and 3D scenes. */
+function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
+  const model = MODEL_INDEX[page];
+  if (model !== undefined) {
+    const m = SOLUTIONS[model];
+    return (
+      <>
+        <PageHead />
+        <Solutions only={model} />
+        <Details title="What we handle" items={m.points} also={m.tags} />
+        <How />
+        <Why />
+        <PageCta />
+      </>
+    );
+  }
+  switch (page) {
+    case 'warehousing':
+      return (
+        <>
+          <PageHead />
+          <Warehousing />
+          <Services />
+          <How />
+          <Why />
+          <PageCta />
+        </>
+      );
+    case 'stock':
+      return (
+        <>
+          <PageHead />
+          <Inventory />
+          <Visibility />
+          <PageCta />
+        </>
+      );
+    case 'industries':
+      return (
+        <>
+          <PageHead />
+          <Industries />
+          <Brands />
+          <PageCta />
+        </>
+      );
+    case 'contact':
+      return (
+        <>
+          <PageHead />
+          <Contact />
+          <Faq />
+        </>
+      );
+    default:
+      return (
+        <>
+          <Hero webgl={webgl} />
+          <Challenge />
+          <Journey />
+          <SolutionsOverview />
+          <Brands />
+          <Network />
+          <Closing />
+          <Contact />
+        </>
+      );
+  }
 }

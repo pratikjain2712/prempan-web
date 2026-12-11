@@ -1,3 +1,4 @@
+import { ROOT } from '../site';
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { HERO } from '../content';
 import { HeroObjectScene } from '../three/core/HeroObjectScene';
@@ -5,7 +6,7 @@ import { HERO_STAGE_CAMERA, STAGE_STILL } from '../three/scenes/hero/stage';
 import { loaderReady } from '../three/scenes/intro';
 
 const HeroStageScene = lazy(() => import('../three/scenes/hero/HeroStageScene').then((m) => ({ default: m.HeroStageScene })));
-const POSTER = './hero/poster.jpg';
+const POSTER = `${ROOT}hero/poster.jpg`;
 
 /*
  * Opening. The page loader (the roller shutter inlined in index.html) rolls

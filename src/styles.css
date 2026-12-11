@@ -1302,3 +1302,32 @@ h2 {
 @media (max-width: 700px) {
   .solo-list li { grid-template-columns: 1fr; gap: 10px; padding: 24px 0 26px; }
 }
+
+/* ---------- Inner pages ---------- */
+.page-head { padding-top: calc(var(--bar, 64px) + clamp(56px, 10vh, 120px)); padding-bottom: clamp(48px, 8vh, 96px); border-bottom: 1px solid var(--line); }
+.page-head h1 { font: 200 clamp(2.6rem, 6vw, 5rem) / 1.02 var(--font); letter-spacing: -0.035em; max-width: 16ch; text-wrap: balance; }
+.page-lede { margin-top: 24px; color: var(--fog); font-size: clamp(1.05rem, 1.4vw, 1.25rem); max-width: 48ch; }
+.crumbs ol { display: flex; gap: 10px; list-style: none; padding: 0; margin: 0 0 28px; color: var(--fog); font-size: 0.9rem; }
+.crumbs li + li::before { content: '/'; margin-right: 10px; opacity: 0.6; }
+.crumbs a { color: var(--fog); }
+.crumbs a:hover { color: var(--paper); }
+.details { background: var(--steel); }
+.details-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 6vw, 112px); align-items: start; }
+.details-list { list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--line); }
+.details-list li { padding: 20px 0; border-top: 1px solid var(--line); font-size: clamp(1.05rem, 1.3vw, 1.2rem); }
+.details-also { margin-top: 20px; color: var(--fog); }
+.page-cta { text-align: left; border-top: 1px solid var(--line); }
+.page-cta p { margin: 20px 0 32px; color: var(--fog); max-width: 48ch; }
+.solo-list h3 a { color: inherit; text-decoration: none; background: linear-gradient(var(--sodium), var(--sodium)) 0 100% / 0 1px no-repeat; transition: background-size 0.25s; }
+.solo-list h3 a:hover, .solo-list h3 a:focus-visible { background-size: 100% 1px; }
+.solo-list h3 a::after { content: ''; display: inline-block; width: 0.5em; height: 0.5em; margin-left: 0.4em; border-top: 1.5px solid var(--sodium); border-right: 1.5px solid var(--sodium); transform: translateY(-0.12em) rotate(45deg); }
+.solo-also a { color: var(--paper); }
+.solutions.bm.one { height: 220vh; }
+.bm.one .bm-points, .bm.one .bm-tags { display: none; }
+@media (max-width: 900px) {
+  .solutions.bm.one { height: 240vh; }
+  .details-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solutions.bm.one { height: auto; }
+}

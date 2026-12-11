@@ -1,3 +1,4 @@
+import { ROOT } from '../../site';
 /**
  * Shared asset registry. Each hero object has one entry: its real-world
  * size (metres, used for framing and layout) and an optional GLB.
@@ -48,4 +49,4 @@ export const ASSETS: Record<AssetId, AssetSpec> = {
 };
 
 /** Public URL for an asset file, safe under the './' base. */
-export const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+export const assetUrl = (path: string) => `${ROOT}${path}`;

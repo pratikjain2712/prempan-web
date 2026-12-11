@@ -34,7 +34,7 @@ jobs:
       # the internal 3D kit page out of the published site.
       - name: Mark as preview (no indexing)
         run: |
-          sed -i 's#<head>#<head>\n    <meta name="robots" content="noindex, nofollow" />#' dist/index.html
+          find dist -name '*.html' -exec sed -i 's#<head>#<head>\n    <meta name="robots" content="noindex, nofollow" />#' {} +
           printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
           rm -f dist/kit.html
       - uses: actions/configure-pages@v5
