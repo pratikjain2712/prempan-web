@@ -67,6 +67,10 @@ export { MODELS_CAMERA } from './models/camera';
 const N = ISLANDS.length;
 const LOW = QUALITY === 'low';
 
+/** Scale of the picked item (the signature carton, shrunk to a small pack). */
+const PICK_ITEM = 0.36;
+/** Ecommerce: where the hero carton starts (before the arch) and stops (downstream). */
+const ECOM_RUN = { from: -1.25, to: 0.95 };
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const smooth = (v: number) => {
   const t = clamp01(v);
@@ -291,6 +295,8 @@ function buildRuntime(i: number, exposure: number): Runtime {
     const at = (x: number, ry: number) => new THREE.Matrix4().compose(new THREE.Vector3(x, CONVEYOR.top, ECOM.conveyor.z), new THREE.Quaternion().setFromAxisAngle(_y, ry), new THREE.Vector3(1, 1, 1));
     full = [at(ECOM.hero.x, 0), at(ECOM.queue.x, 0.02)];
   }
+  // quick commerce: one small signature carton, the item picked from the lit location into the tote
+  if (i === 2) full = [new THREE.Matrix4().makeScale(PICK_ITEM, PICK_ITEM, PICK_ITEM)];
   if (i === 3) plain = [...onPallet(CNF.hero, CNF.hero.layers), ...onPallet(CNF.stack, CNF.stack.layers), ...onPallet({ ...CNF.inside, yaw: 0 }, CNF.inside.layers)];
   // phones: pallet loads without tape and labels (2 draw calls fewer; too small to read there)
   const cartons = nightCartons(L, extra, full, plain, LOW && full.length === 0);
@@ -326,6 +332,13 @@ const BUILT = [
   { island: 0, which: 'b2b' as const, layers: B2B.hero.layers },
   { island: 3, which: 'cnf' as const, layers: CNF.hero.layers },
 ];
+/** Inside the picked tote on the dispatch bench, island 2's frame. */
+const TOTE_IN = (() => {
+  const { x, z, yaw, top } = QCOM.bench;
+  const c = Math.cos(yaw);
+  const sn = Math.sin(yaw);
+  return new THREE.Vector3(x + c * QCOM.tote.x + sn * QCOM.tote.z, top + 0.05, z - sn * QCOM.tote.x + c * QCOM.tote.z);
+})();
 const SLOTS = BUILT.map((b) => palletSlots(b.layers));
 const B2B_FRAME = new THREE.Matrix4().compose(new THREE.Vector3(B2B.hero.x, 0, B2B.hero.z), new THREE.Quaternion().setFromAxisAngle(_y, B2B.hero.yaw), new THREE.Vector3(1, 1, 1));
 const _carry = { pos: new THREE.Vector3(), yaw: 0, plate: 0 };
@@ -339,7 +352,9 @@ export type BusinessModelsProps = {
    * (1 with reduced motion; default 1). B2B: cartons are set down layer by
    * layer (0.05-0.55), the stack is wrapped (0.55-0.85), the forklift edges
    * in (0.85-1). C&F: load (0.05-0.45), wrap (0.45-0.7), the pallet rides the
-   * tail lift into the trailer (0.7-1). Exact in reverse.
+   * tail lift into the trailer (0.7-1). Ecommerce: the carton runs through
+   * the scanner arch and on downstream. Quick commerce: the lit location
+   * pulses, the item is picked (0.2-0.75) and set in the tote. Exact in reverse.
    */
   phase?: MutableRefObject<number>;
 };
@@ -502,6 +517,8 @@ export default function BusinessModelsScene({ model, phase }: BusinessModelsProp
   }, [rt]);
 
   const arrive = useRef<number[]>(Array.from({ length: N }, () => 1));
+  /** The lit pick location in island 2's frame, read once the shelf has mounted. */
+  const pickFrom = useRef<THREE.Vector3 | null>(null);
 
   useFrame((state, dt) => {
     if (state.scene.fog) state.scene.fog = null;
@@ -610,16 +627,41 @@ export default function BusinessModelsScene({ model, phase }: BusinessModelsProp
         ao[2].set(f.position.x - 0.35, f.position.z, 1.05, 0.55);
         ak[2].set(0, 0.6);
       } else if (i === 1) {
-        // the carton rolls out of the arch into its place; the curtain reads it
-        const x = ECOM.hero.from + (ECOM.hero.x - ECOM.hero.from) * a;
+        // the carton runs down the conveyor with the page: through the arch, read, and on downstream
+        const run = phaseRef.current ? ph : a;
+        const x = phaseRef.current ? ECOM_RUN.from + (ECOM_RUN.to - ECOM_RUN.from) * smooth(run) : ECOM.hero.from + (ECOM.hero.x - ECOM.hero.from) * a;
         r.cartons.set(0, _m.compose(_v.set(x, CONVEYOR.top, ECOM.conveyor.z), _q.identity(), _s.set(1, 1, 1)));
         r.cartons.commit();
-        const scan = reduced ? 0.75 : 0.55 + 0.35 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.2), 2);
-        poseScanner(scanner.current, { scanning: scan * w, done: false, sweep: reduced ? 0 : Math.sin(t * 1.1) * 0.5 });
+        const under = clamp01(1 - Math.abs(x - ECOM.scanner.x) / 0.5);
+        const idle = reduced ? 0.75 : 0.55 + 0.35 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.2), 2);
+        const scan = phaseRef.current ? 0.25 + 0.75 * smooth(under) : idle;
+        const read = phaseRef.current ? x > ECOM.scanner.x + 0.25 : false;
+        poseScanner(scanner.current, { scanning: scan * w, done: read, sweep: reduced ? 0 : Math.sin(t * 1.1) * 0.5 * under });
         const sp = live.current.sprite;
         if (sp) sp.visible = w > 0.6;
       } else if (i === 2) {
-        const pulse = reduced ? 0.85 : 0.6 + 0.4 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.6), 2);
+        // the lit location pulses, the item is lifted out, carried in an arc and set in the tote
+        const run = phaseRef.current ? ph : 1;
+        const g2 = islands.current[2];
+        if (!pickFrom.current && shelf.current && g2) {
+          const h = shelf.current.getObjectByName('pickHalo');
+          if (h) {
+            g2.updateWorldMatrix(true, true);
+            pickFrom.current = g2.worldToLocal(h.getWorldPosition(new THREE.Vector3()));
+          }
+        }
+        const from = pickFrom.current;
+        const lift = smooth(clamp01((run - 0.2) / 0.55));
+        const sc = PICK_ITEM * Math.max(1e-3, smooth(clamp01((run - 0.05) / 0.15)));
+        if (from) {
+          _v.lerpVectors(from, TOTE_IN, lift);
+          _v.y += Math.sin(Math.PI * lift) * 0.32;
+        } else _v.copy(TOTE_IN);
+        _q.setFromAxisAngle(_y, QCOM.bench.yaw * lift);
+        r.cartons.set(0, _m.compose(_v, _q, _s.set(sc, sc, sc)));
+        r.cartons.commit();
+        const beat = reduced ? 0.85 : 0.6 + 0.4 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.6), 2);
+        const pulse = beat * (1 - 0.7 * smooth(clamp01((run - 0.7) / 0.25)));
         r.L.uBeacon.value = pulse;
         if (live.current.haloMat) live.current.haloMat.opacity = 0.4 * pulse * w * w;
       }
