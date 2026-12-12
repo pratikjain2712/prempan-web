@@ -17,9 +17,9 @@ import { Challenge, SolutionsOverview, Solutions, Brands, Why, Faq, Visibility }
 import { Warehousing } from './ui/Warehousing';
 import { Services, How, Industries } from './ui/Lists';
 import { Inventory } from './ui/Inventory';
-import { PageHead, Details, PageCta } from './ui/Page';
-import { SOLUTIONS } from './content';
-import { PAGE_ID, type PageId } from './site';
+import { PageHead, Details, PageCta, NextChapter, StoryStep } from './ui/Page';
+import { INVENTORY, SOLUTIONS, SOLUTION_STEPS, WAREHOUSING } from './content';
+import { PAGE_ID, pageHref, type PageId } from './site';
 import { bindInPageLinks } from './ui/scroll';
 
 // The shared React Three Fiber canvas.
@@ -60,8 +60,8 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
         <PageHead />
         <Solutions only={model} />
         <Details title="What we handle" items={m.points} also={m.tags} />
-        <How />
-        <Why />
+        <How title={`How ${m.tab.toLowerCase().replace('b2b', 'B2B').replace('c&f', 'C&F')} works`} intro={m.kicker} steps={SOLUTION_STEPS[m.id]} />
+        <NextChapter />
         <PageCta />
       </>
     );
@@ -75,6 +75,7 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
           <Services />
           <How />
           <Why />
+          <NextChapter />
           <PageCta />
         </>
       );
@@ -84,6 +85,7 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
           <PageHead />
           <Inventory />
           <Visibility />
+          <NextChapter />
           <PageCta />
         </>
       );
@@ -93,6 +95,7 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
           <PageHead />
           <Industries />
           <Brands />
+          <NextChapter />
           <PageCta />
         </>
       );
@@ -109,9 +112,28 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
         <>
           <Hero webgl={webgl} />
           <Challenge />
-          <Journey />
-          <SolutionsOverview />
           <Brands />
+          <Journey />
+          <StoryStep
+            id="warehouse-floor"
+            title={WAREHOUSING.title}
+            text={WAREHOUSING.text}
+            image="warehouse/poster.jpg"
+            alt="A forklift lifting a pallet of PREMPAN cartons beside storage racks and a loading dock."
+            href={pageHref('warehousing')}
+            link="See warehousing services"
+          />
+          <SolutionsOverview />
+          <StoryStep
+            id="control-room"
+            title={INVENTORY.title}
+            text={INVENTORY.text}
+            image="inventory/poster.jpg"
+            alt="Glass panels of a stock dashboard floating above a scanned PREMPAN carton."
+            href={pageHref('stock')}
+            link="See stock visibility"
+            note="Illustration with demonstration data."
+          />
           <Network />
           <Closing />
           <Contact />

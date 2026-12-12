@@ -136,3 +136,9 @@ export const pageHref = (id: PageId) => {
 
 /** Link to a homepage section: a plain hash on the homepage, else via the root. */
 export const homeHref = (hash: string) => (PAGE_ID === 'home' ? hash : `${ROOT}${hash}`);
+
+/**
+ * The story, page by page: each inner page ends with a link to the next
+ * chapter. Network is a homepage section.
+ */
+export const CHAPTERS: (PageId | 'network')[] = ['warehousing', 'b2b', 'ecom', 'qc', 'cf', 'stock', 'network', 'contact'];

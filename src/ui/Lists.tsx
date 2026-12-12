@@ -19,15 +19,19 @@ export function Services() {
   );
 }
 
-export function How() {
+export function How({
+  title = 'How it works',
+  intro = 'Four steps from first conversation to your first dispatched order.',
+  steps = STEPS,
+}: { title?: string; intro?: string; steps?: readonly { name: string; text: string }[] } = {}) {
   return (
     <section id="how" className="sec how" aria-labelledby="how-t">
       <div className="sec-head">
-        <h2 id="how-t">How it works</h2>
-        <p>Four steps from first conversation to your first dispatched order.</p>
+        <h2 id="how-t">{title}</h2>
+        <p>{intro}</p>
       </div>
       <ol className="how-row">
-        {STEPS.map((s, i) => (
+        {steps.map((s, i) => (
           <li key={s.name}>
             <span className="how-n" aria-hidden="true">
               {i + 1}

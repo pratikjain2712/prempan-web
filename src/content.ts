@@ -195,6 +195,34 @@ export const SOLUTIONS = [
   },
 ] as const;
 
+/** How each service runs, step by step. Built from each model's points above; no new claims. */
+export const SOLUTION_STEPS: Record<string, readonly { name: string; text: string }[]> = {
+  b2b: [
+    { name: 'Stock received', text: 'Inbound loads are counted and checked against your purchase order.' },
+    { name: 'Stored by batch', text: 'Put away with batch and expiry recorded, in shared or dedicated space.' },
+    { name: 'Orders picked to PO', text: 'Each purchase order is picked, packed and made ready for dispatch.' },
+    { name: 'Dispatched in planned loads', text: 'Full and part truck loads on planned routes to distributors and retail chains.' },
+  ],
+  ecom: [
+    { name: 'Orders come in', text: 'Single orders from your website and online marketplaces.' },
+    { name: 'Picked and packed', text: 'Packed to each marketplace’s rules, with your custom packaging and inserts.' },
+    { name: 'Handed to couriers', text: 'Labelled and handed over to courier partners, with dispatch tracked.' },
+    { name: 'Returns handled', text: 'Returns received, checked and restocked.' },
+  ],
+  qc: [
+    { name: 'Stock held by SKU', text: 'Your stock stored and ready to pick, SKU by SKU.' },
+    { name: 'PO prepared', text: 'Each platform purchase order prepared to the platform’s format.' },
+    { name: 'Picked and packed', text: 'Scan-based picking and platform-compliant packing.' },
+    { name: 'Dispatched to the appointment', text: 'Sent to the booked appointment, with rejections and RTOs handled.' },
+  ],
+  cf: [
+    { name: 'Factory stock received', text: 'Stock from your factory received into the depot and stored.' },
+    { name: 'Orders invoiced', text: 'Distributor orders billed on your behalf.' },
+    { name: 'Dispatched to distributors', text: 'Sent to distributors and channel partners.' },
+    { name: 'Reported by channel', text: 'Stock and sales reporting by channel, so the paperwork stays straight.' },
+  ],
+};
+
 /** Inventory visibility (v3 Prompt 6). Demonstration data only; no live-system or integration claims. */
 export const INVENTORY = {
   title: 'Your stock. Your orders. Your visibility.',
