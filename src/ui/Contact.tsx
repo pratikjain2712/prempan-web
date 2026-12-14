@@ -232,7 +232,7 @@ export function Contact() {
               />
             </label>
             <button className="btn solid big" type="submit" disabled={status.kind === 'sending'}>
-              {status.kind === 'sending' ? 'Sending…' : 'Discuss Your Logistics Requirements'}
+              {status.kind === 'sending' ? 'Sending…' : 'Discuss your logistics requirements'}
             </button>
             {!ENDPOINT && status.kind === 'idle' && (
               <p className="form-pending">

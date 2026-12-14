@@ -13,7 +13,7 @@ import { Network } from './ui/Network';
 import { Closing } from './ui/Closing';
 import { Contact } from './ui/Contact';
 import { Footer } from './ui/Footer';
-import { Challenge, SolutionsOverview, Solutions, Brands, Why, Faq, Visibility } from './ui/Sections';
+import { Challenge, OnePartner, SolutionsOverview, Solutions, Brands, Why, Faq, Visibility } from './ui/Sections';
 import { Warehousing } from './ui/Warehousing';
 import { Services, How, Industries } from './ui/Lists';
 import { Inventory } from './ui/Inventory';
@@ -75,6 +75,7 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
           <Services />
           <How />
           <Why />
+          <OnePartner />
           <NextChapter />
           <PageCta />
         </>
@@ -111,14 +112,14 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
       return (
         <>
           <Hero webgl={webgl} />
-          <Challenge />
-          <Brands />
+          <Challenge points={false} />
+          <Brands strip />
           <Journey />
           <StoryStep
             id="warehouse-floor"
             title={WAREHOUSING.title}
             text={WAREHOUSING.text}
-            image="warehouse/poster.jpg"
+            image="home/warehouse-floor.jpg"
             alt="A forklift lifting a pallet of PREMPAN cartons beside storage racks and a loading dock."
             href={pageHref('warehousing')}
             link="See warehousing services"
@@ -128,7 +129,7 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
             id="control-room"
             title={INVENTORY.title}
             text={INVENTORY.text}
-            image="inventory/poster.jpg"
+            image="home/control-room.jpg"
             alt="Glass panels of a stock dashboard floating above a scanned PREMPAN carton."
             href={pageHref('stock')}
             link="See stock visibility"

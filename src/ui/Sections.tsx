@@ -11,13 +11,13 @@ import { useSectionProgress } from '../three/core/scroll';
 import { REDUCED } from '../three/core/quality';
 import { useNearFrame } from './useNearFrame';
 
-import { pageHref, type PageId } from '../site';
+import { ROOT, pageHref, type PageId } from '../site';
 
 const SOLUTION_PAGE: Record<string, PageId> = { b2b: 'b2b', ecom: 'ecom', qc: 'qc', cf: 'cf' };
 
 const BusinessModelsScene = lazy(() => import('../three/scenes/BusinessModelsScene'));
 
-export function Challenge() {
+export function Challenge({ points = true }: { points?: boolean } = {}) {
   return (
     <section id="why-prempan" className="sec challenge" aria-labelledby="challenge-t">
       <div className="chal-grid">
@@ -38,6 +38,28 @@ export function Challenge() {
         <span className="sol-line" aria-hidden="true" />
         <div className="sol-head">
           <h3 className="sol-title">{SOLUTION.title}</h3>
+          <p>{SOLUTION.text}</p>
+        </div>
+        {points && (
+          <ul className="sol-points">
+            {SOLUTION.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** The single-partner points, on the warehousing page (the homepage keeps only the line). */
+export function OnePartner() {
+  return (
+    <section id="one-partner" className="sec challenge one-partner" aria-labelledby="one-partner-t">
+      <div className="sol">
+        <span className="sol-line" aria-hidden="true" />
+        <div className="sol-head">
+          <h2 className="sol-title" id="one-partner-t">{SOLUTION.title}</h2>
           <p>{SOLUTION.text}</p>
         </div>
         <ul className="sol-points">
@@ -286,6 +308,9 @@ export function SolutionsOverview() {
       <ul className="solo-list">
         {SOLUTIONS.map((m) => (
           <li key={m.id}>
+            <a className="solo-img" href={pageHref(SOLUTION_PAGE[m.id])} tabIndex={-1} aria-hidden="true">
+              <img src={`${ROOT}solutions/${m.id}.jpg`} alt="" loading="lazy" decoding="async" width="800" height="600" />
+            </a>
             <h3>
               <a href={pageHref(SOLUTION_PAGE[m.id])}>{m.tab}</a>
             </h3>
@@ -304,7 +329,25 @@ export function SolutionsOverview() {
   );
 }
 
-export function Brands() {
+export function Brands({ strip = false }: { strip?: boolean } = {}) {
+  if (strip)
+    return (
+      <section id="brands" className="sec brands brands-strip" aria-labelledby="brands-t">
+        <h2 id="brands-t">Brands we work with</h2>
+        <div className="brand-strip">
+          {/* Two copies make a seamless loop; the second is hidden from screen readers. */}
+          {[0, 1].map((k) => (
+            <ul key={k} className="brand-run" aria-hidden={k === 1 || undefined}>
+              {BRANDS.map((b) => (
+                <li key={b} translate="no">
+                  {b}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </section>
+    );
   return (
     <section id="brands" className="sec brands" aria-labelledby="brands-t">
       <div className="sec-head">
