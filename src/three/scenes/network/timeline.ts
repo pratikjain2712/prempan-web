@@ -47,7 +47,7 @@ export function netState(p: number): NetState {
   const rise = smooth(win(p, 0.07, 0.27));
   const flow = smooth(win(p, ROUTES_AT[1] - 0.02, ROUTES_AT[1] + 0.08));
   const warm = smooth(win(p, 0.8, 0.97));
-  const dim = 1 - 0.5 * smooth(win(p, 0.84, 1));
+  const dim = 1 - 0.25 * smooth(win(p, 0.84, 1));
   const rim = smooth(win(p, 0.14, 0.3));
   return { dots, rise, routes: p, flow, warm, dim, rim };
 }

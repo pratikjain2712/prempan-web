@@ -14,7 +14,7 @@
  *   p 0.45-0.60  the rear doors swing shut
  *   p 0.58-0.68  tail lamps come up full
  *   p 0.63-1.00  it drives off along the road; the camera follows briefly
- *   p 0.86-1.00  it recedes to two warm points; the frame settles into navy
+ *   p 0.90-1.00  it recedes to two warm points; the road stays lit (no empty navy hold)
  */
 import { BED, CARTON_PATH, TRACK, TRUCK } from './layout';
 
@@ -36,7 +36,7 @@ export const BEATS = {
   doors: [0.45, 0.6],
   tail: [0.58, 0.68],
   drive: [0.63, 1],
-  settle: [0.86, 1],
+  settle: [0.9, 1],
 } as const;
 
 /** Distance driven down the road (after the pull-forward) at p. */
@@ -121,15 +121,15 @@ export function closingState(p: number, out?: ClosingState): ClosingState {
   s.head = tail;
 
   const lift = 0.7 + 0.3 * rise;
-  s.dockLamp = lift * (1 - 0.8 * settle);
-  s.flood = lift * (1 - 0.6 * settle);
+  s.dockLamp = lift * (1 - 0.4 * settle);
+  s.flood = lift * (1 - 0.3 * settle);
   // the open truck glows from the very first frame (the hand-off from the map's warm light)
   // it stays lit until the doors are nearly shut
   s.cargo = (0.55 + 0.45 * smooth(win(p, 0, 0.1))) * (0.2 + 0.8 * smooth(clamp01(doors * 2.5)));
-  s.street = lift * (1 - 0.6 * settle);
+  s.street = lift * (1 - 0.3 * settle);
   const dark = 1 - rise;
   // a light haze only (it thickens again as the truck recedes into the night)
-  s.fog = 0.022 + 0.012 * dark + 0.12 * settle * settle;
+  s.fog = 0.022 + 0.012 * dark + 0.05 * settle * settle;
   s.halo = (0.12 + 0.35 * dark) * doors;
   return s;
 }

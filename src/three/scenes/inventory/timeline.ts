@@ -15,9 +15,8 @@
  *           the small bars and step tracks grow
  *   tour    the camera visits each panel in turn; the one in focus is
  *           brighter and lifts a little toward the camera
- *   toMap   the carton leaves; panels tilt flat, sink to the floor and break
- *           into dots while the India dot map ripples out from Pune and the
- *           camera rises to look down on it
+ *   toMap   (now an outro) the camera pulls back and holds on all six panels;
+ *           the section ends on the dashboard, never on an empty frame
  */
 import { INV_BEATS, PANELS, PANEL_BEATS, panelAt } from './demo';
 
@@ -80,7 +79,7 @@ export const CROSS_AT = 0.72;
 
 export function invState(p: number, focusProp = -1): InvState {
   const carton = outCubic(win(p, c0, c1 + 0.01));
-  const cartonExit = smooth(win(p, m0, m0 + 0.09));
+  const cartonExit = 0; // the carton stays: the section ends on the whole dashboard
   // curtain: on as the carton approaches and crosses, steady through the read, off after
   const pass = win(p, c0 + (c1 - c0) * 0.35, c1);
   const curtain = Math.min(1, pass * 3) * (1 - smooth(win(p, s1 - 0.01, s1 + 0.03)));
@@ -109,12 +108,14 @@ export function invState(p: number, focusProp = -1): InvState {
     if (focusProp >= 0) focus = Math.max(focus, i === focusProp ? 1 : 0);
     // toMap: staggered so the cluster folds down from the top row
     const st = m0 + 0.005 + (i < 3 ? 0 : 0.012) + Math.abs(i % 3 - 1) * 0.006;
-    const settle = smooth(win(p, st, st + 0.075));
-    const dissolve = win(p, st + 0.045, st + 0.11);
+    // no fold-down any more: the panels stay up through the end of the section
+    void st;
+    const settle = 0;
+    const dissolve = 0;
     return { travel, ux, uy, reveal, focus, settle, dissolve };
   });
 
-  const map = win(p, m0 + 0.015, 1);
+  const map = 0;
   const glow = smooth(win(p, s0 - 0.01, s0 + 0.03)) * (1 - 0.6 * smooth(win(p, e1, t0 + 0.05))) * (1 - smooth(win(p, m0, m0 + 0.06)));
   return { carton, cartonExit, curtain, sweep, sweepI, done, retract, threads, panels, active, map, glow };
 }

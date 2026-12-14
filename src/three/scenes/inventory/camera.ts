@@ -19,7 +19,7 @@
  */
 import type { CameraPose, CameraPreset } from '../../core/presets';
 import { INV_BEATS, PANELS, PANEL_BEATS } from './demo';
-import { CARTON_PATH, CLUSTER, LABEL, MAP, PANEL, SLOTS, type Vec3 } from './layout';
+import { CARTON_PATH, CLUSTER, LABEL, PANEL, SLOTS, type Vec3 } from './layout';
 
 export type Framing = {
   c: Vec3;
@@ -60,7 +60,6 @@ const tourKeys: Key[] = PANELS.flatMap((p, i) => {
 
 const [, scanEnd] = INV_BEATS.scan;
 const [, emergeEnd] = INV_BEATS.emerge;
-const [mapStart] = INV_BEATS.toMap;
 
 export const KEYS: Key[] = [
   // the arch in the dark; the carton glides toward it
@@ -94,17 +93,11 @@ export const KEYS: Key[] = [
     port: { c: [CLUSTER[0], CLUSTER[1] - 0.12, CLUSTER[2]], yaw: 4 * D, pitch: 9 * D, fit: [4.1, 1.02], sx: 0, sy: 0.06, fov: 42 },
   },
   ...tourKeys,
-  // rise over the dashboard as it settles onto the floor and becomes the map
-  {
-    p: mapStart + (1 - mapStart) * 0.55,
-    land: { c: [MAP.center[0], 0.2, MAP.center[2] + 0.4], yaw: 2 * D, pitch: 50 * D, fit: [5.2, 0.6], sx: 0.3, sy: 0.02, fov: 34 },
-    port: { c: [MAP.center[0], 0.2, MAP.center[2] + 0.4], yaw: 1 * D, pitch: 52 * D, fit: [5.2, 1.0], sx: 0, sy: 0.04, fov: 42 },
-  },
-  // India seen from above
+  // pull back to the whole dashboard and hold it, so the section ends on the panels, not an empty frame
   {
     p: 1,
-    land: { c: [MAP.center[0], 0, MAP.center[2] + 0.15], yaw: 0, pitch: 56 * D, fit: [MAP.w, 0.54], sx: 0.3, sy: 0, fov: 34 },
-    port: { c: [MAP.center[0], 0, MAP.center[2] + 0.15], yaw: 0, pitch: 58 * D, fit: [MAP.w, 0.9], sx: 0, sy: -0.4, fov: 42 },
+    land: { c: [CLUSTER[0], CLUSTER[1] - 0.12, CLUSTER[2]], yaw: 6 * D, pitch: 7 * D, fit: [4.3, 0.56], sx: 0.36, sy: 0.04, fov: 32 },
+    port: { c: [CLUSTER[0], CLUSTER[1] - 0.12, CLUSTER[2]], yaw: 4 * D, pitch: 9 * D, fit: [4.1, 1.02], sx: 0, sy: 0.06, fov: 42 },
   },
 ];
 

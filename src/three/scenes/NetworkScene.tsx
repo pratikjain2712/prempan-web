@@ -167,7 +167,8 @@ export default function NetworkScene({ highlight = null }: { highlight?: string 
 
   useFrame((state, dt) => {
     if (state.scene.fog) state.scene.fog = null;
-    const p = progress.current;
+    // skip the bare dot-field opening (the dashboard no longer hands over a map), so the map is up at once
+    const p = 0.1 + 0.9 * progress.current;
     const t = reduced ? 0 : state.clock.elapsedTime;
     const S = netState(p);
     const w = state.size.width;

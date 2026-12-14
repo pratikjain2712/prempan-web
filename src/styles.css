@@ -1127,7 +1127,7 @@ h2 {
 }
 
 /* ---- India network (v3, Prompt 7) ---- */
-.net3 { position: relative; height: 380vh; }
+.net3 { position: relative; height: 340vh; }
 .net3-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .net3-view { position: absolute; inset: 0; }
 .net3-poster { position: absolute; inset: 0; background: url('/network/poster.jpg') 68% 50% / cover no-repeat, var(--night); }
@@ -1196,7 +1196,7 @@ h2 {
 }
 
 /* ---- Closing delivery (v3, Prompt 8) ---- */
-.close3 { position: relative; height: 360vh; }
+.close3 { position: relative; height: 320vh; }
 .close3-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .close3-view { position: absolute; inset: 0; }
 .close3-poster { position: absolute; inset: 0; background: url('/closing/poster.jpg') 60% 50% / cover no-repeat, var(--night); }
@@ -1214,7 +1214,7 @@ h2 {
 .contact { background: linear-gradient(var(--night), rgba(8, 13, 24, 0) 22%), radial-gradient(60% 45% at 70% 8%, rgba(255, 122, 26, 0.09), transparent 70%), var(--night); }
 .form-pending { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--fog); max-width: 52ch; }
 @media (max-width: 900px) {
-  .close3 { height: 380vh; }
+  .close3 { height: 340vh; }
   .close3-scrim { background: linear-gradient(to bottom, var(--night) 0%, transparent 16%, transparent 46%, rgba(8, 13, 24, 0.85) 66%, var(--night) 100%); }
   .close3-copy { width: auto; right: var(--gut); bottom: 8vh; }
   .close3-copy h2 { font-size: clamp(1.7rem, 7.4vw, 2.4rem); }

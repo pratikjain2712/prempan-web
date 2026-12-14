@@ -361,7 +361,8 @@ export default function ClosingScene() {
   const state = useRef<ClosingState | null>(null);
   useFrame((frame) => {
     if (frame.scene.fog) frame.scene.fog = null;
-    const p = reduced ? REDUCED_P : progress.current;
+    // stop before the truck shrinks into the dark, so the section never ends on an empty frame
+    const p = reduced ? REDUCED_P : 0.93 * progress.current;
     const s = (state.current = closingState(p, state.current ?? undefined));
 
     // truck

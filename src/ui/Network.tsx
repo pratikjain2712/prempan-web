@@ -33,7 +33,7 @@ export function Network() {
   useNearFrame(
     sec,
     () => {
-      const r = progress.current > 0.45;
+      const r = progress.current > 0.12; // early, so the copy column never sits half empty
       if (r === wasRevealed.current) return;
       wasRevealed.current = r;
       setRevealed(r);
