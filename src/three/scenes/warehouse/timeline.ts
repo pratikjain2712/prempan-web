@@ -174,7 +174,7 @@ export function warehouseState(p: number, out?: WarehouseState): WarehouseState 
 /* ------------------------------------------------------------ camera */
 
 /** Non-uniform Catmull-Rom (Barry-Goldman) through keys at their p: C1 in p. */
-function spline(keys: Key[], p: number, pick: (k: Key) => [number, number, number] | number, out: number[]) {
+export function spline(keys: Key[], p: number, pick: (k: Key) => [number, number, number] | number, out: number[]) {
   const n = keys.length;
   let i = 0;
   while (i < n - 2 && p > keys[i + 1].p) i++;

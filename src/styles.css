@@ -197,7 +197,7 @@ h2 {
 .sec-head p { margin-top: 20px; color: var(--fog); max-width: 34ch; }
 
 /* ---------- Hero ---------- */
-/* v4: the shutter is the page loader (index.html); the hero is the lit carton on its conveyor. */
+/* v5: the shutter is the page loader (index.html); the hero is a wide shot of the working godown at night. */
 .hero { position: relative; height: 170vh; }
 /* Reduced motion shows one still frame: no empty pinned scroll. */
 @media (prefers-reduced-motion: reduce) { .hero { height: 100vh; } }
@@ -235,7 +235,7 @@ h2 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(100deg, rgba(8, 13, 24, 0.78) 0%, rgba(8, 13, 24, 0.45) 30%, rgba(8, 13, 24, 0) 52%);
+  background: linear-gradient(100deg, rgba(8, 13, 24, 0.84) 0%, rgba(8, 13, 24, 0.6) 30%, rgba(8, 13, 24, 0) 56%);
 }
 .hero-copy {
   position: absolute;
@@ -1264,7 +1264,7 @@ h2 {
   .bm-view { height: 56vh; }
 }
 
-/* Hero on phones and portrait tablets: the carton in the top half, the words
+/* Hero on phones and portrait tablets: the godown in the top half, the words
  * and buttons below it (like the other pinned sections). */
 @media (max-width: 900px) {
   .hero { height: 160vh; --split: 50vh; }

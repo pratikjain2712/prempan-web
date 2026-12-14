@@ -10,10 +10,11 @@ const POSTER = `${ROOT}hero/poster.jpg`;
 
 /*
  * Opening. The page loader (the roller shutter inlined in index.html) rolls
- * up onto this: the signature carton on its conveyor inside the lit godown.
- * The section is pinned for a short scroll while the camera pushes in and
- * arcs round the carton. Desktop: copy left, carton right. Phones: the 3D
- * in the top half, the words and buttons below it.
+ * up onto this: a wide shot of the working godown at night (carton line,
+ * racks, a forklift crossing, the lit dock with the PREMPAN truck). The
+ * section is pinned for a short scroll while the camera travels down the
+ * aisle and settles low on the signature carton. Desktop: copy left, scene
+ * right. Phones: the 3D in the top half, the words and buttons below it.
  */
 export function Hero({ webgl }: { webgl: boolean }) {
   const sec = useRef<HTMLElement>(null);
