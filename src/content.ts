@@ -286,6 +286,19 @@ export const CONTACT_INFO = {
   whatsapp: 'https://wa.me/919373066982',
 } as const;
 
+/** Pune warehouse address, as registered (December 2026). Used on the page and in search markup. */
+export const ADDRESS = {
+  street: 'Amrut Kalash, Amba Mata Mandir Road, near Dhareshwar Temple',
+  locality: 'Dhayari',
+  city: 'Pune',
+  region: 'Maharashtra',
+  postalCode: '411041',
+  country: 'IN',
+} as const;
+
+export const ADDRESS_LINE = `${ADDRESS.street}, ${ADDRESS.locality}, ${ADDRESS.city}, ${ADDRESS.region} ${ADDRESS.postalCode}`;
+export const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${ADDRESS.street}, ${ADDRESS.locality}, ${ADDRESS.city} ${ADDRESS.postalCode}`)}`;
+
 /* India network (Prompt 7). The map only names locations listed in src/cities.ts. */
 export const NETWORK = {
   title: 'Connected logistics for growing businesses.',

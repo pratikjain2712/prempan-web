@@ -729,6 +729,7 @@ h2 {
 .foot-reach { display: flex; flex-wrap: wrap; gap: 8px 24px; font: 400 14px/1.5 var(--font); }
 .foot-reach a { color: var(--paper); text-decoration: none; padding: 10px 0; }
 .foot-reach a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot-addr { font: 400 14px/1.5 var(--font); font-style: normal; color: var(--fog); max-width: 60ch; }
 
 @media (max-width: 1100px) {
   .brand-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1436,3 +1437,6 @@ h2 {
   .steps li { opacity: 0; transition: opacity 0.35s var(--ease); }
   .steps li.on, .steps li:focus-within { opacity: 1; }
 }
+
+.reach dd address { flex-basis: 100%; font: 300 1.125rem/1.5 var(--font); font-style: normal; color: var(--paper); max-width: 34ch; }
+.reach dd address + a { font-size: 0.95rem; }

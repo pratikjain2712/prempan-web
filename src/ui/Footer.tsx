@@ -1,4 +1,4 @@
-import { CONTACT_INFO } from '../content';
+import { ADDRESS_LINE, CONTACT_INFO } from '../content';
 import { telHref } from './Contact';
 import { Mark } from './Mark';
 import { PAGES, ROOT, pageHref } from '../site';
@@ -32,6 +32,7 @@ export function Footer() {
           </a>
         ))}
       </p>
+      <address className="foot-addr">{ADDRESS_LINE}</address>
       <p className="foot-c">
         © {new Date().getFullYear()} <span translate="no">PREMPAN</span>. Warehousing and logistics, Pune, India.
       </p>

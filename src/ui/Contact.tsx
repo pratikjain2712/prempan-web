@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { CONTACT_INFO, SERVICE_OPTIONS } from '../content';
+import { ADDRESS_LINE, CONTACT_INFO, MAP_LINK, SERVICE_OPTIONS } from '../content';
 
 export const telHref = (n: string) => `tel:${n.replace(/[^\d+]/g, '')}`;
 
@@ -202,6 +202,15 @@ export function Contact() {
               <dd>
                 <a href={CONTACT_INFO.whatsapp} target="_blank" rel="noopener">
                   Message us on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Warehouse</dt>
+              <dd>
+                <address>{ADDRESS_LINE}</address>
+                <a href={MAP_LINK} target="_blank" rel="noopener noreferrer">
+                  Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </dd>
             </div>

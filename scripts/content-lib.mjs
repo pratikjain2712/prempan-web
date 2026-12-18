@@ -41,7 +41,12 @@ export function contactInfo() {
   const phones = [...(block[1].match(/phones: \[([^\]]*)\]/)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
   const email = block[1].match(/email: '([^']+)'/)?.[1];
   const whatsapp = block[1].match(/whatsapp: '([^']+)'/)?.[1];
-  return { phones, email, whatsapp };
+  const a = src.match(/export const ADDRESS = \{([\s\S]*?)\} as const;/)?.[1] ?? '';
+  const f = (k) => a.match(new RegExp(`${k}: '([^']+)'`))?.[1];
+  const address = { street: f('street'), locality: f('locality'), city: f('city'), region: f('region'), postalCode: f('postalCode'), country: f('country') };
+  if (!address.street || !address.postalCode) throw new Error('content: ADDRESS not found in src/content.ts');
+  const addressLine = `${address.street}, ${address.locality}, ${address.city}, ${address.region} ${address.postalCode}`;
+  return { phones, email, whatsapp, address, addressLine };
 }
 
 /** City names and states from src/cities.ts. */
@@ -240,14 +245,22 @@ export function renderAll(assets) {
   for (const p of pages) if (p.kind !== 'hub') known.set(p.path, { label: p.h1, text: p.description, kind: p.kind });
 
   const org = {
-    '@type': 'Organization',
+    '@type': 'LocalBusiness',
     '@id': `${SITE}#organization`,
     name: 'PREMPAN',
     url: SITE,
     logo: `${SITE}apple-touch-icon.png`,
     email: info.email,
     telephone: info.phones[0],
-    address: { '@type': 'PostalAddress', addressLocality: 'Pune', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+    image: `${SITE}hero/poster.jpg`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: `${info.address.street}, ${info.address.locality}`,
+      addressLocality: info.address.city,
+      addressRegion: info.address.region,
+      postalCode: info.address.postalCode,
+      addressCountry: info.address.country,
+    },
     contactPoint: info.phones.map((n) => ({ '@type': 'ContactPoint', telephone: n, email: info.email, contactType: 'sales', areaServed: 'IN' })),
   };
 
@@ -369,6 +382,7 @@ ${main}
       <a class="brand" href="${rel}" translate="no" aria-label="PREMPAN home">${MARK}<span>PREMPAN</span></a>
       <nav aria-label="Footer">${foot.map((n) => `<a href="${n.href}">${esc(n.label)}</a>`).join('')}</nav>
       <p class="foot-reach"><a href="mailto:${esc(info.email)}">${esc(info.email)}</a>${info.phones.map((n) => `<a href="${tel(n)}">${esc(n)}</a>`).join('')}</p>
+      <address class="foot-addr">${esc(info.addressLine)}</address>
       <p class="foot-c">© ${assets.year} <span translate="no">PREMPAN</span>. Warehousing and logistics, Pune, India.</p>
     </footer>
   </body>
