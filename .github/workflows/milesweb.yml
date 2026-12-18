@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       folder:
-        description: 'Folder on the server, ending in /. Use a staging folder until launch day.'
+        description: 'Folder inside the FTP account, ending in /. ./ is the account''s own folder (prem-ftp-pan).'
         required: true
-        default: 'public_html/new-site/'
+        default: './'
       launch:
         description: 'Launch build: let Google index it. Leave off for staging.'
         type: boolean
@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Refuse the live web folder unless this is the launch build
-        if: ${{ !inputs.launch && (inputs.folder == 'public_html/' || inputs.folder == '/public_html/' || inputs.folder == './' || inputs.folder == '/') }}
+        if: ${{ !inputs.launch && (inputs.folder == 'public_html/' || inputs.folder == '/public_html/') }}
         run: |
           echo "This would overwrite the live site. Tick 'launch' to upload to the main web folder."
           exit 1
