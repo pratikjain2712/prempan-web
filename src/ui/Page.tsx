@@ -3,8 +3,9 @@
  * a breadcrumb), a plain details list, and a closing call to talk to the team.
  */
 import type { ReactNode } from 'react';
+import { Picture } from './Picture';
 import { CLOSING, NETWORK } from '../content';
-import { CHAPTERS, PAGE, PAGES, ROOT, homeHref, pageHref } from '../site';
+import { CHAPTERS, PAGE, PAGES, homeHref, pageHref } from '../site';
 
 export function PageHead({ children }: { children?: ReactNode }) {
   return (
@@ -82,7 +83,7 @@ export function StoryStep({ id, title, text, image, alt, href, link, note }: { i
   return (
     <section id={id} className="sec story-step" aria-labelledby={`${id}-t`}>
       <figure className="story-img">
-        <img src={`${ROOT}${image}`} alt={alt} loading="lazy" decoding="async" width="1600" height="900" />
+        <Picture base={image.replace(/\.\w+$/, '')} alt={alt} width={1280} height={800} phoneWidth={800} sizes="(max-width: 900px) 92vw, 58vw" />
         {note && <figcaption>{note}</figcaption>}
       </figure>
       <div className="story-copy">

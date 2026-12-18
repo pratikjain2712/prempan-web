@@ -62,8 +62,32 @@ export function HeroObjectScene({
   // Build the scene when it gets near, or earlier when the page is idle (one scene at a time).
   const [mounted, setMounted] = useState(false);
   useEffect(() => (box.current ? scheduleSceneMount(box.current, () => setMounted(true)) : undefined), []);
+  // The poster image (a CSS background gated on .is-near) loads only when the
+  // scene is within ~1.5 screens, so below-the-fold posters never compete
+  // with the hero picture on page load. Once near, it stays loaded.
+  const [near, setNear] = useState(false);
+  const hasPoster = !!poster;
+  useEffect(() => {
+    const el = box.current;
+    if (!el || !hasPoster || near) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setNear(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '150% 0px 150% 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hasPoster, near]);
   return (
-    <div ref={box} className={`scene ${className}`} style={style} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+    <div ref={box} className={`scene${near ? ' is-near' : ''} ${className}`} style={style} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
       {poster && <div className="scene-poster">{poster}</div>}
       {mounted && (
         <Suspense fallback={null}>

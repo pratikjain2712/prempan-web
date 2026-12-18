@@ -1,7 +1,7 @@
 // Writes one HTML file per inner page from index.html, each with its own
 // <title>, description and data-page / data-root, so every page is a real
 // address with its own metadata. Run before `vite` and `vite build`.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -27,6 +27,14 @@ const staticBody = (p, rel) => {
     .filter((q) => q.id !== p.id)
     .map((q) => `<li><a href="${rel}${q.path ? q.path + '/' : ''}">${esc(q.nav)}</a></li>`)
     .join('');
+  // First screen captured from the app (scripts/snapshot-shells.cjs): paints
+  // from HTML + CSS before any script runs, and React swaps in the identical
+  // live version. The page list stays for crawlers (hidden while scripts run).
+  const shellFile = join(root, 'shells', `${p.id}.html`);
+  if (existsSync(shellFile)) {
+    return readFileSync(shellFile, 'utf8').trim() +
+      `<nav class="seo-static" aria-label="All pages"><ul>${links}</ul></nav>`;
+  }
   const h1 = p.h1 || 'PREMPAN: warehousing, fulfilment and logistics in India';
   return `<main class="seo-static"><h1>${esc(h1)}</h1><p>${esc(p.lede || p.description)}</p>` +
     (p.lede ? `<p>${esc(p.description)}</p>` : '') +

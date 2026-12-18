@@ -21,7 +21,7 @@ export default defineConfig({
         if (resolve(ctx.filename) !== resolve('index.html')) return html;
         const seo = JSON.parse(readFileSync(resolve('home-seo.json'), 'utf8'));
         return html
-          .replace('</head>', `  <link rel="canonical" href="${seo.canonical}" />\n    <link rel="preload" as="image" type="image/webp" href="./hero/poster-phone.webp" media="(max-width: 900px)" fetchpriority="high" />\n    <link rel="preload" as="image" type="image/webp" href="./hero/poster.webp" media="(min-width: 901px)" fetchpriority="high" />\n  </head>`)
+          .replace('</head>', `  <link rel="canonical" href="${seo.canonical}" />\n    <link rel="preload" as="image" type="image/avif" href="./hero/poster-phone.avif" media="(max-width: 900px)" fetchpriority="high" />\n    <link rel="preload" as="image" type="image/avif" href="./hero/poster.avif" media="(min-width: 901px)" fetchpriority="high" />\n  </head>`)
           .replace('<div id="root"></div>', `<div id="root">${seo.body}</div>`);
       },
     },

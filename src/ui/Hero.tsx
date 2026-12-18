@@ -8,7 +8,7 @@ import { loaderReady } from '../three/scenes/intro';
 const HeroStageScene = lazy(() => import('../three/scenes/hero/HeroStageScene').then((m) => ({ default: m.HeroStageScene })));
 /** Same choice as the CSS: the phone crop up to 900px wide. */
 const posterUrl = () =>
-  `${ROOT}hero/${window.matchMedia('(max-width: 900px)').matches ? 'poster-phone' : 'poster'}.webp`;
+  `${ROOT}hero/${window.matchMedia('(max-width: 900px)').matches ? 'poster-phone' : 'poster'}.avif`;
 
 /*
  * Opening. The page loader (the roller shutter inlined in index.html) rolls

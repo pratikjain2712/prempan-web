@@ -10,8 +10,9 @@ import { MODELS_CAMERA } from '../three/scenes/models/camera';
 import { useSectionProgress } from '../three/core/scroll';
 import { REDUCED } from '../three/core/quality';
 import { useNearFrame } from './useNearFrame';
+import { Picture } from './Picture';
 
-import { ROOT, pageHref, type PageId } from '../site';
+import { pageHref, type PageId } from '../site';
 
 const SOLUTION_PAGE: Record<string, PageId> = { b2b: 'b2b', ecom: 'ecom', qc: 'qc', cf: 'cf' };
 
@@ -309,7 +310,7 @@ export function SolutionsOverview() {
         {SOLUTIONS.map((m) => (
           <li key={m.id}>
             <a className="solo-img" href={pageHref(SOLUTION_PAGE[m.id])} tabIndex={-1} aria-hidden="true">
-              <img src={`${ROOT}solutions/${m.id}.webp`} alt="" loading="lazy" decoding="async" width="800" height="600" />
+              <Picture base={`solutions/${m.id}`} alt="" width={800} height={600} phoneWidth={640} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw" />
             </a>
             <h3>
               <a href={pageHref(SOLUTION_PAGE[m.id])}>{m.tab}</a>
