@@ -309,7 +309,7 @@ export function SolutionsOverview() {
         {SOLUTIONS.map((m) => (
           <li key={m.id}>
             <a className="solo-img" href={pageHref(SOLUTION_PAGE[m.id])} tabIndex={-1} aria-hidden="true">
-              <img src={`${ROOT}solutions/${m.id}.jpg`} alt="" loading="lazy" decoding="async" width="800" height="600" />
+              <img src={`${ROOT}solutions/${m.id}.webp`} alt="" loading="lazy" decoding="async" width="800" height="600" />
             </a>
             <h3>
               <a href={pageHref(SOLUTION_PAGE[m.id])}>{m.tab}</a>

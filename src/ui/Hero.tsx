@@ -6,7 +6,7 @@ import { HERO_STAGE_CAMERA, STAGE_STILL } from '../three/scenes/hero/stage';
 import { loaderReady } from '../three/scenes/intro';
 
 const HeroStageScene = lazy(() => import('../three/scenes/hero/HeroStageScene').then((m) => ({ default: m.HeroStageScene })));
-const POSTER = `${ROOT}hero/poster.jpg`;
+const POSTER = `${ROOT}hero/poster.webp`;
 
 /*
  * Opening. The page loader (the roller shutter inlined in index.html) rolls

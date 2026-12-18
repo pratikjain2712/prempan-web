@@ -119,7 +119,7 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
             id="warehouse-floor"
             title={WAREHOUSING.title}
             text={WAREHOUSING.text}
-            image="home/warehouse-floor.jpg"
+            image="home/warehouse-floor.webp"
             alt="A forklift lifting a pallet of PREMPAN cartons beside storage racks and a loading dock."
             href={pageHref('warehousing')}
             link="See warehousing services"
@@ -129,7 +129,7 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
             id="control-room"
             title={INVENTORY.title}
             text={INVENTORY.text}
-            image="home/control-room.jpg"
+            image="home/control-room.webp"
             alt="Glass panels of a stock dashboard floating above a scanned PREMPAN carton."
             href={pageHref('stock')}
             link="See stock visibility"
