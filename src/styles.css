@@ -1269,7 +1269,8 @@ h2 {
 @media (max-width: 900px) {
   .hero { height: 160vh; --split: 50vh; }
   .hero-scene { inset: auto; top: var(--bar); left: 0; right: 0; height: var(--split); }
-  .hero-poster { background-position: 70% 50%; }
+  /* A phone-sized crop of the same shot (1000x680, about half the bytes); 64% here is 70% of the wide picture. */
+  .hero-poster { background-image: url('/hero/poster-phone.webp'); background-position: 64% 50%; }
   .hero-copy { top: calc(var(--bar) + var(--split) + 2.2vh); bottom: auto; }
   .hero h1 { font-size: clamp(2.3rem, 11.2vw, 4.2rem); }
   .hero-sub { margin-top: 12px; font-size: clamp(1.05rem, 4.6vw, 1.35rem); }

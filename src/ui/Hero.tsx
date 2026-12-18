@@ -6,7 +6,9 @@ import { HERO_STAGE_CAMERA, STAGE_STILL } from '../three/scenes/hero/stage';
 import { loaderReady } from '../three/scenes/intro';
 
 const HeroStageScene = lazy(() => import('../three/scenes/hero/HeroStageScene').then((m) => ({ default: m.HeroStageScene })));
-const POSTER = `${ROOT}hero/poster.webp`;
+/** Same choice as the CSS: the phone crop up to 900px wide. */
+const posterUrl = () =>
+  `${ROOT}hero/${window.matchMedia('(max-width: 900px)').matches ? 'poster-phone' : 'poster'}.webp`;
 
 /*
  * Opening. The page loader (the roller shutter inlined in index.html) rolls
@@ -25,7 +27,7 @@ export function Hero({ webgl }: { webgl: boolean }) {
     const img = new Image();
     const done = () => loaderReady('scene');
     img.onload = img.onerror = done;
-    img.src = POSTER;
+    img.src = posterUrl();
     if (img.complete) done();
   }, [webgl]);
 
