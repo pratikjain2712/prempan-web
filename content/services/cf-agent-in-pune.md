@@ -29,7 +29,7 @@ related:
   - guides/gst-and-warehousing
 ---
 
-PREMPAN provides C&F (carrying and forwarding) agent services in Pune, where our head office is. We receive your stock from the factory, store it by batch, invoice your distributors' orders on your behalf, dispatch them and report stock and sales by channel. The stock, the invoices and the customer relationships stay yours.
+PREMPAN provides C&F (carrying and forwarding) agent services in Pune from its own warehouse in Dhayari, on the same site as our head office. We receive your stock from the factory, store it by batch, invoice your distributors' orders on your behalf, dispatch them and report stock and sales by channel. The stock, the invoices and the customer relationships stay yours.
 
 If you are looking for a carrying and forwarding agent in Pune to serve distributors in the city and across Maharashtra, this page explains what the service covers, how it runs and what we need from you.
 

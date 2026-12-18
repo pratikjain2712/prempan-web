@@ -9,7 +9,7 @@ state: Tamil Nadu
 updated: 2026-12-18
 faq:
   - q: "Can PREMPAN store pumps, motors and other engineering products?"
-    a: "Industrial goods, including heavy, bulky and palletised loads, are one of the categories we handle. Share weights, dimensions and handling needs so we can confirm the set-up for Coimbatore."
+    a: "Yes, industrial goods such as pumps, motors and spares are one of the categories we handle. Share weights, dimensions and whether items are crated or palletised, and we will confirm the Coimbatore set-up."
   - q: "Can you dispatch to dealers across India from Coimbatore?"
     a: "We prepare dealer and distributor orders and dispatch them in planned full and part truck loads. Tell us where your dealers are and we will plan the routes."
   - q: "Can you handle online orders for an apparel or home textile brand?"
@@ -51,23 +51,23 @@ Both often find that space inside the factory is better used for production than
 - **[Warehousing services](/warehousing-services/):** shared or dedicated space, inbound and outbound handling, every pallet and bin location recorded, and value-added work such as kitting, relabelling and quality checks.
 - **[Ecommerce fulfilment](/ecommerce-fulfillment/):** marketplace and website orders packed to each channel's rules, courier hand-over and returns handling, useful for apparel and home textile brands.
 - **[C&F agent services](/cf-agent-services/):** for consumer brands supplying distributors in western Tamil Nadu, with invoicing and stock and sales reporting by channel.
-- **[Stock visibility](/stock-visibility/):** stock by SKU and batch, order status and ageing reports.
+- **[Stock visibility](/stock-visibility/):** stock by SKU, model and size variant, with dealer order status and ageing reports for slow-moving spares.
 
 See how we handle [industrial goods, fashion and textiles](/industries/).
 
-## Who is this for?
+## Which Coimbatore businesses is this for?
 
 - Pump, motor and engineering manufacturers shipping to dealers across India.
 - Textile, apparel and home furnishing brands selling to retailers and online.
 - Component and spares suppliers who need stock held near their customers.
 - FMCG and food brands building distribution in western Tamil Nadu.
 
-## How does it work?
+## How does a Coimbatore set-up work?
 
 1. **Tell us what you move:** products, weights, variants, monthly volumes and dealer locations.
 2. **We plan the operation:** space, handling, loading and dispatch routes.
 3. **We onboard your stock:** inbound checked, recorded and labelled by SKU.
-4. **We run it, you see it:** daily dispatch with stock and orders visible to your team.
+4. **We run it, you see it:** daily dealer and online dispatch, with stock and orders visible to your team.
 
 ## What does it cost to move stock out of the factory?
 

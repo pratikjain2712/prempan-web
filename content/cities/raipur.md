@@ -11,9 +11,9 @@ faq:
   - q: "Can PREMPAN help a brand start distribution in Chhattisgarh?"
     a: "Yes. As your C&F agent we receive stock, invoice distributor orders on your behalf, dispatch to channel partners and report stock and sales by channel, so you can enter the state without opening your own depot."
   - q: "Do you handle heavy industrial goods in Raipur?"
-    a: "Industrial goods, including heavy, bulky and palletised loads, are one of the categories we handle. Share weights, dimensions and handling needs so we can confirm the set-up for Raipur."
+    a: "Yes, industrial goods are one of the categories we handle. Steel products, spares and plant consumables vary widely in weight and size, so share weights, dimensions and how they are packed and we will confirm the Raipur set-up."
   - q: "Can you supply distributors outside Raipur city?"
-    a: "Yes. We prepare distributor and retail orders and dispatch them in planned full and part truck loads. Tell us the towns you supply and we will plan the routes."
+    a: "Yes. Orders for distributors in towns across Chhattisgarh are grouped into planned full and part truck loads. Tell us which towns you supply and how often, and we will plan the routes."
   - q: "Can our head office see stock held in Raipur?"
     a: "Yes. Your team gets stock by SKU and batch, order status and regular inward, outward and ageing reports."
   - q: "How do I get started?"
@@ -28,7 +28,7 @@ related:
 
 <!-- RENAME to warehouse-in-raipur once PREMPAN confirms a warehouse here -->
 
-PREMPAN provides warehousing, fulfilment and distribution support for businesses in Raipur. We act as C&F agent for brands supplying Chhattisgarh, dispatch bulk orders to distributors and dealers, and store industrial and consumer goods with every location recorded, so you can serve the region without running your own depot.
+PREMPAN provides warehousing, fulfilment and distribution support for businesses in Raipur. We offer C&F services for brands supplying Chhattisgarh, dispatch bulk orders to distributors and dealers, and store industrial and consumer goods with every location recorded, so you can serve the region without running your own depot.
 
 ## What drives logistics demand in Raipur?
 
@@ -48,18 +48,18 @@ That industrial base sits alongside a growing consumer market. Raipur and the ne
 - **[C&F agent services](/cf-agent-services/):** factory-to-depot receiving, storage, invoicing and dispatch to distributors and channel partners, with stock and sales reporting by channel.
 - **[B2B fulfilment](/b2b-fulfillment/):** PO-based picking and dispatch to distributors, dealers and institutional buyers in full and part truck loads.
 - **[Warehousing services](/warehousing-services/):** shared or dedicated space, inbound checks against your PO, batch and expiry tracking, and value-added services.
-- **[Stock visibility](/stock-visibility/):** stock by SKU and batch, order status and ageing reports.
+- **[Stock visibility](/stock-visibility/):** stock by SKU and batch, dispatches by distributor town, and ageing reports for slow-moving lines.
 
 See how handling changes for [industrial goods, FMCG, food and pharma](/industries/).
 
-## Who is this for?
+## Which Raipur businesses is this for?
 
 - FMCG, food and personal care brands appointing a C&F agent for Chhattisgarh.
 - Suppliers of industrial goods, spares and consumables to the region's plants.
-- Pharma and healthcare brands that need batch-wise storage and distributor billing.
+- Pharma and healthcare brands appointing stockists in Chhattisgarh, with storage and licensing needs agreed at enquiry.
 - Consumer durables and electricals brands supplying dealers across the state.
 
-## How does it work?
+## How does a Raipur set-up work?
 
 1. **Tell us what you move:** products, weights, SKUs, volumes and the towns you supply.
 2. **We plan the operation:** space, handling, billing and routes across the state.

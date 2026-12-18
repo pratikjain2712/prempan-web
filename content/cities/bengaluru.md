@@ -51,14 +51,14 @@ Industrial and warehousing activity is spread around the edges of the city: Peen
 - **[B2B fulfilment](/b2b-fulfillment/):** bulk orders for modern trade, retail chains and distributors from the same stock.
 - **[Warehousing services](/warehousing-services/):** shared or dedicated space, with kitting, gift bundles and relabelling as value-added services.
 
-## Who is this for?
+## Which Bengaluru businesses is this for?
 
 - D2C brands in beauty, personal care, food, wellness and home care.
 - Brands moving from marketplaces into quick commerce for the first time.
 - Electronics and accessories brands with serial-tracked, high-value stock.
 - National brands wanting a southern stock point. See [industries we serve](/industries/).
 
-## How does it work?
+## How does a Bengaluru set-up work?
 
 1. **Tell us what you move:** products, SKUs, orders by channel and delivery locations.
 2. **We plan the operation:** space, packing rules for each channel, PO handling and dispatch.

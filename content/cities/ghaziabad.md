@@ -11,7 +11,7 @@ faq:
   - q: "Why do brands keep stock in Ghaziabad rather than Delhi?"
     a: "Ghaziabad sits on the Uttar Pradesh side of Delhi NCR, with road links into Delhi and towards western Uttar Pradesh. Brands supplying both markets often find it a practical stock point."
   - q: "Can you supply distributors in Uttar Pradesh from Ghaziabad?"
-    a: "Yes. We prepare distributor and retail purchase orders and dispatch them in planned full and part truck loads. Share your delivery points and we will plan the routes."
+    a: "Yes. Distributor and retail purchase orders for east Delhi NCR and Uttar Pradesh are prepared and sent in planned full and part truck loads. Share your delivery towns and we will plan the routes."
   - q: "Can you invoice distributors in Uttar Pradesh on our behalf?"
     a: "Yes, as part of our C&F agent services we invoice distributor orders on your behalf and keep stock and sales reports by channel."
   - q: "Do you also handle ecommerce orders?"
@@ -45,19 +45,19 @@ For distribution, its position counts as much as its industry. Ghaziabad sits be
 ## Which PREMPAN services fit Ghaziabad businesses?
 
 - **[B2B fulfilment](/b2b-fulfillment/):** purchase orders for distributors, retail chains and modern trade, picked, packed and dispatched in planned full and part truck loads.
-- **[C&F agent services](/cf-agent-services/):** factory stock received, distributor orders invoiced on your behalf, dispatch to channel partners, and stock and sales reporting by channel.
-- **[Warehousing services](/warehousing-services/):** shared or dedicated space, inbound checks, batch and expiry tracking, and value-added services such as kitting and relabelling.
+- **[C&F agent services](/cf-agent-services/):** for brands billing Uttar Pradesh distributors: factory stock received, orders invoiced in your name, dispatched, and stock and sales reported by channel.
+- **[Warehousing services](/warehousing-services/):** shared or dedicated space for stock serving NCR and Uttar Pradesh, with inbound checks, batch and expiry tracking, kitting and relabelling.
 - **[Ecommerce fulfilment](/ecommerce-fulfillment/):** marketplace and website orders from the same stock, with returns received and checked.
-- **[Stock visibility](/stock-visibility/):** stock by SKU and batch, order status and ageing reports.
+- **[Stock visibility](/stock-visibility/):** stock by SKU and batch, with dispatches split by NCR and Uttar Pradesh distributors.
 
-## Who is this for?
+## Which Ghaziabad businesses is this for?
 
 - FMCG, food and home care brands building distribution in Uttar Pradesh.
 - Manufacturers in the Ghaziabad belt who want finished goods stored and dispatched by a third party.
 - Consumer electronics and electricals brands supplying dealers.
 - Ecommerce sellers who want stock on the eastern side of NCR. See [industries we serve](/industries/).
 
-## How does it work?
+## How does a Ghaziabad set-up work?
 
 1. **Tell us what you move:** products, SKUs, volumes and the towns your distributors are in.
 2. **We plan the operation:** space, billing, handling and routes for NCR and UP.

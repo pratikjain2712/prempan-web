@@ -9,15 +9,15 @@ state: Tamil Nadu
 updated: 2026-12-18
 faq:
   - q: "Can PREMPAN store imported goods for a Chennai business?"
-    a: "Yes, once your goods are cleared we can receive them, count and check them against your purchase order and store them by SKU and batch. Customs clearance itself is handled by your clearing agent."
+    a: "Yes. Once your clearing agent has cleared the shipment at the port, we can receive the goods, check them against your packing list and purchase order, and record them by SKU and batch. Tell us your typical container or consignment size."
   - q: "Can you support manufacturers in the Sriperumbudur and Oragadam belt?"
     a: "We can talk to you about storing and dispatching inbound material or finished goods for manufacturers in the Chennai region. Share your products, volumes and delivery points so we can plan it."
   - q: "Can you be our C&F agent for Tamil Nadu?"
-    a: "Yes. We receive factory stock, invoice distributor orders on your behalf, dispatch to channel partners and report stock and sales by channel."
+    a: "We can discuss it. A C&F depot for Tamil Nadu needs premises in the state on your Tamil Nadu GST registration, so share your distributor towns and we will confirm the location and set-up before you commit."
   - q: "Do you handle ecommerce orders in Chennai?"
     a: "Yes. Website and marketplace orders are picked, packed and labelled to each channel's rules, handed to courier partners, and returns are received and checked."
-  - q: "What do you need for a quote?"
-    a: "Product type, SKU count, carton or pallet sizes, monthly volumes and the places your orders go."
+  - q: "What should a Chennai business send for a quote?"
+    a: "Product type, SKU count, carton or pallet sizes, monthly volumes, whether stock arrives from a plant or the port, and the places your orders go."
 related:
   - warehousing-services
   - b2b-fulfillment
@@ -28,7 +28,7 @@ related:
 
 <!-- RENAME to warehouse-in-chennai once PREMPAN confirms a warehouse here -->
 
-PREMPAN provides warehousing, fulfilment and distribution support for businesses in Chennai. We receive and store stock for manufacturers, importers and consumer brands, dispatch bulk orders to dealers and distributors, act as C&F agent for Tamil Nadu and fulfil ecommerce orders, all from one operation.
+PREMPAN provides warehousing, fulfilment and distribution support for businesses in Chennai. We can receive and store stock for manufacturers, importers and consumer brands, dispatch bulk orders to dealers and distributors, offer C&F services for Tamil Nadu and fulfil ecommerce orders, all from one operation.
 
 ## What shapes logistics in Chennai?
 
@@ -47,20 +47,20 @@ The city is served by Chennai Port and Kamarajar Port at Ennore to the north, wh
 - **[Warehousing services](/warehousing-services/):** shared or dedicated space, inbound loads counted and checked against your PO, every pallet and bin location recorded, and value-added services such as kitting, relabelling and quality checks.
 - **[B2B fulfilment](/b2b-fulfillment/):** PO-based picking and dispatch to dealers, distributors, retail chains and institutional buyers in full and part truck loads.
 - **[C&F agent services](/cf-agent-services/):** factory stock received, distributor orders invoiced on your behalf, dispatch to channel partners, and stock and sales reporting by channel.
-- **[Ecommerce fulfilment](/ecommerce-fulfillment/):** website and marketplace orders packed to each channel's rules and handed to courier partners, with returns handled.
-- **[Stock visibility](/stock-visibility/):** stock by SKU and batch, order status and ageing reports.
+- **[Ecommerce fulfilment](/ecommerce-fulfillment/):** online orders for consumer brands picked from the same stock as dealer orders, labelled to each marketplace's rules, with returns checked.
+- **[Stock visibility](/stock-visibility/):** stock by SKU and batch, including imported lots, with order status for dealer and online orders.
 
-## Who is this for?
+## Which Chennai businesses is this for?
 
 - Automotive, electronics and engineering suppliers needing buffer or finished goods storage.
 - Importers distributing across South India.
 - FMCG, food and personal care brands appointing a C&F partner for Tamil Nadu.
 - Consumer and fashion brands selling online to Chennai customers. See [industries we serve](/industries/).
 
-## How does it work?
+## How does a Chennai set-up work?
 
 1. **Tell us what you move:** products, weights and pack sizes, SKUs, volumes and delivery points.
-2. **We plan the operation:** space, handling, billing and dispatch routes.
+2. **We plan the operation:** space, handling for heavy or palletised goods, billing and dealer routes.
 3. **We onboard your stock:** first inbound checked and recorded, locations and labels set up.
 4. **We run it, you see it:** daily operations, with stock and orders visible to your team.
 

@@ -8,6 +8,7 @@ const FOOT_NAV = [
   ...PAGES.filter((p) => p.id !== 'home').map((p) => ({ href: pageHref(p.id), label: p.nav })),
   { href: `${ROOT}locations/`, label: 'Locations' },
   { href: `${ROOT}guides/`, label: 'Guides' },
+  { href: `${ROOT}faq/`, label: 'FAQ' },
 ];
 
 export function Footer() {

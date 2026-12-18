@@ -13,7 +13,7 @@ faq:
   - q: "Can PREMPAN handle my Mumbai brand's ecommerce and quick commerce orders together?"
     a: "Yes. The same stock can serve website and marketplace orders, quick commerce purchase orders and B2B dispatch, so you do not need a separate vendor for each channel."
   - q: "Can you receive imported stock for a Mumbai business?"
-    a: "Yes, once your goods are cleared we can receive them, count and check them against your purchase order, and store them by SKU and batch. Customs clearance itself is handled by your clearing agent."
+    a: "Yes. After your clearing agent clears the shipment through Nhava Sheva or another port, we can receive the goods, count and check them against your purchase order, and store them by SKU and batch."
   - q: "My team is in Mumbai. How will we see our stock?"
     a: "You get stock by SKU and batch, order status, and regular inward, outward and returns reports, so you do not need to call the warehouse to know what is there."
   - q: "How do I start?"
@@ -46,7 +46,7 @@ The trade-off is control. Once stock is outside the city, the brand team in Mumb
 - **[Warehousing services](/warehousing-services/):** shared or dedicated space, inbound checks, batch and expiry tracking, and value-added work like kitting, gift bundles and relabelling.
 - **[Stock visibility](/stock-visibility/):** stock by SKU and batch, order status and regular reports, for a brand team that is not on the warehouse floor.
 
-## Who do we work with in Mumbai?
+## Which Mumbai businesses is this for?
 
 - D2C brands in beauty, personal care, food and home care that sell on their own site, marketplaces and quick commerce at once.
 - Fashion and lifestyle labels with many size and colour variants and a steady flow of returns.
@@ -55,7 +55,7 @@ The trade-off is control. Once stock is outside the city, the brand team in Mumb
 
 See the [industries we serve](/industries/) for how handling changes by product type.
 
-## How does it work?
+## How does a Mumbai set-up work?
 
 1. **Tell us what you move:** product type, SKUs, monthly volumes and where orders go in Mumbai and beyond.
 2. **We plan the operation:** space, handling, packing rules for each channel, and dispatch routes.

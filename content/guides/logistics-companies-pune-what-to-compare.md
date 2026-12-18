@@ -121,4 +121,4 @@ For the warehouse-specific checklist, see [how to choose a 3PL warehouse in Pune
 
 ## How PREMPAN can help
 
-PREMPAN is a Pune-headquartered logistics partner that runs warehousing, B2B and ecommerce fulfilment, quick commerce supply, C&F and transport as one operation with a single point of contact. If you're comparing providers, send us the same brief you send others through [our contact page](/contact/), or start with our [warehousing services](/warehousing-services/) and [C&F agent services in Pune](/cf-agent-in-pune/).
+PREMPAN is a Pune-headquartered logistics partner, with its head office and [own warehouse in Dhayari](/warehouse-in-pune/), that runs warehousing, B2B and ecommerce fulfilment, quick commerce supply, C&F and transport as one operation with a single point of contact. If you're comparing providers, send us the same brief you send others through [our contact page](/contact/), or start with our [warehousing services](/warehousing-services/) and [C&F agent services in Pune](/cf-agent-in-pune/).

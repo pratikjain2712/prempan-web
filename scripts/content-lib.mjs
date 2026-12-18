@@ -279,6 +279,7 @@ export function renderAll(assets) {
       ...site.filter((s) => s.id !== 'home').map((s) => ({ href: `${rel}${s.path}/`, label: s.nav })),
       { href: `${rel}locations/`, label: 'Locations' },
       { href: `${rel}guides/`, label: 'Guides' },
+      { href: `${rel}faq/`, label: 'FAQ' },
     ];
     const navLinks = nav.map((n) => `<a href="${n.href}">${esc(n.label)}</a>`).join('');
     const crumbItems = [{ name: 'Home', path: '' }, ...crumbs];

@@ -6,10 +6,10 @@ path: "warehouse-in-pune"
 kind: city
 city: Pune
 state: Maharashtra
-updated: 2026-12-19
+updated: 2026-12-18
 faq:
   - q: "Where is PREMPAN's warehouse in Pune?"
-    a: "Our Pune warehouse is at Amrut Kalash, Amba Mata Mandir Road, near Dhareshwar Temple, Dhayari, Pune 411041, on the south-western side of the city. Our head office is also in Pune, so planning, onboarding and day-to-day operations are handled by a team based here."
+    a: "Our head office and Pune warehouse are on the same site: Amrut Kalash, Amba Mata Mandir Road, near Dhareshwar Temple, Dhayari, Pune 411041, on the south-western side of the city. The team that plans and runs your account works there."
   - q: "Can I rent a small amount of warehouse space in Pune instead of a whole godown?"
     a: "Yes. You can start in shared space, paying for the space your stock uses, and move to dedicated space as your volumes grow."
   - q: "Can I visit the warehouse before I sign up?"
@@ -24,10 +24,11 @@ related:
   - cf-agent-in-pune
   - b2b-fulfillment
   - stock-visibility
+  - guides/choose-3pl-warehouse-pune
   - contact
 ---
 
-PREMPAN is a Pune-headquartered warehousing and logistics company with its own warehouse in Dhayari, Pune. If you need a warehouse in Pune, we provide shared or dedicated space run by our own team, with inventory management, B2B and ecommerce fulfilment, quick commerce dispatch, C&F agent services and transport, all under one contract.
+PREMPAN is a Pune-headquartered warehousing and logistics company with its head office and own warehouse in Dhayari, Pune. If you need a warehouse in Pune, we provide shared or dedicated space run by our own team, with inventory management, B2B and ecommerce fulfilment, quick commerce dispatch, C&F agent services and transport, all under one contract.
 
 Because our head office and warehouse are both here, Pune is where you can meet the people who will run your stock, see the operation in person and sort out questions face to face rather than over a ticketing system.
 
@@ -44,7 +45,7 @@ Pune also sits on the Mumbai–Pune Expressway and on highway routes towards Nas
 
 ## Where is the PREMPAN warehouse in Pune?
 
-Our Pune warehouse is at Amrut Kalash, Amba Mata Mandir Road, near Dhareshwar Temple, Dhayari, Pune 411041, on the south-western edge of the city, close to the highway bypass that links the Mumbai and Bengaluru routes. It is a practical base for stock that is delivered across Pune and also moves out of the city by road. Tell us where your stock comes from and where it goes, and we will plan routes from Dhayari around it.
+Our head office and Pune warehouse share one site at Amrut Kalash, Amba Mata Mandir Road, near Dhareshwar Temple, Dhayari, Pune 411041, on the south-western edge of the city, close to the highway bypass that links the Mumbai and Bengaluru routes. It is a practical base for stock that is delivered across Pune and also moves out of the city by road. Tell us where your stock comes from and where it goes, and we will plan routes from Dhayari around it.
 
 ## What warehousing services does PREMPAN offer in Pune?
 
@@ -55,9 +56,9 @@ Our Pune warehouse is at Amrut Kalash, Amba Mata Mandir Road, near Dhareshwar Te
 - **[C&F agent services in Pune](/cf-agent-in-pune/):** factory stock received, distributor orders invoiced on your behalf and dispatched, with stock and sales reported by channel.
 - **[Stock visibility](/stock-visibility/):** stock by SKU and batch, order status, and regular inward, outward and returns reports for your team.
 
-## Who is it for?
+## Which Pune businesses is this for?
 
-Pune clients typically fall into one of these groups:
+The Pune businesses we set up for usually fall into one of these groups:
 
 - D2C and personal care brands that have outgrown a room in the office and need proper pick-and-pack.
 - FMCG, food and Ayurvedic brands that sell through distributors, retailers and online channels at the same time.
@@ -66,7 +67,7 @@ Pune clients typically fall into one of these groups:
 
 See all the [industries we serve](/industries/).
 
-## How does it work?
+## How does a Pune set-up work?
 
 1. **Tell us what you move.** Product type, number of SKUs, monthly volumes and where your orders go.
 2. **We plan the operation.** Space, handling, systems and routes sized to your volumes.

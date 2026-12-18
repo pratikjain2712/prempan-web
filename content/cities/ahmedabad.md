@@ -11,7 +11,7 @@ faq:
   - q: "Can PREMPAN store pharma products with batch and expiry tracking in Ahmedabad?"
     a: "Batch-wise storage with batch and expiry tracking is part of how we run every warehouse. Tell us about your products and any specific storage or licensing requirements, and we will confirm what we can support for Ahmedabad."
   - q: "Can you act as our C&F agent for Gujarat?"
-    a: "Yes. We receive factory stock, invoice distributor orders on your behalf, dispatch to channel partners and report stock and sales by channel."
+    a: "We can discuss it. A C&F depot for Gujarat needs premises in the state that you add to your Gujarat GST registration, so tell us where your distributors are and we will confirm the depot location and set-up before you commit."
   - q: "Can you handle textile and fashion orders with many variants?"
     a: "Yes. Size and colour variants are stored and picked by SKU, and returns are received, checked and restocked or set aside."
   - q: "Can the same stock serve distributors and online orders?"
@@ -47,18 +47,18 @@ Industrial and warehousing activity is spread around the city: GIDC estates such
 
 - **[C&F agent services](/cf-agent-services/):** factory-to-depot receiving and storage, invoicing and dispatch to distributors, and stock and sales reporting by channel. A common fit for pharma and FMCG brands.
 - **[B2B fulfilment](/b2b-fulfillment/):** PO-based picking and dispatch to distributors, retail chains and modern trade, with batch and expiry tracking.
-- **[Ecommerce fulfilment](/ecommerce-fulfillment/):** marketplace and website orders packed to each channel's rules and handed to courier partners, with returns handled.
+- **[Ecommerce fulfilment](/ecommerce-fulfillment/):** marketplace and website orders for textile, garment and consumer brands, packed by size and colour variant to each channel's rules, with returns checked.
 - **[Warehousing services](/warehousing-services/):** shared or dedicated space, inbound checks against your PO, and value-added services such as kitting and relabelling.
-- **[Stock visibility](/stock-visibility/):** stock by SKU and batch, order status and ageing reports.
+- **[Stock visibility](/stock-visibility/):** stock by SKU, batch and expiry date, so near-expiry pharma and food stock shows up before it becomes a write-off.
 
 Read more about how we handle [pharma, FMCG, textiles and other industries](/industries/).
 
-## How does it work?
+## How does an Ahmedabad set-up work?
 
 1. **Tell us what you move:** product type, any storage conditions, SKUs, volumes and delivery points.
-2. **We plan the operation:** space, batch rules, billing and dispatch routes.
-3. **We onboard your stock:** inbound checked against your PO, batches recorded, locations set.
-4. **We run it, you see it:** daily dispatch with stock and orders visible to your team.
+2. **We plan the operation:** space, expiry rules, Gujarat billing and dispatch routes.
+3. **We onboard your stock:** first inbound checked against your PO, with batch and expiry captured for each line.
+4. **We run it, you see it:** daily dispatch to Gujarat distributors and online customers, with stock visible to your team.
 
 ## What should pharma brands check before choosing a partner in Ahmedabad?
 

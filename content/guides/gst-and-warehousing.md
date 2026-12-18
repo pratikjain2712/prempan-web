@@ -59,7 +59,7 @@ An e-way bill is generally required when goods worth more than ₹50,000 per con
 
 Practical points:
 
-- The e-way bill has a part for the goods and invoice details and a part for the vehicle details. Both must be complete before the vehicle moves.
+- The e-way bill has a part for the goods and invoice details (Part A) and a part for the vehicle details (Part B). In most cases both must be complete before the vehicle moves.
 - Validity depends on the distance travelled. If a vehicle is delayed or changed, the e-way bill must be extended or updated.
 - You can authorise your 3PL or transporter to generate e-way bills on your behalf, but the responsibility for correct details stays with you.
 - E-way bills also apply to returns moving back to a warehouse or factory.

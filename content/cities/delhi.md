@@ -9,7 +9,7 @@ state: Delhi
 updated: 2026-12-18
 faq:
   - q: "Can PREMPAN help a brand supply distributors across North India from Delhi?"
-    a: "Yes. We prepare distributor and retail purchase orders and dispatch them in planned full and part truck loads. Tell us your delivery points and we will plan the routes."
+    a: "Yes. Purchase orders for distributors and retailers in Delhi and the surrounding NCR and North Indian markets are sent in planned full and part truck loads. Tell us the cities you supply and we will plan the routes."
   - q: "Do you support quick commerce supply in Delhi NCR?"
     a: "Yes. We hold stock by SKU, prepare each platform purchase order to its packing and labelling rules and dispatch to the booked appointment, with rejections and RTOs handled."
   - q: "Can you act as our C&F agent for Delhi?"
@@ -44,23 +44,23 @@ Within Delhi, industrial and storage activity is spread across areas such as Okh
 
 ## Which PREMPAN services fit Delhi businesses?
 
-- **[C&F agent services](/cf-agent-services/):** for brands entering North India through distributors. We receive factory stock, invoice distributor orders on your behalf, dispatch to channel partners and report stock and sales by channel.
+- **[C&F agent services](/cf-agent-services/):** for brands entering North India through distributors: factory stock received, distributor orders billed in your name and dispatched, with stock and sales reported back to your head office.
 - **[B2B fulfilment](/b2b-fulfillment/):** purchase orders for distributors, retail chains and institutional buyers, picked and sent in planned full and part loads.
 - **[Quick commerce fulfilment](/quick-commerce-fulfillment/):** Delhi NCR is a busy quick commerce market. We prepare each PO to the platform's format and dispatch to the booked appointment.
 - **[Ecommerce fulfilment](/ecommerce-fulfillment/):** website and marketplace orders packed to each channel's rules and handed to courier partners, with returns checked and restocked.
 - **[Stock visibility](/stock-visibility/):** stock by SKU and batch and order status, for teams managing Delhi from another city.
 
-## Who is this for?
+## Which Delhi businesses is this for?
 
 - FMCG, food and personal care brands from western and southern India expanding into the north.
 - D2C brands that want a second stock point closer to North Indian customers.
 - Pharma, Ayurvedic and herbal brands that need batch-wise storage and distributor billing.
 - Electronics and consumer goods companies supplying retail chains. See [industries we serve](/industries/).
 
-## How does it work?
+## How does a Delhi set-up work?
 
 1. **Tell us what you move:** products, SKUs, volumes and the North Indian cities you supply.
-2. **We plan the operation:** space, handling, billing and dispatch routes.
+2. **We plan the operation:** space, handling, billing and routes for each North Indian market you supply.
 3. **We onboard your stock:** first inbound checked, labelled and set up in the system.
 4. **We run it, you see it:** daily operations, with your team seeing stock and orders from anywhere.
 

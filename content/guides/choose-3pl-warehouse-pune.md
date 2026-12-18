@@ -116,4 +116,4 @@ For a wider view of comparing logistics providers, see [logistics companies in P
 
 ## How PREMPAN can help
 
-PREMPAN's head office is in Pune and our warehouse is in Dhayari, on the city's south-western side. We run shared and dedicated warehousing with B2B, ecommerce, quick commerce and C&F operations, plus stock and order visibility for your team. See our [warehousing services](/warehousing-services/) and [ecommerce fulfilment in Pune](/ecommerce-fulfillment-pune/), then [send us your brief](/contact/) and we'll plan the operation around your volumes.
+PREMPAN's head office and [warehouse in Pune](/warehouse-in-pune/) are together in Dhayari, on the city's south-western side, so you can run this checklist on us in person. We run shared and dedicated warehousing with B2B, ecommerce, quick commerce and C&F operations, plus stock and order visibility for your team. See our [warehousing services](/warehousing-services/) and [ecommerce fulfilment in Pune](/ecommerce-fulfillment-pune/), then [send us your brief](/contact/) and we'll plan the operation around your volumes.

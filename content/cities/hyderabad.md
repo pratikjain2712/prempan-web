@@ -51,18 +51,18 @@ Warehousing has grown along the highways leading out of the city, notably toward
 - **[Ecommerce fulfilment](/ecommerce-fulfillment/):** marketplace and website orders packed to each channel's rules, courier hand-over and returns.
 - **[Warehousing services](/warehousing-services/)** and **[stock visibility](/stock-visibility/):** shared or dedicated space, with stock by SKU and batch visible to your team.
 
-## Who is this for?
+## Which Hyderabad businesses is this for?
 
 - Pharma, nutraceutical and healthcare brands distributing finished goods.
 - FMCG, food and beverage brands supplying Telangana and Andhra Pradesh.
 - D2C beauty and personal care brands selling online and through quick commerce.
 - Electronics and consumer goods brands supplying retail chains. See [industries we serve](/industries/).
 
-## How does it work?
+## How does a Hyderabad set-up work?
 
 1. **Tell us what you move:** products, storage conditions, SKUs, volumes and channels.
-2. **We plan the operation:** space, batch rules, billing and dispatch routes.
-3. **We onboard your stock:** inbound checked against your PO, batches recorded, locations set.
+2. **We plan the operation:** space, batch rules, billing for Telangana and Andhra Pradesh, and dispatch routes.
+3. **We onboard your stock:** inbound checked against your PO, with batch and expiry captured for pharma and FMCG lines.
 4. **We run it, you see it:** daily operations with stock and orders visible to your team.
 
 ## Shared or dedicated space in Hyderabad?

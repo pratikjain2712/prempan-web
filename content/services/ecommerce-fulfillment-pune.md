@@ -29,7 +29,7 @@ related:
   - personal-care-ayurvedic-warehousing
 ---
 
-PREMPAN runs ecommerce fulfilment from Pune, where our head office is. We store your stock, pick and pack each order from your website and online marketplaces, label it to the channel's rules, hand it to courier partners and process returns. Your team sees stock and order status without calling the warehouse.
+PREMPAN runs ecommerce fulfilment from its own warehouse in Dhayari, Pune, on the same site as our head office. We store your stock, pick and pack each order from your website and online marketplaces, label it to the channel's rules, hand it to courier partners and process returns. Your team sees stock and order status without calling the warehouse.
 
 It suits D2C brands and marketplace sellers in Pune who have outgrown packing orders from an office, a flat or a small godown, and who want one partner for ecommerce, quick commerce and B2B orders from the same stock.
 
@@ -64,7 +64,7 @@ Most brands start packing orders themselves. The signs it is time to hand it ove
 
 ## Why fulfil ecommerce orders from Pune?
 
-Pune has a large consumer base of working professionals and students, and many D2C brands in personal care, food, home and lifestyle are founded and run here. Keeping stock where your team is makes it easy to visit, check stock, approve packaging changes and sort out problems in person.
+Pune has a large consumer base of working professionals and students, and D2C brands in personal care, food, home and lifestyle are run from the city. Keeping stock where your team is makes it easy to visit, check stock, approve packaging changes and sort out problems in person.
 
 Pune also connects by road to Mumbai and to the wider Maharashtra market, so a Pune stock point can serve local orders and feed onward B2B and quick commerce dispatch from the same inventory.
 

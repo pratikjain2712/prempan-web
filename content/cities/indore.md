@@ -11,13 +11,13 @@ faq:
   - q: "Why do brands choose Indore as a stock point for central India?"
     a: "Indore is Madhya Pradesh's main commercial city, with road links across the state and towards Gujarat, Rajasthan and Maharashtra, so many brands use it to supply distributors in the region."
   - q: "Can you be our C&F agent for Madhya Pradesh?"
-    a: "Yes. We receive factory stock, invoice distributor orders on your behalf, dispatch to channel partners and report stock and sales by channel."
+    a: "We can discuss it. A C&F depot for Madhya Pradesh needs premises in the state on your MP GST registration, so share your distributor towns and we will confirm the location and set-up before you commit."
   - q: "Do you handle food and snack products with short shelf lives?"
     a: "Yes. Food products are stored with batch and expiry recorded and dispatched so earlier expiries go out first."
   - q: "Can you support manufacturers in the Pithampur area?"
-    a: "We can talk to you about storing and dispatching finished goods or inbound material for manufacturers in the Indore region. Share your products, volumes and delivery points so we can plan it."
-  - q: "What do you need for a quote?"
-    a: "Product type, SKU count, carton sizes, monthly volumes and the towns your orders go to."
+    a: "We can talk to you about storing and dispatching finished goods or inbound material for manufacturers in the Indore region. Tell us what the plant makes, its monthly output and where it ships, and we will plan around that."
+  - q: "What should an Indore brand send for a quote?"
+    a: "Product type, shelf life, SKU count, carton sizes, monthly volumes and the Madhya Pradesh towns your orders go to."
 related:
   - cf-agent-services
   - b2b-fulfillment
@@ -47,18 +47,18 @@ The region is also a manufacturing base. The Pithampur industrial area, near Ind
 
 - **[C&F agent services](/cf-agent-services/):** factory stock received into the depot and stored, distributor orders invoiced on your behalf, dispatch to channel partners, and stock and sales reporting by channel.
 - **[B2B fulfilment](/b2b-fulfillment/):** purchase orders for distributors, retail chains and modern trade, picked, packed and sent in full and part truck loads on planned routes.
-- **[Warehousing services](/warehousing-services/):** shared or dedicated space, inbound checks, batch and expiry tracking, and value-added services such as kitting and relabelling.
+- **[Warehousing services](/warehousing-services/):** shared or dedicated space for FMCG, snack and industrial stock, with batch and expiry recorded so short-shelf-life lines go out in date order.
 - **[Ecommerce fulfilment](/ecommerce-fulfillment/):** for Indore brands, including food and snack makers, selling on their own websites and marketplaces.
 - **[Stock visibility](/stock-visibility/):** stock by SKU and batch, order status and ageing reports for planning replenishment.
 
-## Who is this for?
+## Which Indore businesses is this for?
 
 - FMCG, food and beverage brands building distribution in Madhya Pradesh.
 - Local snack and food brands moving into ecommerce and wider distribution.
-- Pharma and healthcare brands that need batch-wise storage and distributor billing.
+- Pharma and healthcare brands billing stockists across Madhya Pradesh, where storage and licensing needs are agreed at enquiry.
 - Manufacturers in the Indore region needing finished goods held and dispatched. See [industries we serve](/industries/).
 
-## How does it work?
+## How does an Indore set-up work?
 
 1. **Tell us what you move:** product type, shelf life, SKUs, volumes and distributor towns.
 2. **We plan the operation:** space, billing, batch rules and dispatch routes.

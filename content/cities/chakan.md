@@ -54,14 +54,14 @@ Industrial warehousing is a different job from consumer fulfilment. The question
 
 See how we handle [manufacturing and industrial goods](/industries/).
 
-## Who is this for?
+## Which Chakan businesses is this for?
 
 - Component and spares suppliers who need buffer stock held near their customers' plants.
 - Manufacturers short of space inside the factory who want finished goods held and dispatched by someone else.
 - Engineering and electrical companies shipping palletised orders to dealers across India.
 - Consumer goods makers in the belt who need distributor dispatch and C&F.
 
-## How does it work?
+## How does a Chakan set-up work?
 
 1. **Tell us what you move:** material types, weights, pallet and crate sizes, monthly volumes and delivery points.
 2. **We plan the operation:** space, handling, loading and routes sized to your volumes.

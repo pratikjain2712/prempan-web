@@ -13,7 +13,7 @@ faq:
   - q: "Do I need to lease my own godown in Bhiwandi?"
     a: "Not necessarily. With a 3PL you can use shared space and pay for what your stock uses, with handling and dispatch run by the 3PL team rather than your own staff."
   - q: "Can you dispatch from Bhiwandi to distributors across Maharashtra?"
-    a: "Yes. We prepare distributor and retail purchase orders and send them in planned full or part truck loads. Tell us your delivery points and we will plan the routes."
+    a: "Yes. Purchase orders for distributors and retailers in Mumbai, the MMR and the rest of Maharashtra are sent in planned full or part truck loads. Tell us your delivery points and we will plan the routes."
   - q: "Can the same stock serve ecommerce and B2B orders?"
     a: "Yes. Single ecommerce orders, quick commerce POs and bulk B2B orders can be fulfilled from one stock pool, so you avoid splitting inventory across vendors."
   - q: "What information do you need for a quote?"
@@ -60,7 +60,7 @@ Plenty of space does not mean an easy operation. Brands that lease their own uni
 - Ecommerce and quick commerce sellers who want stock close to Mumbai's customers.
 - Industrial and consumer goods companies needing palletised storage. See [industries we serve](/industries/).
 
-## How does it work?
+## How does a Bhiwandi set-up work?
 
 1. **Tell us what you move:** products, SKUs, carton and pallet sizes, monthly volumes and delivery points.
 2. **We plan the operation:** space, handling, dispatch routes and reports sized to your volumes.

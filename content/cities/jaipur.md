@@ -13,7 +13,7 @@ faq:
   - q: "I sell block-printed textiles online from Jaipur. Can you manage my marketplace orders?"
     a: "Yes. We pick, pack and label orders to each marketplace's rules, hand them to courier partners, and receive and check returns, including size and colour variants."
   - q: "Can you supply distributors across Rajasthan?"
-    a: "Yes. We prepare distributor and retail purchase orders and send them in planned full and part truck loads. Share your delivery points and we will plan the routes."
+    a: "Yes. Orders for distributors and retailers across Rajasthan are prepared from the same stock as your online orders and sent in planned full and part truck loads. Tell us which Rajasthan towns you supply and we will plan the routes."
   - q: "Can I use shared space for seasonal stock?"
     a: "Yes. Shared space lets you pay for the space your stock uses, which suits businesses whose volumes rise around festivals and fall afterwards."
   - q: "How do I start?"
@@ -55,14 +55,14 @@ FMCG and consumer brands entering Rajasthan have a different need: someone to re
 - **[C&F agent services](/cf-agent-services/):** for brands supplying distributors across Rajasthan, with invoicing and stock and sales reporting by channel.
 - **[Stock visibility](/stock-visibility/):** stock by SKU and variant, order status and returns reports.
 
-## Who is this for?
+## Which Jaipur businesses is this for?
 
 - Handicraft, home decor and textile brands selling on marketplaces and their own websites.
 - Fashion labels with many size and colour variants. See [industries we serve](/industries/).
 - FMCG, food and personal care brands building distribution in Rajasthan.
 - Manufacturers in Jaipur's industrial areas needing finished goods dispatch.
 
-## How does it work?
+## How does a Jaipur set-up work?
 
 1. **Tell us what you move:** products, variants, packing needs, monthly orders and channels.
 2. **We plan the operation:** space, packing steps, courier hand-over and dispatch routes.

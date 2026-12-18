@@ -11,7 +11,7 @@ faq:
   - q: "Why do brands use Kolkata as a stock point for the east?"
     a: "Kolkata is the largest commercial centre in eastern India and the traditional trading gateway for West Bengal, the neighbouring eastern states and the Northeast, so many brands hold regional stock there."
   - q: "Can PREMPAN be our C&F agent for West Bengal?"
-    a: "Yes. We receive factory stock, invoice distributor orders on your behalf, dispatch to channel partners and report stock and sales by channel."
+    a: "We can discuss it. A C&F depot for West Bengal needs premises in the state on your West Bengal GST registration, so share where your distributors are and we will confirm the location and set-up before you commit."
   - q: "Can you send orders to distributors in the Northeast from Kolkata?"
     a: "We can prepare and dispatch distributor orders on planned routes. Tell us the towns you supply and we will confirm how we can plan the dispatch."
   - q: "Can you handle ecommerce orders in Kolkata as well as B2B?"
@@ -28,7 +28,7 @@ related:
 
 <!-- RENAME to warehouse-in-kolkata once PREMPAN confirms a warehouse here -->
 
-PREMPAN provides warehousing, fulfilment and distribution support for businesses in Kolkata. We hold regional stock, act as C&F agent, dispatch bulk orders to distributors and retailers, and fulfil ecommerce orders, giving brands one partner for West Bengal and the wider east.
+PREMPAN provides warehousing, fulfilment and distribution support for businesses in Kolkata. We can plan regional storage, C&F services, bulk dispatch to distributors and retailers, and ecommerce fulfilment, giving brands one partner for West Bengal and the wider east.
 
 ## Why does Kolkata matter for eastern India?
 
@@ -47,22 +47,22 @@ Warehousing in the region has spread to the outskirts and across the river, in a
 
 - **[C&F agent services](/cf-agent-services/):** factory stock received and stored, distributor orders invoiced on your behalf and dispatched, with stock and sales reporting by channel.
 - **[B2B fulfilment](/b2b-fulfillment/):** purchase orders for distributors, wholesalers, retail chains and modern trade, in planned full and part truck loads.
-- **[Ecommerce fulfilment](/ecommerce-fulfillment/):** website and marketplace orders packed to each channel's rules and handed to courier partners, with returns handled.
+- **[Ecommerce fulfilment](/ecommerce-fulfillment/):** online orders for customers in Kolkata and the east, packed from the same stock as distributor orders, with returns checked.
 - **[Quick commerce fulfilment](/quick-commerce-fulfillment/):** platform POs prepared to format and dispatched to the booked appointment.
 - **[Stock visibility](/stock-visibility/):** stock by SKU and batch, order status and ageing reports for planning replenishment across a large region.
 
-## Who is this for?
+## Which Kolkata businesses is this for?
 
 - National FMCG, food and personal care brands appointing a C&F partner for the east.
 - Brands from western and southern India adding an eastern stock point.
 - Tea, packaged food and consumer goods businesses selling to distributors and online.
 - Pharma and Ayurvedic brands needing batch-wise storage. See [industries we serve](/industries/).
 
-## How does it work?
+## How does a Kolkata set-up work?
 
 1. **Tell us what you move:** products, SKUs, volumes and the states and towns you supply.
 2. **We plan the operation:** space, billing, routes and dispatch schedule for the region.
-3. **We onboard your stock:** inbound checked against your PO, batches recorded, locations set.
+3. **We onboard your stock:** stock arriving from your plant checked against the transfer document, batches recorded, locations set.
 4. **We run it, you see it:** daily operations, with your team seeing stock and orders.
 
 ## Shared or dedicated space in Kolkata?
