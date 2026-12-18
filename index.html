@@ -20,6 +20,10 @@
     -->
     <style>
       html, body { background: #080d18; }
+      /* Plain page text for search engines and no-script readers (written into
+         #root at build time). Hidden only while the scripts start, so it never
+         flashes; the app renders the same words a moment later. */
+      .seo-static { visibility: hidden; }
       #ld {
         --p: 0;
         --s: clamp(30px, 4.4vw, 58px);
@@ -132,6 +136,7 @@
         .ld-open .ld-door::after { opacity: 0; }
       }
     </style>
+      <noscript><style>#ld { display: none !important; } .seo-static { visibility: visible; color: #e8ecf3; font-family: system-ui, sans-serif; max-width: 40rem; margin: 6rem auto; padding: 0 1.5rem; line-height: 1.6; } .seo-static a { color: #f39a4a; }</style></noscript>
   </head>
   <body>
     <div id="ld" aria-hidden="true">
