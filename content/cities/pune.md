@@ -1,15 +1,15 @@
 ---
 title: "Warehouse in Pune: storage and fulfilment | PREMPAN"
-description: "Looking for a warehouse in Pune? PREMPAN, headquartered in Pune, runs shared and dedicated warehousing, B2B and ecommerce fulfilment, C&F and dispatch."
+description: "Looking for a warehouse in Pune? PREMPAN runs its own warehouse in Dhayari: shared and dedicated space, B2B and ecommerce fulfilment, C&F and dispatch."
 h1: "Warehouse and logistics services in Pune"
 path: "warehouse-in-pune"
 kind: city
 city: Pune
 state: Maharashtra
-updated: 2026-12-18
+updated: 2026-12-19
 faq:
-  - q: "Is PREMPAN based in Pune?"
-    a: "Yes. PREMPAN's head office is in Pune, so planning, onboarding and day-to-day operations for Pune clients are handled by a team based in the city."
+  - q: "Where is PREMPAN's warehouse in Pune?"
+    a: "Our Pune warehouse is in Dhayari, on the south-western side of the city. Our head office is also in Pune, so planning, onboarding and day-to-day operations are handled by a team based here."
   - q: "Can I rent a small amount of warehouse space in Pune instead of a whole godown?"
     a: "Yes. You can start in shared space, paying for the space your stock uses, and move to dedicated space as your volumes grow."
   - q: "Can I visit the warehouse before I sign up?"
@@ -27,9 +27,9 @@ related:
   - contact
 ---
 
-PREMPAN is a Pune-headquartered warehousing and logistics company. If you need a warehouse in Pune, we provide shared or dedicated space run by our own team, with inventory management, B2B and ecommerce fulfilment, quick commerce dispatch, C&F agent services and transport, all under one contract.
+PREMPAN is a Pune-headquartered warehousing and logistics company with its own warehouse in Dhayari, Pune. If you need a warehouse in Pune, we provide shared or dedicated space run by our own team, with inventory management, B2B and ecommerce fulfilment, quick commerce dispatch, C&F agent services and transport, all under one contract.
 
-Because our head office is here, Pune is where you can meet the people who will run your stock, see the operation in person and sort out questions face to face rather than over a ticketing system.
+Because our head office and warehouse are both here, Pune is where you can meet the people who will run your stock, see the operation in person and sort out questions face to face rather than over a ticketing system.
 
 ## Why do businesses keep stock in Pune?
 
@@ -41,6 +41,10 @@ That mix creates two very different kinds of warehousing demand:
 - **Consumer brands, D2C sellers and FMCG distributors** need fast-moving cartons stored by SKU and batch, then dispatched to marketplaces, quick commerce platforms, retailers and homes in Pune and beyond.
 
 Pune also sits on the Mumbai–Pune Expressway and on highway routes towards Nashik, Bengaluru and Solapur, which makes it a practical base for brands serving western and southern Maharashtra.
+
+## Where is the PREMPAN warehouse in Pune?
+
+Our Pune warehouse is in Dhayari, on the south-western edge of the city, close to the highway bypass that links the Mumbai and Bengaluru routes. It is a practical base for stock that is delivered across Pune and also moves out of the city by road. Tell us where your stock comes from and where it goes, and we will plan routes from Dhayari around it.
 
 ## What warehousing services does PREMPAN offer in Pune?
 
