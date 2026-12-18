@@ -206,7 +206,7 @@ export function Contact() {
               </dd>
             </div>
             <div>
-              <dt>Warehouse</dt>
+              <dt>Office and warehouse</dt>
               <dd>
                 <address>{ADDRESS_LINE}</address>
                 <a href={MAP_LINK} target="_blank" rel="noopener noreferrer">

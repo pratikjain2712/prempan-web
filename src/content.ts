@@ -286,7 +286,7 @@ export const CONTACT_INFO = {
   whatsapp: 'https://wa.me/919373066982',
 } as const;
 
-/** Pune warehouse address, as registered (December 2026). Used on the page and in search markup. */
+/** Head office and Pune warehouse (same site), as registered (December 2026). Used on the page and in search markup. */
 export const ADDRESS = {
   street: 'Amrut Kalash, Amba Mata Mandir Road, near Dhareshwar Temple',
   locality: 'Dhayari',

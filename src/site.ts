@@ -55,7 +55,7 @@ export const PAGES: PageInfo[] = [
     path: 'b2b-fulfillment',
     title: 'B2B fulfillment services | PREMPAN',
     description:
-      'Bulk orders picked, packed and dispatched to distributors, retail chains and institutional buyers. Contract warehousing, PO-based dispatch and planned truck loads.',
+      'Bulk orders picked, packed and dispatched to distributors, retail chains and institutional buyers, with contract warehousing and PO-based dispatch.',
     h1: 'B2B fulfilment services',
     lede: 'Bulk orders for distributors, retail chains and modern trade, handled without building your own logistics team.',
     nav: 'B2B fulfilment',
