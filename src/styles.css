@@ -210,7 +210,6 @@ h2 {
 .scene.is-near .wh-poster { background-image: url('/warehouse/poster.webp'); background-image: image-set(url('/warehouse/poster.avif') type('image/avif'), url('/warehouse/poster.webp') type('image/webp')); }
 .scene.is-near .bm-poster { background-image: url('/models/poster.webp'); background-image: image-set(url('/models/poster.avif') type('image/avif'), url('/models/poster.webp') type('image/webp')); }
 .scene.is-near .inv-poster { background-image: url('/inventory/poster.webp'); background-image: image-set(url('/inventory/poster.avif') type('image/avif'), url('/inventory/poster.webp') type('image/webp')); }
-.scene.is-near .net3-poster { background-image: url('/network/poster.webp'); background-image: image-set(url('/network/poster.avif') type('image/avif'), url('/network/poster.webp') type('image/webp')); }
 .scene.is-near .close3-poster { background-image: url('/closing/poster.webp'); background-image: image-set(url('/closing/poster.avif') type('image/avif'), url('/closing/poster.webp') type('image/webp')); }
 .hero-poster {
   position: absolute;
@@ -1136,10 +1135,33 @@ h2 {
 }
 
 /* ---- India network (v3, Prompt 7) ---- */
-.net3 { position: relative; height: 340vh; }
-.net3-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-.net3-view { position: absolute; inset: 0; }
-.net3-poster { position: absolute; inset: 0; background: var(--night) 68% 50% / cover no-repeat; }
+.net3 { position: relative; height: 260vh; }
+.net3-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; background: radial-gradient(50% 60% at 68% 55%, rgba(255, 122, 26, 0.06), transparent 70%), var(--night); }
+.net3-view { position: absolute; top: calc(var(--bar) + 2vh); bottom: 3vh; left: 38%; right: var(--gut); }
+/* 2D India map */
+.m2 { width: 100%; height: 100%; display: block; overflow: visible; }
+.m2-land { opacity: 0; }
+.m2-outline { fill: none; stroke: #ffb15c; stroke-opacity: 0.7; stroke-width: 0.6; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.m2-route { fill: none; stroke: #ff7a1a; stroke-width: 0.9; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.m2-glow { fill: none; stroke: #ff7a1a; stroke-opacity: 0.18; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.m2-flow { fill: none; stroke: #fff4e6; stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 0.04 0.96; stroke-dashoffset: 1; opacity: 0; }
+.m2.is-flowing .m2-flow { opacity: 0.9; animation: m2-flow 2.4s linear infinite; }
+@keyframes m2-flow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.m2-pin, .m2-hub { opacity: 0; }
+.m2-dot { fill: #ff7a1a; }
+.m2-hubdot { fill: #fff4e6; stroke: #ff7a1a; stroke-width: 1.6; }
+.m2-pulse { fill: none; stroke: #ff7a1a; stroke-width: 0.8; transform-box: fill-box; transform-origin: center; animation: m2-pulse 2.2s ease-out infinite; }
+@keyframes m2-pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(4.5); opacity: 0; } }
+.m2-label { font: 500 7.2px var(--font); fill: #c9d2de; paint-order: stroke; stroke: var(--night); stroke-width: 2.4px; stroke-linejoin: round; }
+.m2-hublabel { font-weight: 700; fill: #f5f7fa; font-size: 8px; }
+.m2-city, .m2-route, .m2-label { transition: opacity 0.25s ease, stroke-width 0.25s ease, fill 0.25s ease; }
+.m2.has-hi .m2-city:not(.is-hi) { opacity: 0.32; }
+.m2-city.is-hi .m2-route { stroke-width: 1.6; }
+.m2-city.is-hi .m2-label { fill: #ffb15c; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+  .m2-pulse, .m2.is-flowing .m2-flow { animation: none; }
+  .m2-pulse { opacity: 0; }
+}
 .net3-scrim {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
@@ -1285,7 +1307,6 @@ h2 {
   .scene.is-near .wh-poster { background-image: url('/warehouse/poster-phone.webp'); background-image: image-set(url('/warehouse/poster-phone.avif') type('image/avif'), url('/warehouse/poster-phone.webp') type('image/webp')); background-position: 67% 50%; }
   .scene.is-near .bm-poster { background-image: url('/models/poster-phone.webp'); background-image: image-set(url('/models/poster-phone.avif') type('image/avif'), url('/models/poster-phone.webp') type('image/webp')); }
   .scene.is-near .inv-poster { background-image: url('/inventory/poster-phone.webp'); background-image: image-set(url('/inventory/poster-phone.avif') type('image/avif'), url('/inventory/poster-phone.webp') type('image/webp')); background-position: 67% 50%; }
-  .scene.is-near .net3-poster { background-image: url('/network/poster-phone.webp'); background-image: image-set(url('/network/poster-phone.avif') type('image/avif'), url('/network/poster-phone.webp') type('image/webp')); background-position: 61% 50%; }
   .scene.is-near .close3-poster { background-image: url('/closing/poster-phone.webp'); background-image: image-set(url('/closing/poster-phone.avif') type('image/avif'), url('/closing/poster-phone.webp') type('image/webp')); background-position: 52% 50%; }
   .hero-copy { top: calc(var(--bar) + var(--split) + 2.2vh); bottom: auto; }
   .hero h1 { font-size: clamp(2.3rem, 11.2vw, 4.2rem); }

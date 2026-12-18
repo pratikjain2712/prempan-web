@@ -1,28 +1,23 @@
-import { lazy, Suspense, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { NETWORK } from '../content';
 import { CITIES, CITIES_ARE_PLACEHOLDER, NETWORK_IS_CONCEPTUAL, type CityKind } from '../cities';
-import { HeroObjectScene } from '../three/core/HeroObjectScene';
 import { useSectionProgress } from '../three/core/scroll';
 import { REDUCED } from '../three/core/quality';
-import { NETWORK_CAMERA } from '../three/scenes/network/camera';
 import { useNearFrame } from './useNearFrame';
-
-const NetworkScene = lazy(() => import('../three/scenes/NetworkScene'));
+import { IndiaMap2D } from './IndiaMap2D';
 
 const KIND_LABEL: Record<CityKind, string> = { hq: 'Head office', warehouse: 'Warehouse', service: 'Served by transport' };
 
 /*
- * India network. A pinned section: scroll drives the map scene (the
- * dashboard's dots settle, India rises as a raised dark surface, orange
- * routes light, the confirmed locations appear, the camera travels the
- * routes, then settles toward the hub for the closing delivery). Only
+ * India network. A pinned section: scroll drives a flat 2D map (the outline
+ * draws, Pune lights up, routes run out to each city and their pins land). Only
  * locations in src/cities.ts are named; while that list holds just the head
  * office, the routes are a labelled concept, not coverage.
  * Choosing a location in the list highlights its pin (hover, focus or click).
  */
 export function Network() {
   const sec = useRef<HTMLElement>(null);
-  const progress = useSectionProgress(sec, 'pin', 0.7);
+  const progress = useSectionProgress(sec, 'pin', 1);
   const [focus, setFocus] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
   const shown = focus ?? pinned;
@@ -45,22 +40,9 @@ export function Network() {
   return (
     <section id="network" className="net3" ref={sec} aria-labelledby="network-t">
       <div className="net3-pin">
-        <HeroObjectScene
-          className="net3-view"
-          camera={NETWORK_CAMERA}
-          lighting="studioDark"
-          range="pin"
-          track={sec}
-          still={0.7}
-          drift={0}
-          poster={<div className="net3-poster" />}
-          label="Map of India with logistics routes"
-          environment={{ background: 'transparent', floor: 0, shadow: false, haze: false }}
-        >
-          <Suspense fallback={null}>
-            <NetworkScene highlight={shown} />
-          </Suspense>
-        </HeroObjectScene>
+        <div className="net3-view net2d">
+          <IndiaMap2D section={sec} progress={progress} highlight={shown} />
+        </div>
         <div className="net3-scrim" aria-hidden="true" />
 
         <div className="net3-copy">
