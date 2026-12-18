@@ -4,11 +4,15 @@ import { CONTACT_INFO, SERVICE_OPTIONS } from '../content';
 export const telHref = (n: string) => `tel:${n.replace(/[^\d+]/g, '')}`;
 
 /*
- * Enquiry form. Set VITE_ENQUIRY_ENDPOINT at build time to a URL that accepts
- * a JSON POST (a form service, CRM webhook or your own API). Until then the
- * form validates and tells the visitor plainly that nothing was sent.
+ * Enquiry form. Set VITE_WEB3FORMS_KEY at build time to a Web3Forms access key
+ * to deliver enquiries by email through Web3Forms. Otherwise set
+ * VITE_ENQUIRY_ENDPOINT to a URL that accepts a JSON POST (a form service, CRM
+ * webhook or your own API). With neither, the form validates and tells the
+ * visitor plainly that nothing was sent.
  */
+const WEB3FORMS_KEY = (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) || '';
 const ENDPOINT = (import.meta.env.VITE_ENQUIRY_ENDPOINT as string | undefined) || '';
+const CONNECTED = !!(WEB3FORMS_KEY || ENDPOINT);
 
 type Field = 'name' | 'company' | 'email' | 'phone' | 'service' | 'volume' | 'message';
 type Values = Record<Field, string>;
@@ -34,6 +38,8 @@ export function Contact() {
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [copied, setCopied] = useState<boolean | 'failed'>(false);
+  // Honeypot: hidden from people, so only bots fill it in.
+  const [botcheck, setBotcheck] = useState(false);
   const doneRef = useRef<HTMLHeadingElement>(null);
   const errors = validate(v);
   const show = (f: Field) => (touched[f] ? errors[f] : undefined);
@@ -77,18 +83,51 @@ export function Contact() {
       if (first) document.getElementById(`f-${first}`)?.focus();
       return;
     }
-    if (!ENDPOINT) {
+    if (!CONNECTED) {
       setStatus({ kind: 'offline' });
+      return;
+    }
+    if (botcheck) {
+      // A bot filled the hidden field: send nothing.
+      setStatus({ kind: 'sent' });
+      setV(EMPTY);
+      setTouched({});
       return;
     }
     setStatus({ kind: 'sending' });
     try {
-      const res = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...v, source: 'prempan.com homepage' }),
-      });
-      if (!res.ok) throw new Error(`The server answered ${res.status}.`);
+      if (WEB3FORMS_KEY) {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `New enquiry from prempan.com: ${v.service}`,
+            from_name: 'PREMPAN website',
+            replyto: v.email.trim(),
+            ...v,
+            source: 'prempan.com homepage',
+            page: location.pathname,
+            botcheck: '',
+          }),
+        });
+        let data: { success?: boolean; message?: string } | null = null;
+        try {
+          data = await res.json();
+        } catch {
+          data = null;
+        }
+        if (data?.success !== true) {
+          throw new Error(data?.message ? `${data.message}.`.replace(/\.\.$/, '.') : `The server answered ${res.status}.`);
+        }
+      } else {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...v, source: 'prempan.com homepage' }),
+        });
+        if (!res.ok) throw new Error(`The server answered ${res.status}.`);
+      }
       setStatus({ kind: 'sent' });
       setV(EMPTY);
       setTouched({});
@@ -218,6 +257,16 @@ export function Contact() {
                 autoComplete: 'off',
               })}
             </div>
+            <input
+              type="checkbox"
+              name="botcheck"
+              checked={botcheck}
+              onChange={(e) => setBotcheck(e.target.checked)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ display: 'none' }}
+            />
             <label className="fld" htmlFor="f-message">
               <span>
                 Message <small>(optional)</small>
@@ -234,7 +283,12 @@ export function Contact() {
             <button className="btn solid big" type="submit" disabled={status.kind === 'sending'}>
               {status.kind === 'sending' ? 'Sending…' : 'Discuss your logistics requirements'}
             </button>
-            {!ENDPOINT && status.kind === 'idle' && (
+            {WEB3FORMS_KEY && (
+              <p className="form-pending">
+                Enquiries are delivered by email through Web3Forms.
+              </p>
+            )}
+            {!CONNECTED && status.kind === 'idle' && (
               <p className="form-pending">
                 This form is not connected to an inbox yet. Until it is, please call or email the PREMPAN team using the
                 details alongside.
