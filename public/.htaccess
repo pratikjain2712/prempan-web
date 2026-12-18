@@ -4,9 +4,18 @@
 
 DirectoryIndex index.html
 Options -Indexes
+ServerSignature Off
+
+# Never serve hidden files (deploy state, .htaccess, .env, .git) or source maps.
+<FilesMatch "(^\.|\.map$)">
+  Require all denied
+</FilesMatch>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Hidden paths (except /.well-known/ for certificates) are not found.
+  RewriteRule (^|/)\.(?!well-known/) - [R=404,L]
 
   # HTTPS and no www, in one hop.
   RewriteCond %{HTTPS} off [OR]
@@ -47,4 +56,14 @@ Options -Indexes
   </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Browsers use https only for a year after a visit.
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # No other site may show these pages in a frame.
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # What the page may load: its own files, Google Fonts, the 3D decoder from
+  # gstatic, and form posts to Web3Forms. Inline script/style is the page loader.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.gstatic.com blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://api.web3forms.com https://www.gstatic.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests"
+  Header unset X-Powered-By
 </IfModule>

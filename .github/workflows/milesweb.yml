@@ -1,8 +1,11 @@
 name: Upload to MilesWeb
 
-# Runs only when started by hand: Actions → "Upload to MilesWeb" → Run workflow.
+# Publishes prempan.com. Runs on every push to main (a launch build), or by
+# hand from Actions → "Upload to MilesWeb" → Run workflow.
 # Needs repository secrets FTP_SERVER, FTP_USERNAME and FTP_PASSWORD.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       folder:
@@ -10,22 +13,31 @@ on:
         required: true
         default: './'
       launch:
-        description: 'Launch build: let Google index it. Leave off for staging.'
+        description: 'Launch build: let Google index it. Untick only for a staging folder.'
         type: boolean
-        default: false
+        default: true
 
 concurrency:
   group: milesweb
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   upload:
     runs-on: ubuntu-latest
+    env:
+      # A push is always the live site; a hand-started run follows its inputs.
+      LAUNCH: ${{ github.event_name == 'push' || inputs.launch }}
+      FOLDER: ${{ inputs.folder || './' }}
     steps:
-      - name: Refuse the live web folder unless this is the launch build
-        if: ${{ !inputs.launch && (inputs.folder == 'public_html/' || inputs.folder == '/public_html/') }}
+      - name: Refuse a staging build in the live folder
+        # ./ is prempan.com's document root: a staging build there would hide
+        # the live site from Google.
+        if: ${{ env.LAUNCH != 'true' && contains(fromJSON('["./", "/", "public_html/", "/public_html/"]'), env.FOLDER) }}
         run: |
-          echo "This would overwrite the live site. Tick 'launch' to upload to the main web folder."
+          echo "./ is the live site. Tick 'launch', or give a staging folder such as staging/."
           exit 1
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,8 +46,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Check the build before it goes live
+        run: |
+          test -f dist/index.html && test -f dist/.htaccess && test -f dist/sitemap.xml
+          ! grep -rl 'noindex' dist --include=index.html
       - name: Staging only, keep it out of search results
-        if: ${{ !inputs.launch }}
+        if: ${{ env.LAUNCH != 'true' }}
         run: |
           find dist -name '*.html' -exec sed -i 's#<head>#<head>\n    <meta name="robots" content="noindex, nofollow" />#' {} +
           printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
@@ -48,4 +64,4 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
-          server-dir: ${{ inputs.folder }}
+          server-dir: ${{ env.FOLDER }}
