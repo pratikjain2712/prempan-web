@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { contentSitemapEntries } from './content-lib.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = readFileSync(join(root, 'src/site.ts'), 'utf8');
@@ -65,7 +66,11 @@ for (const p of pages) {
 const home = pages.find((p) => p.id === 'home');
 writeFileSync(join(root, 'public', 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  pages.map((p) => `  <url><loc>${url(p)}</loc></url>`).join('\n') + `\n</urlset>\n`);
+  [
+    ...pages.map((p) => `  <url><loc>${url(p)}</loc></url>`),
+    // Markdown content pages and their hubs (scripts/content-lib.mjs).
+    ...contentSitemapEntries().map((e) => `  <url><loc>${e.loc}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}</url>`),
+  ].join('\n') + `\n</urlset>\n`);
 writeFileSync(join(root, 'public', 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 writeFileSync(join(root, 'home-seo.json'), JSON.stringify({ canonical: url(home), body: staticBody(home, './') }) + '\n');
 writeFileSync(join(root, 'pages.json'), JSON.stringify(inputs, null, 2) + '\n');

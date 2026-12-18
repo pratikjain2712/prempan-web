@@ -1,4 +1,14 @@
 import { INDUSTRIES_ALL, SERVICES, STEPS } from '../content';
+import { ROOT } from '../site';
+
+/** Industries with their own page (static pages from content/industries/). */
+const INDUSTRY_PAGES: Record<string, string> = {
+  FMCG: 'fmcg-warehousing',
+  'Food and beverages': 'food-and-beverage-warehousing',
+  'Pharma and healthcare': 'pharma-warehousing',
+  'Personal care and beauty': 'personal-care-ayurvedic-warehousing',
+  'Ayurvedic and herbal': 'personal-care-ayurvedic-warehousing',
+};
 
 export function Services() {
   return (
@@ -54,7 +64,7 @@ export function Industries() {
       <ul className="ind">
         {INDUSTRIES_ALL.map((s) => (
           <li key={s.name}>
-            <h3>{s.name}</h3>
+            <h3>{INDUSTRY_PAGES[s.name] ? <a href={`${ROOT}${INDUSTRY_PAGES[s.name]}/`}>{s.name}</a> : s.name}</h3>
             <p>{s.text}</p>
           </li>
         ))}

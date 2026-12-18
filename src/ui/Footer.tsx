@@ -1,9 +1,14 @@
 import { CONTACT_INFO } from '../content';
 import { telHref } from './Contact';
 import { Mark } from './Mark';
-import { PAGES, pageHref } from '../site';
+import { PAGES, ROOT, pageHref } from '../site';
 
-const FOOT_NAV = PAGES.filter((p) => p.id !== 'home').map((p) => ({ href: pageHref(p.id), label: p.nav }));
+// Locations and Guides are static pages built from content/ (scripts/gen-content.mjs).
+const FOOT_NAV = [
+  ...PAGES.filter((p) => p.id !== 'home').map((p) => ({ href: pageHref(p.id), label: p.nav })),
+  { href: `${ROOT}locations/`, label: 'Locations' },
+  { href: `${ROOT}guides/`, label: 'Guides' },
+];
 
 export function Footer() {
   return (
