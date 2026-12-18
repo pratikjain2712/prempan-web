@@ -11,8 +11,31 @@ const tpl = readFileSync(join(root, 'index.html'), 'utf8');
 
 // Pull the page entries out of site.ts (path, title, description, id).
 const pages = [];
-const re = /id: '([a-z0-9]+)',\s*path: '([^']*)',\s*title: '([^']*)',\s*description:\s*'([^']*)'/g;
-for (const m of src.matchAll(re)) pages.push({ id: m[1], path: m[2], title: m[3], description: m[4] });
+const re = /id: '([a-z0-9]+)',\s*path: '([^']*)',\s*title: '([^']*)',\s*description:\s*'([^']*)',\s*h1: '([^']*)',\s*lede: '([^']*)',\s*nav: '([^']*)'/g;
+for (const m of src.matchAll(re))
+  pages.push({ id: m[1], path: m[2], title: m[3], description: m[4], h1: m[5], lede: m[6], nav: m[7] });
+if (pages.length < 9) throw new Error(`gen-pages: found only ${pages.length} pages in site.ts`);
+
+// Launch address. Canonical tags and the sitemap use it.
+const SITE = 'https://prempan.com/';
+const url = (p) => SITE + (p.path ? p.path + '/' : '');
+
+// Plain text that search engines and AI crawlers read before any script runs.
+// React replaces it as soon as the page starts.
+const staticBody = (p, rel) => {
+  const links = pages
+    .filter((q) => q.id !== p.id)
+    .map((q) => `<li><a href="${rel}${q.path ? q.path + '/' : ''}">${esc(q.nav)}</a></li>`)
+    .join('');
+  const h1 = p.h1 || 'PREMPAN: warehousing, fulfilment and logistics in India';
+  return `<main class="seo-static"><h1>${esc(h1)}</h1><p>${esc(p.lede || p.description)}</p>` +
+    (p.lede ? `<p>${esc(p.description)}</p>` : '') +
+    `<nav aria-label="Pages"><ul>${links}</ul></nav></main>`;
+};
+const withSeo = (html, p, rel) =>
+  html
+    .replace('</head>', `    <link rel="canonical" href="${url(p)}" />\n  </head>`)
+    .replace('<div id="root"></div>', `<div id="root">${staticBody(p, rel)}</div>`);
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const inputs = { index: 'index.html' };
@@ -23,10 +46,19 @@ for (const p of pages) {
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(p.description)}" />`)
     .replace(/\s*<meta name="claude:search"[^>]*\/>/, '');
+  html = withSeo(html, p, '../');
   const out = join(root, p.path, 'index.html');
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
   inputs[p.id] = `${p.path}/index.html`;
 }
+// Home page: the template itself gets the same treatment, written to a
+// generated copy so index.html stays the clean template.
+const home = pages.find((p) => p.id === 'home');
+writeFileSync(join(root, 'public', 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  pages.map((p) => `  <url><loc>${url(p)}</loc></url>`).join('\n') + `\n</urlset>\n`);
+writeFileSync(join(root, 'public', 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
+writeFileSync(join(root, 'home-seo.json'), JSON.stringify({ canonical: url(home), body: staticBody(home, './') }) + '\n');
 writeFileSync(join(root, 'pages.json'), JSON.stringify(inputs, null, 2) + '\n');
 console.log(`gen-pages: ${Object.keys(inputs).length - 1} inner pages`);
