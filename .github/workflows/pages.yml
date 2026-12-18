@@ -30,11 +30,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          # Web3Forms access key for the enquiry form. Set it under
-          # Settings → Secrets and variables → Actions as WEB3FORMS_KEY
-          # (a repository variable or a secret).
-          VITE_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY || secrets.WEB3FORMS_KEY }}
+        # The Web3Forms key comes from .env.production (public by design).
       # Preview only: keep it out of search results until launch, and leave
       # the internal 3D kit page out of the published site.
       - name: Mark as preview (no indexing)
