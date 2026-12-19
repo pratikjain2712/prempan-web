@@ -1,0 +1,51 @@
+{
+  "warehousing": [
+    { "q": "What warehousing services does PREMPAN offer?", "a": "Shared or dedicated warehouse space run by our own team, with inventory management, inbound and outbound handling, storage, distribution and value-added work such as kitting, relabelling and bundling." },
+    { "q": "Where is your warehouse?", "a": "Our head office and Pune warehouse are on the same site in Dhayari, Pune. We also support businesses across 15 cities in India; tell us where your stock needs to be and we will confirm the set-up for those locations." },
+    { "q": "What is the difference between shared and dedicated warehousing?", "a": "In shared space you pay for the space your stock uses and the handling it needs, alongside other clients. Dedicated space is set aside only for your stock, which suits higher, steadier volumes or products that need their own area. Many brands start shared and move to dedicated as they grow." },
+    { "q": "How do you keep track of my stock?", "a": "Every inbound load is checked against your purchase order, and stock is put away with its location, batch and expiry recorded. Your team can see stock by SKU and batch, with regular inward, outward and returns reports." },
+    { "q": "Is there a minimum volume or contract length?", "a": "It depends on your products and volumes. Send us your SKU count, monthly inbound and outbound volumes and where orders go, and we will come back with a plan, pricing and terms." },
+    { "q": "Can one warehouse serve ecommerce, quick commerce and distributors together?", "a": "Yes. The same stock can serve single ecommerce orders, quick commerce purchase orders and bulk dispatch to distributors, so you do not need a separate godown for each channel." }
+  ],
+  "b2b": [
+    { "q": "What is B2B fulfilment?", "a": "B2B fulfilment is storing a brand's stock and dispatching bulk orders to businesses: distributors, retail chains, modern trade and institutional buyers. Orders usually arrive as purchase orders and leave in cartons or pallets by truck, not as single parcels." },
+    { "q": "How do you handle purchase orders?", "a": "Each purchase order is picked to the quantities and batches requested, packed and made ready for dispatch, then sent in a full or part truck load on a planned route." },
+    { "q": "Do you track batch and expiry?", "a": "Yes. Stock is stored with batch and expiry recorded, so orders can be picked by batch and ageing stock is visible before it becomes a problem." },
+    { "q": "Do you arrange transport to distributors?", "a": "Yes. We dispatch in full and part truck loads on planned routes. Tell us your delivery points and volumes and we will confirm how we would run them." },
+    { "q": "What happens to returns from distributors?", "a": "Returned stock is received, checked and either restocked or set aside as damaged, and your stock records update accordingly." }
+  ],
+  "ecom": [
+    { "q": "What does ecommerce fulfilment include?", "a": "Storing your stock, picking and packing each order from your website and marketplaces, labelling it to each channel's rules, handing it to courier partners and handling returns." },
+    { "q": "Can you fulfil orders from both my website and marketplaces?", "a": "Yes. Orders from your own website and from online marketplaces are picked and packed from the same stock, the same way every time." },
+    { "q": "Which courier partners do you work with?", "a": "We hand orders to courier partners for delivery. Tell us which couriers or marketplace logistics you use today and we will confirm how hand-over would work for your orders." },
+    { "q": "How are returns handled?", "a": "Returns are received, checked, and then restocked or set aside as damaged, and your stock updates so you can sell restocked items again." },
+    { "q": "Do I need a minimum number of orders a day?", "a": "There is no fixed answer for every brand. Share your daily order volume, peak months and SKU count, and we will tell you how we would run it and what it would cost." }
+  ],
+  "qc": [
+    { "q": "What is quick commerce fulfilment?", "a": "Quick commerce fulfilment is holding a brand's stock and supplying the purchase orders that quick commerce platforms raise for their warehouses and dark stores, packed and labelled to each platform's rules and delivered to a booked appointment." },
+    { "q": "How do you handle platform purchase orders?", "a": "We hold your stock by SKU, prepare each purchase order to the platform's format, packing and labelling rules, and dispatch it to the booked appointment." },
+    { "q": "Do you have a partnership with quick commerce platforms?", "a": "No. Your commercial relationship stays between your brand and each platform. We hold your stock and prepare and dispatch the purchase orders they raise with you." },
+    { "q": "How is shelf life managed for platform orders?", "a": "Stock is stored with batch and expiry recorded, so each order can be picked from batches that meet the platform's shelf-life requirement." },
+    { "q": "Can the same stock serve quick commerce and other channels?", "a": "Yes. The same stock can supply quick commerce purchase orders, ecommerce orders and distributor dispatch, which avoids splitting inventory across several godowns." }
+  ],
+  "cf": [
+    { "q": "What does a C&F agent do?", "a": "A carrying and forwarding (C&F) agent receives a brand's stock from the factory, stores it, raises invoices to distributors on the brand's behalf, dispatches the orders and reports stock and sales back to the brand." },
+    { "q": "Do you invoice distributors on our behalf?", "a": "Yes. Distributor orders are invoiced on your behalf and dispatched, and the paperwork is kept in order for your records." },
+    { "q": "What reports do we get?", "a": "Stock and sales reported by channel, along with inward, outward and returns reports, so your team can see what was received, what was billed and what is on hand." },
+    { "q": "Do you offer C&F services in Pune?", "a": "Yes. Our head office and Pune warehouse are in Dhayari, Pune. For C&F in other states, a depot in that state is needed on your GST registration, and we will confirm the location and set-up with you before you commit." },
+    { "q": "How do we start a C&F arrangement?", "a": "Share your products, monthly volumes, distributor locations and how you bill today. We will plan receiving, storage, invoicing and dispatch around them and come back with terms." }
+  ],
+  "stock": [
+    { "q": "What can my team see about our stock?", "a": "Stock by SKU and batch, the status of every order, and regular inward, outward and returns reports, without calling the warehouse." },
+    { "q": "Is the dashboard on this site a live system?", "a": "No. The dashboard shown on this site is an illustration with demonstration data. Talk to us about how your team will see your stock and orders." },
+    { "q": "Can I see stock by batch and expiry?", "a": "Yes. Stock is recorded by batch and expiry when it arrives, so you can see what is on hand and what is ageing." },
+    { "q": "How often are reports shared?", "a": "Inward, outward and returns reports are shared regularly. Tell us what your team needs and how often, and we will agree it with you at onboarding." },
+    { "q": "Can it connect to our own software?", "a": "That depends on your systems. Tell us what you use for orders and accounts, and we will confirm what is possible before you commit." }
+  ],
+  "industries": [
+    { "q": "Which industries does PREMPAN work with?", "a": "FMCG, food and beverages, pharma, personal care, Ayurvedic, home care, retail, electronics, fashion and industrial goods." },
+    { "q": "Do you store pharma products?", "a": "We handle pharma and healthcare products with batch-wise storage and careful handling. If your products need temperature control or specific licences, tell us your requirements and we will confirm what we can support." },
+    { "q": "Can you handle food products with expiry dates?", "a": "Yes. Stock is stored with batch and expiry recorded, so orders are picked from the right batches and ageing stock is visible early." },
+    { "q": "Do you handle fragile or bulky goods?", "a": "Tell us about your products, packaging and how they move, and we will plan the storage and handling they need before you commit." }
+  ]
+}

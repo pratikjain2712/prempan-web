@@ -41,9 +41,21 @@ const staticBody = (p, rel) => {
     (p.lede ? `<p>${esc(p.description)}</p>` : '') +
     `<nav aria-label="Pages"><ul>${links}</ul></nav></main>`;
 };
+// Page questions (src/pageFaq.json), shown on the page and written as FAQPage markup.
+const PAGE_FAQ = JSON.parse(readFileSync(join(root, 'src/pageFaq.json'), 'utf8'));
+const faqLd = (p) => {
+  const items = PAGE_FAQ[p.id];
+  if (!items?.length) return '';
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+  return `    <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`;
+};
 const withSeo = (html, p, rel) =>
   html
-    .replace('</head>', `    <link rel="canonical" href="${url(p)}" />\n  </head>`)
+    .replace('</head>', `    <link rel="canonical" href="${url(p)}" />\n${faqLd(p)}  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${staticBody(p, rel)}</div>`);
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

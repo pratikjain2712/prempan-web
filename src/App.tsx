@@ -20,6 +20,7 @@ import { Inventory } from './ui/Inventory';
 import { PageHead, Details, PageCta, NextChapter, StoryStep } from './ui/Page';
 import { INVENTORY, SOLUTIONS, SOLUTION_STEPS, WAREHOUSING } from './content';
 import { PAGE_ID, pageHref, type PageId } from './site';
+import PAGE_FAQ from './pageFaq.json';
 import { bindInPageLinks } from './ui/scroll';
 
 // The shared React Three Fiber canvas.
@@ -48,6 +49,9 @@ export function App() {
   );
 }
 
+/** Questions shown on each service page (also written as FAQPage markup by gen-pages.mjs). */
+const faqFor = (page: PageId) => (PAGE_FAQ as Partial<Record<PageId, { q: string; a: string }[]>>)[page];
+
 const MODEL_INDEX: Partial<Record<PageId, number>> = { b2b: 0, ecom: 1, qc: 2, cf: 3 };
 
 /** What each page shows. Inner pages reuse the homepage's sections and 3D scenes. */
@@ -61,6 +65,7 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
         <Solutions only={model} />
         <Details title="What we handle" items={m.points} also={m.tags} />
         <How title={`How ${m.tab.toLowerCase().replace('b2b', 'B2B').replace('c&f', 'C&F')} works`} intro={m.kicker} steps={SOLUTION_STEPS[m.id]} />
+        {faqFor(page) && <Faq items={faqFor(page)} />}
         <NextChapter />
         <PageCta />
       </>
@@ -76,6 +81,7 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
           <How />
           <Why />
           <OnePartner />
+          {faqFor(page) && <Faq items={faqFor(page)} />}
           <NextChapter />
           <PageCta />
         </>
@@ -86,6 +92,7 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
           <PageHead />
           <Inventory />
           <Visibility />
+          {faqFor(page) && <Faq items={faqFor(page)} />}
           <NextChapter />
           <PageCta />
         </>
@@ -96,6 +103,7 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
           <PageHead />
           <Industries />
           <Brands />
+          {faqFor(page) && <Faq items={faqFor(page)} />}
           <NextChapter />
           <PageCta />
         </>

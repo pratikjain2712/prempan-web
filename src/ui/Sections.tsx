@@ -365,14 +365,14 @@ export function Brands({ strip = false }: { strip?: boolean } = {}) {
   );
 }
 
-export function Faq() {
+export function Faq({ items = FAQ, title = 'Frequently asked questions' }: { items?: readonly { q: string; a: string }[]; title?: string } = {}) {
   return (
     <section id="faq" className="sec faq" aria-labelledby="faq-t">
       <div className="sec-head">
-        <h2 id="faq-t">Frequently asked questions</h2>
+        <h2 id="faq-t">{title}</h2>
       </div>
       <div className="faq-list">
-        {FAQ.map((f) => (
+        {items.map((f) => (
           <details key={f.q}>
             <summary>
               <h3>{f.q}</h3>
