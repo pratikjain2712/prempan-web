@@ -65,19 +65,22 @@ export function HeroObjectScene({
   // The poster image (a CSS background gated on .is-near) loads only when the
   // scene is within ~1.5 screens, so below-the-fold posters never compete
   // with the hero picture on page load. Once near, it stays loaded.
-  const [near, setNear] = useState(false);
+  // The class is added directly, not through React state: a re-render would
+  // rewrite className and wipe the .is-live class SceneView adds on the first
+  // drawn frame, leaving the poster over a running scene.
   const hasPoster = !!poster;
   useEffect(() => {
     const el = box.current;
-    if (!el || !hasPoster || near) return;
+    if (!el || !hasPoster) return;
+    const mark = () => el.classList.add('is-near');
     if (typeof IntersectionObserver === 'undefined') {
-      setNear(true);
+      mark();
       return;
     }
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          setNear(true);
+          mark();
           io.disconnect();
         }
       },
@@ -85,9 +88,9 @@ export function HeroObjectScene({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [hasPoster, near]);
+  }, [hasPoster]);
   return (
-    <div ref={box} className={`scene${near ? ' is-near' : ''} ${className}`} style={style} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+    <div ref={box} className={`scene ${className}`} style={style} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
       {poster && <div className="scene-poster">{poster}</div>}
       {mounted && (
         <Suspense fallback={null}>
