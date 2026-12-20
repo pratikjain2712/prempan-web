@@ -35,11 +35,7 @@ We do not sell your details or share them with other businesses for their market
 
 ## Who else handles it
 
-- **Web3Forms** receives the enquiry form and forwards it to our email inbox.
-- **Our web hosting provider**, in India, hosts the site and its server logs.
-- **Our email provider** stores the enquiries we receive.
-
-These providers handle the data only to provide their service to us. We may also share information where the law requires it.
+We use trusted service providers to run the website, deliver enquiries to our inbox and store our email. They handle your details only to provide that service to us, and not for their own purposes. We may also share information where the law requires it.
 
 ## How long we keep it
 
