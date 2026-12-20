@@ -9,6 +9,8 @@ const FOOT_NAV = [
   { href: `${ROOT}locations/`, label: 'Locations' },
   { href: `${ROOT}guides/`, label: 'Guides' },
   { href: `${ROOT}faq/`, label: 'FAQ' },
+  { href: `${ROOT}privacy/`, label: 'Privacy' },
+  { href: `${ROOT}terms/`, label: 'Terms' },
 ];
 
 export function Footer() {

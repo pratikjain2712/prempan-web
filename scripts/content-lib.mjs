@@ -8,7 +8,7 @@
 //   description  meta description, under 160 characters
 //   h1           visible page heading
 //   path         folder the page is served from, e.g. warehouse-in-pune or guides/what-is-a-3pl
-//   kind         city | service | industry | guide | faq | hub
+//   kind         city | service | industry | guide | faq | hub | legal
 //   updated      YYYY-MM-DD (sitemap lastmod, dateModified)
 //   faq          optional list of { q, a }: visible FAQ + FAQPage JSON-LD
 //   related      optional list of paths (content pages or the site's own pages)
@@ -22,7 +22,7 @@ import { Marked } from 'marked';
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = 'https://prempan.com/';
-export const KINDS = ['city', 'service', 'industry', 'guide', 'faq', 'hub'];
+export const KINDS = ['city', 'service', 'industry', 'guide', 'faq', 'hub', 'legal'];
 
 /* ---------- facts taken from the app's own source (never typed in twice) ---------- */
 
@@ -280,6 +280,8 @@ export function renderAll(assets) {
       { href: `${rel}locations/`, label: 'Locations' },
       { href: `${rel}guides/`, label: 'Guides' },
       { href: `${rel}faq/`, label: 'FAQ' },
+      { href: `${rel}privacy/`, label: 'Privacy' },
+      { href: `${rel}terms/`, label: 'Terms' },
     ];
     const navLinks = nav.map((n) => `<a href="${n.href}">${esc(n.label)}</a>`).join('');
     const crumbItems = [{ name: 'Home', path: '' }, ...crumbs];
@@ -417,6 +419,7 @@ ${p.faq.map((f) => `        <details><summary><h3>${esc(f.q)}</h3></summary><p>$
     `<li><a href="${rel}${path ? path + '/' : ''}"><span class="cp-card-t">${esc(k.label)}</span>${k.text ? `<span class="cp-card-d">${esc(k.text)}</span>` : ''}${k.updated ? `<span class="cp-card-m">Updated ${longDate(k.updated)}</span>` : ''}</a></li>`;
 
   const relatedBlock = (p, rel) => {
+    if (p.kind === 'legal') return '';
     let list = p.related.filter((r) => r !== p.path);
     const missing = list.filter((r) => !known.has(r));
     if (missing.length) console.warn(`content: ${p.file}: related ${missing.map((r) => `"${r}"`).join(', ')} not found yet, left out`);
