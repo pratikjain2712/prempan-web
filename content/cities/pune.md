@@ -9,7 +9,7 @@ state: Maharashtra
 updated: 2026-12-18
 faq:
   - q: "Where is PREMPAN's warehouse in Pune?"
-    a: "Our head office and Pune warehouse are on the same site: Amrut Kalash, Amba Mata Mandir Road, near Dhareshwar Temple, Dhayari, Pune 411041, on the south-western side of the city. The team that plans and runs your account works there."
+    a: "Our head office and Pune warehouse are on the same site: Shop 10, Amrut Kalash, Amba Mata Mandir Road, near Dhareshwar Temple, Dhayari, Pune 411041, on the south-western side of the city. The team that plans and runs your account works there."
   - q: "Can I rent a small amount of warehouse space in Pune instead of a whole godown?"
     a: "Yes. You can start in shared space, paying for the space your stock uses, and move to dedicated space as your volumes grow."
   - q: "Can I visit the warehouse before I sign up?"
@@ -45,7 +45,7 @@ Pune also sits on the Mumbai–Pune Expressway and on highway routes towards Nas
 
 ## Where is the PREMPAN warehouse in Pune?
 
-Our head office and Pune warehouse share one site at Amrut Kalash, Amba Mata Mandir Road, near Dhareshwar Temple, Dhayari, Pune 411041, on the south-western edge of the city, close to the highway bypass that links the Mumbai and Bengaluru routes. It is a practical base for stock that is delivered across Pune and also moves out of the city by road. Tell us where your stock comes from and where it goes, and we will plan routes from Dhayari around it.
+Our head office and Pune warehouse share one site at Shop 10, Amrut Kalash, Amba Mata Mandir Road, near Dhareshwar Temple, Dhayari, Pune 411041, on the south-western edge of the city, close to the highway bypass that links the Mumbai and Bengaluru routes. It is a practical base for stock that is delivered across Pune and also moves out of the city by road. Tell us where your stock comes from and where it goes, and we will plan routes from Dhayari around it.
 
 ## What warehousing services does PREMPAN offer in Pune?
 
