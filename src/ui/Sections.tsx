@@ -330,25 +330,37 @@ export function SolutionsOverview() {
   );
 }
 
-export function Brands({ strip = false }: { strip?: boolean } = {}) {
-  if (strip)
-    return (
-      <section id="brands" className="sec brands brands-strip" aria-labelledby="brands-t">
+/** Homepage proof band: the one light section on the page, with a slow line of client names. */
+function BrandStrip() {
+  const [paused, setPaused] = useState(false);
+  return (
+    <section id="brands" className="sec brands brands-strip" aria-labelledby="brands-t">
+      <div className="brands-head">
         <h2 id="brands-t">Brands we work with</h2>
-        <div className="brand-strip">
-          {/* Two copies make a seamless loop; the second is hidden from screen readers. */}
-          {[0, 1].map((k) => (
-            <ul key={k} className="brand-run" aria-hidden={k === 1 || undefined}>
-              {BRANDS.map((b) => (
-                <li key={b} translate="no">
-                  {b}
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </section>
-    );
+        {/* Moving content needs a way to stop it (WCAG 2.2.2). */}
+        <button type="button" className="brand-pause" aria-pressed={paused} onClick={() => setPaused((v) => !v)}>
+          {paused ? 'Play' : 'Pause'}
+          <span className="sr-only"> the moving list of brands</span>
+        </button>
+      </div>
+      <div className={`brand-strip${paused ? ' is-paused' : ''}`}>
+        {/* Two copies make a seamless loop; the second is hidden from screen readers. */}
+        {[0, 1].map((k) => (
+          <ul key={k} className="brand-run" aria-hidden={k === 1 || undefined}>
+            {BRANDS.map((b) => (
+              <li key={b} translate="no">
+                {b}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Brands({ strip = false }: { strip?: boolean } = {}) {
+  if (strip) return <BrandStrip />;
   return (
     <section id="brands" className="sec brands" aria-labelledby="brands-t">
       <div className="sec-head">

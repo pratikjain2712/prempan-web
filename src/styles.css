@@ -1483,3 +1483,32 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   .dd-panel, .dd-caret { transition: none !important; }
 }
+
+/* ---------- Homepage proof band (UX review, Dec 2026) ----------
+ * The one light section on the homepage: it rests the eye between the dark
+ * 3D chapters and makes the client list stand out. Same tokens as the light
+ * reading pages (scripts/content.css). */
+.brands-strip {
+  --night: #f3f5f8;
+  --paper: #0b1322;
+  --fog: #4a5668;
+  --line: rgba(11, 19, 34, 0.12);
+  color-scheme: light;
+  background: var(--night);
+  color: var(--paper);
+  border-top: 0;
+}
+.brands-strip :focus-visible { outline-color: #a8460c; }
+.brands-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brands-strip h2 { font: 500 1.05rem/1.4 var(--font); color: var(--fog); }
+.brand-run li { font-weight: 400; }
+.brand-strip.is-paused .brand-run { animation-play-state: paused; }
+.brand-pause {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  font: 500 13px/1 var(--font); color: var(--paper);
+  background: transparent; border: 1px solid rgba(11, 19, 34, 0.28); border-radius: 999px; cursor: pointer;
+}
+.brand-pause:hover { border-color: var(--paper); }
+@media (prefers-reduced-motion: reduce) {
+  .brand-pause { display: none; }
+}
