@@ -1,15 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
 import { Mark } from './Mark';
 import { onScrollFrame } from './scroll';
-import { homeHref, pageHref } from '../site';
+import { homeHref, pageHref, PAGE_ID, PAGES, type PageId } from '../site';
 
-export const NAV = [
-  { href: pageHref('warehousing'), label: 'Warehousing' },
-  { href: homeHref('#solutions'), label: 'Solutions' },
-  { href: pageHref('stock'), label: 'Stock visibility' },
-  { href: pageHref('industries'), label: 'Industries' },
+/** The four ways to fulfil, shown under Solutions. Keep in step with scripts/content-lib.mjs. */
+export const SOLUTIONS_MENU: { id: PageId; text: string }[] = [
+  { id: 'b2b', text: 'Bulk orders to distributors and retail chains' },
+  { id: 'ecom', text: 'Website and marketplace orders, packed and shipped' },
+  { id: 'qc', text: 'Purchase orders prepared for quick commerce platforms' },
+  { id: 'cf', text: 'Factory-to-distributor stock, billing and dispatch' },
+];
+
+export const NAV: { href: string; label: string; id?: PageId; sub?: typeof SOLUTIONS_MENU }[] = [
+  { href: pageHref('warehousing'), label: 'Warehousing', id: 'warehousing' },
+  { href: homeHref('#solutions'), label: 'Solutions', sub: SOLUTIONS_MENU },
+  { href: pageHref('stock'), label: 'Stock visibility', id: 'stock' },
+  { href: pageHref('industries'), label: 'Industries', id: 'industries' },
   { href: homeHref('#network'), label: 'Network' },
 ];
+
+const navName = (id: PageId) => PAGES.find((p) => p.id === id)!.nav;
+const here = (id?: PageId) => (id === PAGE_ID ? ('page' as const) : undefined);
+const inSolutions = SOLUTIONS_MENU.some((m) => m.id === PAGE_ID);
 
 export function TopBar() {
   const [solid, setSolid] = useState(false);
@@ -61,11 +73,32 @@ export function TopBar() {
         <span>PREMPAN</span>
       </a>
       <nav className="nav" aria-label="Main">
-        {NAV.map((n) => (
-          <a key={n.href} href={n.href}>
-            {n.label}
-          </a>
-        ))}
+        {NAV.map((n) =>
+          n.sub ? (
+            <div key={n.href} className="dd">
+              <a href={n.href} className={inSolutions ? 'is-here' : undefined}>
+                {n.label}
+                <span className="dd-caret" aria-hidden="true" />
+              </a>
+              <div className="dd-panel">
+                <ul>
+                  {n.sub.map((m) => (
+                    <li key={m.id}>
+                      <a href={pageHref(m.id)} aria-current={here(m.id)}>
+                        <span className="dd-t">{navName(m.id)}</span>
+                        <span className="dd-d">{m.text}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ) : (
+            <a key={n.href} href={n.href} aria-current={here(n.id)}>
+              {n.label}
+            </a>
+          ),
+        )}
       </nav>
       <a className="btn fill top-cta" href={pageHref('contact')}>
         Get in touch
@@ -85,9 +118,16 @@ export function TopBar() {
       <div id="menu" ref={panel} className="menu" hidden={!open} onClick={(e) => (e.target as Element).closest('a') && setOpen(false)}>
         <nav aria-label="Main, mobile">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href}>
-              {n.label}
-            </a>
+            <div key={n.href} className="menu-group">
+              <a href={n.href} aria-current={here(n.id)}>
+                {n.label}
+              </a>
+              {n.sub?.map((m) => (
+                <a key={m.id} className="menu-sub" href={pageHref(m.id)} aria-current={here(m.id)}>
+                  {navName(m.id)}
+                </a>
+              ))}
+            </div>
           ))}
           <a className="btn fill" href={pageHref('contact')}>
             Get in touch

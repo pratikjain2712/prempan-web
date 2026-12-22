@@ -302,7 +302,7 @@ export const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encod
 /* India network (Prompt 7). The map only names locations listed in src/cities.ts. */
 export const NETWORK = {
   title: 'Connected logistics for growing businesses.',
-  text: 'Logistics and distribution support designed to connect business operations with their destinations.',
+  text: 'From our head office and warehouse in Pune, we serve brands in 15 cities across India.',
   conceptNote:
     'The routes on this map illustrate how a logistics network connects. They are not a map of PREMPAN’s coverage.',
   placeholderNote:

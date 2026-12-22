@@ -4,6 +4,7 @@ import { CITIES, CITIES_ARE_PLACEHOLDER, NETWORK_IS_CONCEPTUAL, type CityKind } 
 import { useSectionProgress } from '../three/core/scroll';
 import { REDUCED } from '../three/core/quality';
 import { useNearFrame } from './useNearFrame';
+import { ROOT } from '../site';
 import { IndiaMap2D } from './IndiaMap2D';
 
 const KIND_LABEL: Record<CityKind, string> = { hq: 'Head office', warehouse: 'Warehouse', service: 'Served by transport' };
@@ -85,6 +86,11 @@ export function Network() {
               <p className="net3-note" role="note">
                 {NETWORK.conceptNote}
               </p>
+            )}
+            {CITIES.length > 1 && (
+              <a className="net3-all" href={`${ROOT}locations/`}>
+                See all {CITIES.length} locations
+              </a>
             )}
             <a className="net3-cta" href="#contact">
               {NETWORK.cta}

@@ -326,3 +326,78 @@ a { color: inherit; }
   .top, .foot, .cp-cta, .skip { display: none; }
   body, .cp-cards li { background: #fff; color: #000; }
 }
+
+/* ---------- Tap targets (UX review, Dec 2026) ----------
+ * At least 24px everywhere and 44px on phones; padding offset by a negative
+ * margin, so the layout does not move. */
+.skip { display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+.cp-toc a { display: block; padding: 3px 0; margin: -3px 0; }
+@media (max-width: 900px) {
+  .cp-toc a { padding: 8px 0; margin: -2px 0; }
+  .cp-reach { position: relative; }
+  .cp-reach::after { content: ''; position: absolute; inset: -4px 0; }
+  .foot nav a, .foot-reach a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+}
+
+/* ---------- Main menu: current page and the Solutions dropdown ---------- */
+.nav { align-items: center; }
+.nav a[aria-current='page'], .nav .is-here { opacity: 1; text-decoration: underline; text-decoration-color: var(--sodium); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.dd { position: relative; }
+.dd > a { display: inline-flex; align-items: center; gap: 8px; }
+.dd-caret { width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+.dd:hover .dd-caret, .dd:focus-within .dd-caret { transform: translateY(1px) rotate(-135deg); }
+/* Opens on hover and on keyboard focus; padding-top bridges the gap so the pointer can travel into it. */
+.dd-panel { position: absolute; top: 100%; left: -24px; padding-top: 14px; visibility: hidden; opacity: 0; transform: translateY(-4px); transition: opacity 0.18s, transform 0.18s, visibility 0s 0.18s; }
+.dd:hover .dd-panel, .dd:focus-within .dd-panel { visibility: visible; opacity: 1; transform: none; transition: opacity 0.18s, transform 0.18s; }
+.dd-panel ul { list-style: none; margin: 0; padding: 8px; width: 400px; background: var(--steel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+.nav .dd-panel a { display: grid; gap: 4px; padding: 12px 14px; border-radius: 4px; opacity: 1; text-decoration: none; }
+.nav .dd-panel a:hover, .nav .dd-panel a[aria-current='page'] { background: rgba(255, 122, 26, 0.08); text-decoration: none; }
+.dd-t { font: 600 14px/1.3 var(--font); color: var(--paper); }
+.dd-d { font: 400 13px/1.4 var(--font); color: var(--fog); }
+@media (max-width: 900px) {
+  .menu a.menu-sub, .mnav nav a.menu-sub { padding: 12px 0 12px 20px; font-size: 20px; font-weight: 300; border-bottom: 0; color: var(--fog); }
+  .menu-group:has(.menu-sub) > a:first-child { border-bottom: 0; }
+  .menu-group:has(.menu-sub) { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .menu a[aria-current='page'], .mnav nav a[aria-current='page'] { color: var(--sodium); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dd-panel, .dd-caret { transition: none !important; }
+}
+
+/* ---------- Light reading pages (UX review, Dec 2026) ----------
+ * Guides, city, FAQ and legal pages are long reads: dark text on a light page
+ * is easier over 1,000+ words. The header, the closing call to action and the
+ * footer stay navy, so every page still opens and ends in the brand colours.
+ * The colour tokens are re-pointed inside <main>; .cp-cta puts them back. */
+main {
+  --night: #f3f5f8;
+  --steel: #e4e9f0;
+  --paper: #0b1322;
+  --fog: #4a5668;
+  --ember: #a8460c;
+  --line: rgba(11, 19, 34, 0.12);
+  --line-strong: rgba(11, 19, 34, 0.3);
+  color-scheme: light;
+  background: var(--night);
+  color: var(--paper);
+}
+main :focus-visible { outline-color: #a8460c; }
+main ::selection { background: #ffd2b0; color: #0b1322; }
+main .prose p, main .prose li, main .cp-faq details p { color: #253042; }
+main .prose a, main .cp-faq details a { text-decoration-color: #d2600f; }
+main .cp-cards li { background: #fff; }
+main .cp-cards a:hover { background: #f8f9fb; }
+main .btn.fill { color: #080d18; }
+main .cp-cta {
+  --night: #080d18;
+  --steel: #111b2a;
+  --paper: #f5f7fa;
+  --fog: #9ba8b8;
+  --ember: #ffb15c;
+  --line: rgba(155, 168, 184, 0.2);
+  --line-strong: rgba(155, 168, 184, 0.42);
+  color-scheme: dark;
+  color: var(--paper);
+}
+main .cp-cta :focus-visible { outline-color: var(--sodium); }

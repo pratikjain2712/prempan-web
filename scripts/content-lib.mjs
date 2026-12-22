@@ -265,16 +265,41 @@ export function renderAll(assets) {
   };
 
   /** Shared page frame: head, header, breadcrumbs, footer. */
-  const frame = ({ path, title, description, h1, crumbs, updated, main, graph, ogType = 'website' }) => {
+  const frame = ({ path, title, description, h1, crumbs, updated, main, graph, ogType = 'website', active }) => {
     const rel = '../'.repeat(path.split('/').length);
     const url = `${SITE}${path}/`;
+    // The four ways to fulfil, shown under Solutions. Keep in step with src/ui/TopBar.tsx.
+    const solutions = [
+      { id: 'b2b', text: 'Bulk orders to distributors and retail chains' },
+      { id: 'ecom', text: 'Website and marketplace orders, packed and shipped' },
+      { id: 'qc', text: 'Purchase orders prepared for quick commerce platforms' },
+      { id: 'cf', text: 'Factory-to-distributor stock, billing and dispatch' },
+    ].map((m) => ({ ...m, href: `${rel}${sitePath(m.id)}/`, label: site.find((x) => x.id === m.id).nav }));
     const nav = [
-      { href: `${rel}${sitePath('warehousing')}/`, label: 'Warehousing' },
-      { href: `${rel}#solutions`, label: 'Solutions' },
-      { href: `${rel}${sitePath('stock')}/`, label: 'Stock visibility' },
-      { href: `${rel}${sitePath('industries')}/`, label: 'Industries' },
+      { href: `${rel}${sitePath('warehousing')}/`, label: 'Warehousing', id: 'warehousing' },
+      { href: `${rel}#solutions`, label: 'Solutions', sub: solutions },
+      { href: `${rel}${sitePath('stock')}/`, label: 'Stock visibility', id: 'stock' },
+      { href: `${rel}${sitePath('industries')}/`, label: 'Industries', id: 'industries' },
       { href: `${rel}#network`, label: 'Network' },
     ];
+    const cur = (id) => (id && id === active ? ' aria-current="page"' : '');
+    const deskNav = nav
+      .map((n) =>
+        n.sub
+          ? `<div class="dd"><a href="${n.href}"${n.sub.some((m) => m.id === active) ? ' class="is-here"' : ''}>${esc(n.label)}<span class="dd-caret" aria-hidden="true"></span></a><div class="dd-panel"><ul>${n.sub
+              .map((m) => `<li><a href="${m.href}"${cur(m.id)}><span class="dd-t">${esc(m.label)}</span><span class="dd-d">${esc(m.text)}</span></a></li>`)
+              .join('')}</ul></div></div>`
+          : `<a href="${n.href}"${cur(n.id)}>${esc(n.label)}</a>`,
+      )
+      .join('');
+    const mobileNav = nav
+      .map(
+        (n) =>
+          `<div class="menu-group"><a href="${n.href}"${cur(n.id)}>${esc(n.label)}</a>${(n.sub ?? [])
+            .map((m) => `<a class="menu-sub" href="${m.href}"${cur(m.id)}>${esc(m.label)}</a>`)
+            .join('')}</div>`,
+      )
+      .join('');
     const foot = [
       ...site.filter((s) => s.id !== 'home').map((s) => ({ href: `${rel}${s.path}/`, label: s.nav })),
       { href: `${rel}locations/`, label: 'Locations' },
@@ -283,7 +308,6 @@ export function renderAll(assets) {
       { href: `${rel}privacy/`, label: 'Privacy' },
       { href: `${rel}terms/`, label: 'Terms' },
     ];
-    const navLinks = nav.map((n) => `<a href="${n.href}">${esc(n.label)}</a>`).join('');
     const crumbItems = [{ name: 'Home', path: '' }, ...crumbs];
     const crumbHtml = crumbItems
       .map((c, i) =>
@@ -357,11 +381,11 @@ export function renderAll(assets) {
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <a class="brand" href="${rel}" translate="no" aria-label="PREMPAN home">${MARK}<span>PREMPAN</span></a>
-      <nav class="nav" aria-label="Main">${navLinks}</nav>
+      <nav class="nav" aria-label="Main">${deskNav}</nav>
       <a class="btn fill top-cta" href="${rel}${sitePath('contact')}/">Get in touch</a>
       <details class="mnav">
         <summary aria-label="Menu"><span></span><span></span></summary>
-        <nav aria-label="Main, mobile">${navLinks}<a href="${rel}locations/">Locations</a><a href="${rel}guides/">Guides</a><a class="btn fill" href="${rel}${sitePath('contact')}/">Get in touch</a></nav>
+        <nav aria-label="Main, mobile">${mobileNav}<a href="${rel}locations/">Locations</a><a href="${rel}guides/">Guides</a><a class="btn fill" href="${rel}${sitePath('contact')}/">Get in touch</a></nav>
       </details>
     </header>
     <main id="main">
@@ -455,6 +479,14 @@ ${p.faq.map((f) => `        <details><summary><h3>${esc(f.q)}</h3></summary><p>$
     return [];
   };
 
+  /** Which main-menu item a content page sits under. */
+  const activeFor = (p) => {
+    if (p.kind === 'industry') return 'industries';
+    if (/^cf-agent/.test(p.path)) return 'cf';
+    if (/^ecommerce-fulfillment/.test(p.path)) return 'ecom';
+    return undefined;
+  };
+
   const out = [];
   for (const p of pages.filter((q) => q.kind !== 'hub')) {
     const rel = '../'.repeat(p.path.split('/').length);
@@ -500,7 +532,7 @@ ${body}        </article>
 ${faqBlock(p, md)}${relatedBlock(p, rel)}      </div>`;
     out.push({
       path: p.path,
-      html: frame({ path: p.path, title: p.title, description: p.description, h1: p.h1, crumbs: [...crumbsFor(p), { name: p.h1, path: p.path }], updated: p.updated, main, graph, ogType: p.kind === 'guide' ? 'article' : 'website' }),
+      html: frame({ path: p.path, title: p.title, description: p.description, h1: p.h1, crumbs: [...crumbsFor(p), { name: p.h1, path: p.path }], updated: p.updated, main, graph, ogType: p.kind === 'guide' ? 'article' : 'website', active: activeFor(p) }),
     });
   }
 

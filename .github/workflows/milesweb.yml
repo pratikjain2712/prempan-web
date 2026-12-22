@@ -1,11 +1,13 @@
 name: Upload to MilesWeb
 
-# Publishes prempan.com. Runs on every push to main (a launch build), or by
-# hand from Actions → "Upload to MilesWeb" → Run workflow.
+# Publishes prempan.com. Runs on every push to the live branch (a launch
+# build), or by hand from Actions → "Upload to MilesWeb" → Run workflow.
+# main only updates the preview site; to go live, move live to main:
+#   git push origin main:live
 # Needs repository secrets FTP_SERVER, FTP_USERNAME and FTP_PASSWORD.
 on:
   push:
-    branches: [main]
+    branches: [live]
   workflow_dispatch:
     inputs:
       folder:
