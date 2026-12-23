@@ -1499,16 +1499,6 @@ h2 {
   border-top: 0;
 }
 .brands-strip :focus-visible { outline-color: #a8460c; }
-.brands-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brands-strip h2 { font: 500 1.05rem/1.4 var(--font); color: var(--fog); }
 .brand-run li { font-weight: 400; }
 .brand-strip.is-paused .brand-run { animation-play-state: paused; }
-.brand-pause {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
-  font: 500 13px/1 var(--font); color: var(--paper);
-  background: transparent; border: 1px solid rgba(11, 19, 34, 0.28); border-radius: 999px; cursor: pointer;
-}
-.brand-pause:hover { border-color: var(--paper); }
-@media (prefers-reduced-motion: reduce) {
-  .brand-pause { display: none; }
-}

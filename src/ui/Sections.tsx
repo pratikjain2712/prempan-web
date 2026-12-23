@@ -335,15 +335,10 @@ function BrandStrip() {
   const [paused, setPaused] = useState(false);
   return (
     <section id="brands" className="sec brands brands-strip" aria-labelledby="brands-t">
-      <div className="brands-head">
-        <h2 id="brands-t">Brands we work with</h2>
-        {/* Moving content needs a way to stop it (WCAG 2.2.2). */}
-        <button type="button" className="brand-pause" aria-pressed={paused} onClick={() => setPaused((v) => !v)}>
-          {paused ? 'Play' : 'Pause'}
-          <span className="sr-only"> the moving list of brands</span>
-        </button>
-      </div>
-      <div className={`brand-strip${paused ? ' is-paused' : ''}`}>
+      <h2 id="brands-t">Brands we work with</h2>
+      {/* Moving content needs a way to stop it (WCAG 2.2.2): hover pauses it,
+          and a tap toggles it on touch screens. Reduced motion shows it still. */}
+      <div className={`brand-strip${paused ? ' is-paused' : ''}`} onClick={() => setPaused((v) => !v)}>
         {/* Two copies make a seamless loop; the second is hidden from screen readers. */}
         {[0, 1].map((k) => (
           <ul key={k} className="brand-run" aria-hidden={k === 1 || undefined}>
