@@ -1499,6 +1499,25 @@ h2 {
   border-top: 0;
 }
 .brands-strip :focus-visible { outline-color: #a8460c; }
-.brands-strip h2 { font: 500 1.05rem/1.4 var(--font); color: var(--fog); }
-.brand-run li { font-weight: 400; }
+.brands-strip h2 { font: 500 1rem/1.4 var(--font); color: var(--fog); }
+/* The names are the proof: large, heavy and full navy, with a small orange dot between them. */
+.brands-strip .brand-strip { border-block: 0; margin-top: 18px; }
+.brands-strip .brand-run li {
+  position: relative;
+  padding: 18px clamp(26px, 3.4vw, 52px);
+  font: 650 clamp(1.5rem, 2.6vw, 2.35rem) / 1.1 var(--font);
+  letter-spacing: -0.025em;
+  color: var(--paper);
+}
+.brands-strip .brand-run li::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--sodium);
+}
 .brand-strip.is-paused .brand-run { animation-play-state: paused; }
