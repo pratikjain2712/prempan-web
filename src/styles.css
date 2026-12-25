@@ -1500,24 +1500,35 @@ h2 {
 }
 .brands-strip :focus-visible { outline-color: #a8460c; }
 .brands-strip h2 { font: 500 1rem/1.4 var(--font); color: var(--fog); }
-/* The names are the proof: large, heavy and full navy, with a small orange dot between them. */
-.brands-strip .brand-strip { border-block: 0; margin-top: 18px; }
+/* The names are the proof, set at billboard size across the full width
+   (after the oversized type on Afternow and Emblematica), with an orange dot
+   between them. The band runs edge to edge; the heading keeps the gutter. */
+.brands-strip { padding-left: 0; padding-right: 0; padding-bottom: clamp(48px, 8vh, 88px); }
+.brands-strip .brands-head, .brands-strip > h2 { padding: 0 var(--gut); }
+.brands-strip .brand-strip { border-block: 0; margin-top: clamp(20px, 3vh, 36px); mask-image: none; }
+.brands-strip .brand-run { animation-duration: 90s; }
 .brands-strip .brand-run li {
   position: relative;
-  padding: 18px clamp(26px, 3.4vw, 52px);
-  font: 650 clamp(1.5rem, 2.6vw, 2.35rem) / 1.1 var(--font);
-  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(28px, 3.6vw, 64px);
+  font: 700 clamp(3.25rem, 9.5vw, 9rem) / 1 var(--font);
+  letter-spacing: -0.045em;
   color: var(--paper);
 }
 .brands-strip .brand-run li::after {
   content: '';
   position: absolute;
-  right: -4px;
+  right: calc(clamp(9px, 1vw, 16px) / -2);
   top: 50%;
-  width: 7px;
-  height: 7px;
-  margin-top: -3px;
+  width: clamp(9px, 1vw, 16px);
+  height: clamp(9px, 1vw, 16px);
+  margin-top: calc(clamp(9px, 1vw, 16px) / -2);
   border-radius: 50%;
   background: var(--sodium);
+}
+@media (prefers-reduced-motion: reduce) {
+  .brands-strip .brand-strip { padding: 0 var(--gut); }
+  .brands-strip .brand-run li { font-size: clamp(2rem, 5vw, 4rem); padding: 8px 40px 8px 0; }
 }
 .brand-strip.is-paused .brand-run { animation-play-state: paused; }
