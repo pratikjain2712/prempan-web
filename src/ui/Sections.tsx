@@ -3,7 +3,7 @@
  * solutions by channel (tabs), visibility, why Prempan, brands and FAQ.
  * All copy comes from src/content.ts. No 3D here; no scroll animation.
  */
-import { lazy, Suspense, useRef, useState, type KeyboardEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { BRANDS, CHALLENGE, FAQ, SERVICES_ALSO, SOLUTION, SOLUTIONS, SOLUTIONS_TITLE, VISIBILITY, WHY } from '../content';
 import { HeroObjectScene } from '../three/core/HeroObjectScene';
 import { MODELS_CAMERA } from '../three/scenes/models/camera';
@@ -331,31 +331,70 @@ export function SolutionsOverview() {
 }
 
 /** Homepage proof band: the one light section on the page, with a slow line of client names. */
-function BrandStrip() {
-  const [paused, setPaused] = useState(false);
+/** Homepage proof: a dark wall of client names around one headline.
+ *  The cells reveal once as the wall enters view, then one name at a time
+ *  lights up slowly; hover lights any name. Reduced motion: still. */
+function BrandWall() {
+  const ref = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || REDUCED) return;
+    el.classList.add('will-reveal');
+    let timer = 0;
+    const names = () => Array.from(el.querySelectorAll<HTMLElement>('.wall-name'));
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          el.classList.add('is-revealed');
+          if (!timer) {
+            let k = 0;
+            timer = window.setInterval(() => {
+              const n = names();
+              n.forEach((x) => x.classList.remove('is-lit'));
+              n[k % n.length]?.classList.add('is-lit');
+              k = (k + 5) % n.length || k + 1;
+            }, 1800);
+          }
+        } else if (timer) {
+          window.clearInterval(timer);
+          timer = 0;
+          names().forEach((x) => x.classList.remove('is-lit'));
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      window.clearInterval(timer);
+    };
+  }, []);
   return (
-    <section id="brands" className="sec brands brands-strip" aria-labelledby="brands-t">
-      <h2 id="brands-t">Brands we work with</h2>
-      {/* Moving content needs a way to stop it (WCAG 2.2.2): hover pauses it,
-          and a tap toggles it on touch screens. Reduced motion shows it still. */}
-      <div className={`brand-strip${paused ? ' is-paused' : ''}`} onClick={() => setPaused((v) => !v)}>
-        {/* Two copies make a seamless loop; the second is hidden from screen readers. */}
-        {[0, 1].map((k) => (
-          <ul key={k} className="brand-run" aria-hidden={k === 1 || undefined}>
-            {BRANDS.map((b) => (
-              <li key={b} translate="no">
-                {b}
-              </li>
-            ))}
-          </ul>
+    <section id="brands" className="sec brands brands-wall" aria-labelledby="brands-t">
+      <ul ref={ref} className="wall">
+        <li className="wall-head" style={{ ['--i' as string]: 0 }}>
+          <span className="wall-chip">Our clients</span>
+          <h2 id="brands-t">Brands across FMCG, beauty, food and pharma trust us with their stock</h2>
+        </li>
+        {BRANDS.map((b, i) => (
+          <li key={b} style={{ ['--i' as string]: i + 1 }}>
+            <span className="wall-name" translate="no">
+              {b}
+            </span>
+          </li>
         ))}
-      </div>
+        <li style={{ ['--i' as string]: BRANDS.length + 1 }}>
+          <a className="wall-next" href={pageHref('contact')}>
+            Your brand next
+          </a>
+        </li>
+      </ul>
     </section>
   );
 }
 
 export function Brands({ strip = false }: { strip?: boolean } = {}) {
-  if (strip) return <BrandStrip />;
+  if (strip) return <BrandWall />;
   return (
     <section id="brands" className="sec brands" aria-labelledby="brands-t">
       <div className="sec-head">

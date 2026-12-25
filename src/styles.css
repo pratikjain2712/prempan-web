@@ -1484,51 +1484,85 @@ h2 {
   .dd-panel, .dd-caret { transition: none !important; }
 }
 
-/* ---------- Homepage proof band (UX review, Dec 2026) ----------
- * The one light section on the homepage: it rests the eye between the dark
- * 3D chapters and makes the client list stand out. Same tokens as the light
- * reading pages (scripts/content.css). */
-.brands-strip {
-  --night: #f3f5f8;
-  --paper: #0b1322;
-  --fog: #4a5668;
-  --line: rgba(11, 19, 34, 0.12);
-  color-scheme: light;
-  background: var(--night);
-  color: var(--paper);
-  border-top: 0;
+/* ---------- Homepage proof: the brand wall (Dec 2026) ----------
+ * A dark grid of client names around one headline, after the logo-grid
+ * pattern the client shared. Hairline cells come from a 1px gap over a
+ * line-coloured background. Names are text: we have no licensed logo files. */
+.brands-wall { padding-top: clamp(72px, 12vh, 140px); padding-bottom: clamp(72px, 12vh, 140px); }
+.wall {
+  --cell: clamp(88px, 9vw, 128px);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: var(--cell);
+  gap: 1px;
+  max-width: 1180px;
+  margin: 0 auto;
+  background: rgba(155, 168, 184, 0.14);
+  border: 1px solid rgba(155, 168, 184, 0.14);
+  border-radius: 6px;
+  overflow: hidden;
+  list-style: none;
+  padding: 0;
 }
-.brands-strip :focus-visible { outline-color: #a8460c; }
-.brands-strip h2 { font: 500 1rem/1.4 var(--font); color: var(--fog); }
-/* The names are the proof, set at billboard size across the full width
-   (after the oversized type on Afternow and Emblematica), with an orange dot
-   between them. The band runs edge to edge; the heading keeps the gutter. */
-.brands-strip { padding-left: 0; padding-right: 0; padding-bottom: clamp(48px, 8vh, 88px); }
-.brands-strip .brands-head, .brands-strip > h2 { padding: 0 var(--gut); }
-.brands-strip .brand-strip { border-block: 0; margin-top: clamp(20px, 3vh, 36px); mask-image: none; }
-.brands-strip .brand-run { animation-duration: 90s; }
-.brands-strip .brand-run li {
+.wall > li { background: var(--night); }
+.wall-head {
+  grid-column: 2 / 6;
+  grid-row: 2 / 4;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; padding: 24px 32px; text-align: center;
+  background: radial-gradient(120% 90% at 50% 50%, #111b2a 0%, var(--night) 75%) !important;
+}
+.wall-chip {
+  display: inline-block; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid rgba(155, 168, 184, 0.28);
+  font: 500 13px/1 var(--font); color: var(--fog);
+}
+.wall-head h2 {
+  margin: 0; max-width: 18ch;
+  font: 600 clamp(1.6rem, 2.9vw, 2.6rem) / 1.12 var(--font);
+  letter-spacing: -0.025em; color: var(--paper);
+}
+.wall-name {
   position: relative;
-  display: flex;
-  align-items: center;
-  padding: 0 clamp(28px, 3.6vw, 64px);
-  font: 700 clamp(3.25rem, 9.5vw, 9rem) / 1 var(--font);
-  letter-spacing: -0.045em;
-  color: var(--paper);
+  display: flex; align-items: center; justify-content: center;
+  height: 100%; padding: 0 14px; text-align: center;
+  font: 650 clamp(0.95rem, 1.35vw, 1.2rem) / 1.15 var(--font);
+  letter-spacing: -0.01em; color: var(--fog);
+  transition: color 0.25s ease, background-color 0.25s ease;
 }
-.brands-strip .brand-run li::after {
-  content: '';
-  position: absolute;
-  right: calc(clamp(9px, 1vw, 16px) / -2);
-  top: 50%;
-  width: clamp(9px, 1vw, 16px);
-  height: clamp(9px, 1vw, 16px);
-  margin-top: calc(clamp(9px, 1vw, 16px) / -2);
-  border-radius: 50%;
-  background: var(--sodium);
+/* The orange "pixel" that lights up in the corner of a cell. */
+.wall-name::before {
+  content: ''; position: absolute; left: 12px; top: 12px;
+  width: 6px; height: 6px; background: var(--sodium);
+  opacity: 0; transform: scale(0.4);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.wall > li:hover .wall-name, .wall-name.is-lit { color: var(--paper); background: #0f1826; }
+.wall > li:hover .wall-name::before, .wall-name.is-lit::before { opacity: 1; transform: none; }
+.wall-next {
+  display: flex; align-items: center; justify-content: center; height: 100%;
+  padding: 0 14px; text-align: center;
+  font: 600 0.95rem/1.2 var(--font); color: var(--sodium); text-decoration: none;
+}
+.wall-next:hover { background: #0f1826; text-decoration: underline; text-underline-offset: 4px; }
+.wall-next:focus-visible { outline: 2px solid var(--sodium); outline-offset: -4px; }
+/* One reveal as the wall enters view; nothing moves after that except hover. */
+.wall.will-reveal > li { opacity: 0; transform: translateY(6px); }
+.wall.is-revealed > li {
+  opacity: 1; transform: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: calc(var(--i, 0) * 35ms);
+}
+@media (max-width: 900px) {
+  .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); --cell: 92px; }
+  .wall-head { grid-column: 1 / -1; grid-row: 1 / 3; }
+}
+@media (max-width: 560px) {
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); --cell: 64px; }
+  .wall-head { grid-row: 1 / 4; padding: 24px 20px; }
+  .wall-name { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .brands-strip .brand-strip { padding: 0 var(--gut); }
-  .brands-strip .brand-run li { font-size: clamp(2rem, 5vw, 4rem); padding: 8px 40px 8px 0; }
+  .wall.will-reveal > li, .wall.is-revealed > li { opacity: 1; transform: none; transition: none; }
+  .wall-name, .wall-name::before { transition: none; }
 }
-.brand-strip.is-paused .brand-run { animation-play-state: paused; }
