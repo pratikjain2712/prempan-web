@@ -577,5 +577,61 @@ ${list}${own ? faqBlock(own, md) : ''}      </div>`;
       }),
     });
   }
+
+  // "Page not found": served by the host for any missing address (see public/.htaccess).
+  // It can be shown at any depth, so links resolve from a <base> set to the site root
+  // (or the preview's /prempan-web/ folder), and it is kept out of search results.
+  {
+    const pick = [
+      ['warehousing', 'Warehousing in Pune'],
+      ['b2b', null],
+      ['ecom', null],
+      ['qc', null],
+      ['cf', null],
+      ['stock', null],
+      ['industries', null],
+      ['contact', 'Talk to our team'],
+    ];
+    const cards = pick
+      .map(([id, label]) => {
+        const s = site.find((x) => x.id === id);
+        if (!s) return '';
+        return `<li><a href="../${s.path}/"><span class="cp-card-t">${esc(label ?? s.nav)}</span><span class="cp-card-d">${esc(s.description)}</span></a></li>`;
+      })
+      .concat([
+        `<li><a href="../locations/"><span class="cp-card-t">Locations</span><span class="cp-card-d">The cities we serve across India.</span></a></li>`,
+        `<li><a href="../guides/"><span class="cp-card-t">Guides</span><span class="cp-card-d">Plain answers on warehousing, fulfilment and C&amp;F.</span></a></li>`,
+      ])
+      .join('');
+    const main = `      <div class="cp-body cp-hub cp-404">
+        <div class="prose"><p>The address may have a typo, or the page has moved. <a href="../">Go to the home page</a>, or pick one of the pages people look for most.</p></div>
+        <ul class="cp-cards">${cards}</ul>
+      </div>`;
+    let html = frame({
+      path: '404',
+      title: 'Page not found | PREMPAN',
+      description: 'This page could not be found. Find warehousing, fulfilment and C&F services from PREMPAN, Pune.',
+      h1: 'We could not find that page',
+      crumbs: [{ name: 'Page not found', path: '404' }],
+      main,
+      graph: [],
+    });
+    html = html
+      .replace(/(href|src)="\.\.\//g, '$1="')
+      .replace(/href=""/g, 'href="./"')
+      // With a <base>, "#main" would point at the home page: move focus instead.
+      .replace('<a class="skip" href="#main">', `<a class="skip" href="#main" onclick="var m=document.getElementById('main');m.setAttribute('tabindex','-1');m.focus();return false">`)
+      .replace(/ *<link rel="canonical"[^>]*>\n/, '')
+      .replace(/ *<meta property="og:url"[^>]*>\n/, '')
+      .replace(/ *<script type="application\/ld\+json">.*<\/script>\n/, '')
+      .replace(
+        '<meta name="viewport"',
+        `<base id="root-base" href="/" />
+    <script>if (location.pathname.indexOf('/prempan-web/') === 0) document.getElementById('root-base').href = '/prempan-web/';</script>
+    <meta name="robots" content="noindex" />
+    <meta name="viewport"`,
+      );
+    out.push({ path: '404', file: '404.html', html });
+  }
   return out;
 }

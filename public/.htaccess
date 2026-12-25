@@ -3,6 +3,7 @@
 # the site is staged in a subfolder such as /prem-ftp-pan/.
 
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 Options -Indexes
 ServerSignature Off
 

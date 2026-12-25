@@ -34,7 +34,7 @@ export function buildContent(outDir = join(root, 'dist')) {
 
   const pages = renderAll({ css: cssFile, fonts: Object.values(fonts), year: new Date().getFullYear() });
   for (const p of pages) {
-    const file = join(outDir, p.path, 'index.html');
+    const file = join(outDir, p.file ?? join(p.path, 'index.html'));
     if (existsSync(file) && !readFileSync(file, 'utf8').includes('<body class="cp">'))
       throw new Error(`gen-content: ${p.path}/index.html already exists in the build and is not a content page`);
     mkdirSync(dirname(file), { recursive: true });
