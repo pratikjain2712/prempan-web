@@ -4,7 +4,7 @@
  * All copy comes from src/content.ts. No 3D here; no scroll animation.
  */
 import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { BRANDS, CHALLENGE, FAQ, SERVICES_ALSO, SOLUTION, SOLUTIONS, SOLUTIONS_TITLE, VISIBILITY, WHY } from '../content';
+import { BRANDS, BRAND_NOTE, CHALLENGE, FAQ, SERVICES_ALSO, SOLUTION, SOLUTIONS, SOLUTIONS_TITLE, VISIBILITY, WHY } from '../content';
 import { HeroObjectScene } from '../three/core/HeroObjectScene';
 import { MODELS_CAMERA } from '../three/scenes/models/camera';
 import { useSectionProgress } from '../three/core/scroll';
@@ -375,19 +375,20 @@ function BrandWall() {
         <li className="wall-head" style={{ ['--i' as string]: 0 }}>
           <span className="wall-chip">Our clients</span>
           <h2 id="brands-t">Brands across FMCG, beauty, food and pharma trust us with their stock</h2>
-        </li>
-        {BRANDS.map((b, i) => (
-          <li key={b} style={{ ['--i' as string]: i + 1 }}>
-            <span className="wall-name" translate="no">
-              {b}
-            </span>
-          </li>
-        ))}
-        <li style={{ ['--i' as string]: BRANDS.length + 1 }}>
           <a className="wall-next" href={pageHref('contact')}>
             Your brand next
           </a>
         </li>
+        {BRANDS.map((b, i) => (
+          <li key={b} style={{ ['--i' as string]: i + 1 }}>
+            <span className="wall-name">
+              <span translate="no">{b}</span>
+              {BRAND_NOTE[b] && <small>{BRAND_NOTE[b]}</small>}
+            </span>
+          </li>
+        ))}
+        {/* Squares off the last row where the grid has three columns. */}
+        <li className="wall-fill" aria-hidden="true" />
       </ul>
     </section>
   );

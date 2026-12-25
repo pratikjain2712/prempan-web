@@ -252,9 +252,15 @@ export const WHY = {
 
 /** From prempan.com "Brands We Cater"; the client confirmed these can be shown. */
 export const BRANDS = [
-  'Zepto', 'Blinkit', 'Gharsoap', 'Idli Express', 'Androwash', 'WAAYU', 'SKNPOP', 'MIL 8',
-  'Miletology', 'Truth Be Told', 'Proads', 'ColorNow', 'Poppik', 'Avimee Herbal', 'BHS Pharma',
+  'Zepto', 'Blinkit', 'Gharsoap', 'Idli Express', 'Androwash', 'WAAYU', 'SKNPOP', 'Milletology',
+  'Truth Be Told', 'Proads', 'ColorNow', 'Poppik', 'Avimee Herbal', 'BHS Pharma',
 ] as const;
+
+/** What we run for a client, shown under its name on the homepage wall. */
+export const BRAND_NOTE: Partial<Record<(typeof BRANDS)[number], string>> = {
+  Zepto: 'Dark stores',
+  Blinkit: 'Dark stores',
+};
 
 /** Wider list for the industries section. */
 export const INDUSTRIES_ALL = [
