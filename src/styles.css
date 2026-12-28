@@ -1527,9 +1527,10 @@ h2 {
   display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center;
   height: 100%; padding: 0 12px; text-align: center;
   font: 650 clamp(0.95rem, 1.35vw, 1.2rem) / 1.15 var(--font);
-  letter-spacing: -0.01em; color: var(--fog);
+  letter-spacing: -0.01em; color: var(--fog); text-decoration: none;
   transition: color 0.25s ease, background-color 0.25s ease;
 }
+.wall-name:focus-visible { outline: 2px solid var(--sodium); outline-offset: -4px; color: var(--paper); }
 /* The orange "pixel" that lights up in the corner of a cell. */
 .wall-name::before {
   content: ''; position: absolute; left: 12px; top: 12px;

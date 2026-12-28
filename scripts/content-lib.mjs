@@ -188,6 +188,58 @@ export function contentSitemapEntries() {
   return out;
 }
 
+
+/* ---------- page header pictures ----------
+ * Rendered scenes from the homepage, reused as header pictures. Each has
+ * .avif/.webp/.jpg at full size and .avif/.webp "-phone" versions. */
+const IMAGES = {
+  'warehouse/poster': { w: 1600, h: 1000, alt: 'Racks of PREMPAN cartons in a warehouse aisle' },
+  'home/warehouse-floor': { w: 1280, h: 800, alt: 'A forklift beside racks of PREMPAN cartons' },
+  'inventory/poster': { w: 1600, h: 1000, alt: 'A stock screen listing SKUs by batch, expiry and bin location' },
+  'network/poster': { w: 1600, h: 900, alt: 'A map of India with routes from Pune to other cities' },
+  'closing/poster': { w: 1600, h: 900, alt: 'A PREMPAN truck at the loading dock' },
+  'journey/poster': { w: 928, h: 1001, alt: 'A packed and labelled PREMPAN carton, ready to ship' },
+  'solutions/b2b': { w: 800, h: 600, alt: 'A wrapped pallet of PREMPAN cartons beside a forklift' },
+  'solutions/ecom': { w: 800, h: 600, alt: 'A PREMPAN carton passing a scanner on a conveyor' },
+  'solutions/qc': { w: 800, h: 600, alt: 'Shelves of small orders and crates at a dark store packing table' },
+  'solutions/cf': { w: 800, h: 600, alt: 'Cartons loaded into a PREMPAN truck for distributors' },
+  'hero/poster': { w: 1600, h: 900, alt: 'A PREMPAN warehouse with racks, conveyors and a forklift' },
+};
+const IMAGE_FOR_PATH = {
+  'case-studies/zepto': 'solutions/qc',
+  'case-studies/blinkit': 'solutions/qc',
+  'case-studies/androwash': 'solutions/cf',
+  'case-studies/bhs-pharma': 'solutions/cf',
+  'case-studies/idli-express': 'warehouse/poster',
+  'case-studies/waayu': 'home/warehouse-floor',
+  'case-studies/milletology': 'solutions/b2b',
+  'guides/3pl-returns-handling': 'journey/poster',
+  'guides/b2b-vs-b2c-fulfillment': 'solutions/b2b',
+  'guides/choose-3pl-warehouse-pune': 'warehouse/poster',
+  'guides/godown-to-3pl': 'home/warehouse-floor',
+  'guides/gst-and-warehousing': 'inventory/poster',
+  'guides/logistics-companies-pune-what-to-compare': 'closing/poster',
+  'guides/quick-commerce-vs-ecommerce-fulfillment': 'solutions/qc',
+  'guides/shared-vs-dedicated-warehousing': 'warehouse/poster',
+  'guides/supplying-quick-commerce-dark-stores': 'solutions/qc',
+  'guides/what-does-a-cf-agent-do': 'solutions/cf',
+  'fmcg-warehousing': 'solutions/b2b',
+  'food-and-beverage-warehousing': 'journey/poster',
+  'pharma-warehousing': 'inventory/poster',
+  'personal-care-ayurvedic-warehousing': 'solutions/ecom',
+  'cf-agent-in-pune': 'solutions/cf',
+  'ecommerce-fulfillment-pune': 'solutions/ecom',
+  'warehouse-in-pune': 'warehouse/poster',
+  locations: 'network/poster',
+  guides: 'home/warehouse-floor',
+  'case-studies': 'hero/poster',
+};
+const IMAGE_FOR_KIND = { case: 'solutions/ecom', city: 'network/poster', guide: 'warehouse/poster', industry: 'solutions/b2b', service: 'warehouse/poster' };
+export function headImage(path, kind) {
+  const key = IMAGE_FOR_PATH[path] ?? IMAGE_FOR_KIND[kind];
+  return key && IMAGES[key] ? { key, ...IMAGES[key] } : null;
+}
+
 /* ---------- rendering ---------- */
 
 export const esc = (s) =>
@@ -274,7 +326,7 @@ export function renderAll(assets) {
   };
 
   /** Shared page frame: head, header, breadcrumbs, footer. */
-  const frame = ({ path, title, description, h1, crumbs, updated, main, graph, ogType = 'website', active }) => {
+  const frame = ({ path, title, description, h1, crumbs, updated, main, graph, ogType = 'website', active, image }) => {
     const rel = '../'.repeat(path.split('/').length);
     const url = `${SITE}${path}/`;
     // The four ways to fulfil, shown under Solutions. Keep in step with src/ui/TopBar.tsx.
@@ -375,11 +427,11 @@ export function renderAll(assets) {
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:url" content="${url}" />
-    <meta property="og:image" content="${SITE}hero/poster.jpg" />
+    <meta property="og:image" content="${SITE}${image ? image.key : 'hero/poster'}.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
-    <meta name="twitter:image" content="${SITE}hero/poster.jpg" />
+    <meta name="twitter:image" content="${SITE}${image ? image.key : 'hero/poster'}.jpg" />
     <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="${rel}favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="${rel}apple-touch-icon.png" />
@@ -399,10 +451,17 @@ export function renderAll(assets) {
       </details>
     </header>
     <main id="main">
-      <header class="cp-head">
+      <header class="cp-head${image ? ' has-img' : ''}">
+        <div class="cp-head-text">
         <nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbHtml}</ol></nav>
         <h1>${esc(h1)}</h1>
         ${updated ? `<p class="cp-meta">Updated <time datetime="${updated}">${longDate(updated)}</time></p>` : ''}
+        </div>
+        ${
+          image
+            ? `<figure class="cp-head-img"><picture><source media="(max-width: 900px)" type="image/avif" srcset="${rel}${image.key}-phone.avif" /><source media="(max-width: 900px)" type="image/webp" srcset="${rel}${image.key}-phone.webp" /><source type="image/avif" srcset="${rel}${image.key}.avif" /><source type="image/webp" srcset="${rel}${image.key}.webp" /><img src="${rel}${image.key}.jpg" width="${image.w}" height="${image.h}" alt="${esc(image.alt)}" fetchpriority="high" decoding="async" /></picture></figure>`
+            : ''
+        }
       </header>
 ${main}
       <section class="cp-cta" aria-labelledby="cta-t">
@@ -543,7 +602,7 @@ ${body}        </article>
 ${faqBlock(p, md)}${relatedBlock(p, rel)}      </div>`;
     out.push({
       path: p.path,
-      html: frame({ path: p.path, title: p.title, description: p.description, h1: p.h1, crumbs: [...crumbsFor(p), { name: p.h1, path: p.path }], updated: p.updated, main, graph, ogType: p.kind === 'guide' ? 'article' : 'website', active: activeFor(p) }),
+      html: frame({ path: p.path, title: p.title, description: p.description, h1: p.h1, crumbs: [...crumbsFor(p), { name: p.h1, path: p.path }], updated: p.updated, main, graph, ogType: p.kind === 'guide' ? 'article' : 'website', active: activeFor(p), image: headImage(p.path, p.kind) }),
     });
   }
 
@@ -585,6 +644,7 @@ ${list}${own ? faqBlock(own, md) : ''}      </div>`;
         updated: lastmod,
         main,
         graph,
+        image: headImage(path, 'hub'),
       }),
     });
   }

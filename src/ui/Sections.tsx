@@ -12,7 +12,7 @@ import { REDUCED } from '../three/core/quality';
 import { useNearFrame } from './useNearFrame';
 import { Picture } from './Picture';
 
-import { pageHref, type PageId } from '../site';
+import { pageHref, ROOT, type PageId } from '../site';
 
 const SOLUTION_PAGE: Record<string, PageId> = { b2b: 'b2b', ecom: 'ecom', qc: 'qc', cf: 'cf' };
 
@@ -334,6 +334,9 @@ export function SolutionsOverview() {
 /** Homepage proof: a dark wall of client names around one headline.
  *  The cells reveal once as the wall enters view, then one name at a time
  *  lights up slowly; hover lights any name. Reduced motion: still. */
+/** Case study address for a brand: content/case-studies/<slug>.md */
+const brandSlug = (b: string) => b.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 function BrandWall() {
   const ref = useRef<HTMLUListElement>(null);
   useEffect(() => {
@@ -381,10 +384,11 @@ function BrandWall() {
         </li>
         {BRANDS.map((b, i) => (
           <li key={b} style={{ ['--i' as string]: i + 1 }}>
-            <span className="wall-name">
+            <a className="wall-name" href={`${ROOT}case-studies/${brandSlug(b)}/`}>
               <span translate="no">{b}</span>
               {BRAND_NOTE[b] && <small>{BRAND_NOTE[b]}</small>}
-            </span>
+              <span className="sr-only">: case study</span>
+            </a>
           </li>
         ))}
         {/* Squares off the last row where the grid has three columns. */}
