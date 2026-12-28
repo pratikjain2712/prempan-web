@@ -25,21 +25,21 @@ Poppik is a colour cosmetics brand making kajal, eyeliners, lipsticks and nail p
 
 Makeup means many small items in many shades. Before moving to PREMPAN, the brand was dealing with:
 
-- **Slow order turnaround.** Orders took too long to leave the warehouse.
-- **Breached order deadlines.** Marketplace and platform orders missed the time they had to be dispatched by.
-- **Storage problems.** Stock was hard to keep organised as the range and volumes grew.
-- **Wrong dispatches.** The wrong product or quantity sometimes reached the customer.
+- **Orders were slow to leave**, just when a new range needed good first reviews.
+- **Marketplace dispatch deadlines were missed.**
+- **Dozens of small, many-shade items were hard to keep organised.**
+- **Lookalike shades were sometimes swapped in the box.**
 
 ## What PREMPAN runs for Poppik
 
-- **Storage**, with stock recorded by SKU and batch.
+- **Storage** of kajal, eyeliners, lipsticks and nail paints, each shade as its own SKU.
 - **B2B fulfilment** for bulk orders to distributors and retail buyers.
-- **Ecommerce fulfilment** for website and marketplace orders: pick, pack and label to each marketplace's rules.
+- **Ecommerce fulfilment** with small items packed so they arrive undamaged and complete.
 - **Quick commerce supply**: purchase orders prepared to each platform's packing and labelling rules and sent on the booked appointment.
 - **C&F services**: stock received from the factory, invoiced and dispatched to distributors, with stock and sales reports.
 - **Pick, pack and dispatch** of every order, checked before it leaves.
 - **Returns handling**: returns are received, checked, and restocked or set aside as damaged.
-- **Kitting and combo packs**, assembled in the warehouse.
+- **Gift sets and launch kits**, assembled to the brand's list.
 - **Batch and expiry tracking**, so older batches go out first.
 - **Transport and distribution** for outbound stock.
 

@@ -25,17 +25,17 @@ SKNPOP is a skincare brand making serums, face washes, sunscreens and moisturise
 
 Skincare is liquid, has an expiry date and sells on many channels at once. Before moving to PREMPAN, the brand was dealing with:
 
-- **Slow order turnaround.** Orders took too long to leave the warehouse.
-- **Breached order deadlines.** Marketplace and platform orders missed the time they had to be dispatched by.
-- **Storage problems.** Stock was hard to keep organised as the range and volumes grew.
-- **Wrong dispatches.** The wrong product or quantity sometimes reached the customer.
+- **Orders left late**, so website and marketplace customers waited longer than promised.
+- **Marketplace dispatch deadlines were missed**, which hurts ratings for a new brand.
+- **Serums, sunscreens and face washes were not stored in good order**, so the right variant was slow to find.
+- **Wrong items went out**: a face wash instead of a serum, or the wrong quantity.
 
 ## What PREMPAN runs for SKNPOP
 
-- **Storage**, with stock recorded by SKU and batch.
+- **Storage** of serums, face washes, sunscreens and moisturisers by SKU and batch.
 - **B2B fulfilment** for bulk orders to distributors and retail buyers.
-- **Ecommerce fulfilment** for website and marketplace orders: pick, pack and label to each marketplace's rules.
-- **Quick commerce supply**: purchase orders prepared to each platform's packing and labelling rules and sent on the booked appointment.
+- **Ecommerce fulfilment** for website and marketplace orders, with liquids sealed and packed to travel.
+- **Quick commerce supply** so the range is stocked on the apps where skincare is bought on impulse.
 - **C&F services**: stock received from the factory, invoiced and dispatched to distributors, with stock and sales reports.
 - **Pick, pack and dispatch** of every order, checked before it leaves.
 - **Returns handling**: returns are received, checked, and restocked or set aside as damaged.

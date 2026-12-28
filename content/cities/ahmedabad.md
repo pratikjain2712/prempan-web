@@ -30,7 +30,7 @@ related:
 
 PREMPAN provides warehousing, fulfilment and distribution support for businesses in Ahmedabad. We offer batch-wise storage, C&F agent services, B2B dispatch to distributors and ecommerce fulfilment, which fits the city's pharma, textile, chemical and consumer goods businesses as well as brands entering Gujarat.
 
-## What is Ahmedabad's logistics landscape?
+## How does logistics work in Ahmedabad?
 
 Ahmedabad is Gujarat's largest city and one of western India's main commercial centres. It built its early industrial reputation on textile mills, and textiles and garments remain an important part of the local economy. Over time the region has also become known for pharmaceuticals, chemicals, engineering and food processing.
 

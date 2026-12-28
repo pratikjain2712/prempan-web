@@ -25,16 +25,16 @@ BHS Pharma is a pharmaceutical business. PREMPAN has handled its warehousing, C&
 
 Pharma stock is regulated, batch-coded and expiry-dated, and distributors expect it on time. Before moving to PREMPAN, the business was dealing with:
 
-- **Slow order turnaround.** Orders took too long to leave the warehouse.
-- **Breached order deadlines.** Marketplace and platform orders missed the time they had to be dispatched by.
-- **Storage problems.** Stock was hard to keep organised as the range and volumes grew.
-- **Wrong dispatches.** The wrong product or quantity sometimes reached the customer.
+- **Distributor orders were slow to dispatch.**
+- **Delivery commitments to distributors were missed.**
+- **Batch-coded stock was hard to store in expiry order.**
+- **Wrong items or quantities sometimes reached distributors.**
 
 ## What PREMPAN runs for BHS Pharma
 
-- **Storage**, with stock recorded by SKU and batch.
-- **B2B fulfilment** for bulk orders to distributors and retail buyers.
-- **C&F services**: stock received from the factory, invoiced and dispatched to distributors, with stock and sales reports.
+- **Storage** of pharma stock by batch and expiry date.
+- **B2B fulfilment** for distributor and institutional orders.
+- **C&F services**: stock received, invoiced and dispatched to distributors, with stock and sales reports.
 - **Pick, pack and dispatch** of every order, checked before it leaves.
 - **Returns handling**: returns are received, checked, and restocked or set aside as damaged.
 - **Kitting and combo packs**, assembled in the warehouse.

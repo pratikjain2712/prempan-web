@@ -25,10 +25,10 @@ related:
 
 Selling on many channels at once put pressure on every part of the operation. Before moving to PREMPAN, the brand was dealing with:
 
-- **Slow order turnaround.** Orders took too long to leave the warehouse.
-- **Breached order deadlines.** Marketplace and platform orders missed the time they had to be dispatched by.
-- **Storage problems.** Stock was hard to keep organised as the range and volumes grew.
-- **Wrong dispatches.** The wrong product or quantity sometimes reached the customer.
+- **Orders leaving late**, at a time when Gharsoap was growing fast across marketplaces.
+- **Breached marketplace and platform deadlines**, which bring penalties and lower ratings.
+- **Crowded storage.** A growing range of soaps, washes and body care was hard to keep in order.
+- **Wrong dispatches**: the wrong variant or quantity reaching the customer.
 
 Each of these costs money twice: once in returns and penalties, and again in ratings and repeat customers.
 

@@ -25,18 +25,18 @@ Proads is a professional hair colour and hair care brand that sells to salons, d
 
 Hair colour comes in many shades, and the wrong shade is a wrong order. Before moving to PREMPAN, the brand was dealing with:
 
-- **Slow order turnaround.** Orders took too long to leave the warehouse.
-- **Breached order deadlines.** Marketplace and platform orders missed the time they had to be dispatched by.
-- **Storage problems.** Stock was hard to keep organised as the range and volumes grew.
-- **Wrong dispatches.** The wrong product or quantity sometimes reached the customer.
+- **Salon and distributor orders were slow to leave.**
+- **Marketplace dispatch deadlines were missed.**
+- **With so many shades and sizes, stock was hard to keep in order.**
+- **The wrong shade sometimes reached the salon or customer.**
 
 ## What PREMPAN runs for Proads
 
-- **Storage**, with stock recorded by SKU and batch.
-- **B2B fulfilment** for bulk orders to distributors and retail buyers.
+- **Storage** of the full shade range, each shade and size as its own SKU.
+- **B2B fulfilment** for salon and distributor orders, packed by shade and quantity.
 - **Ecommerce fulfilment** for website and marketplace orders: pick, pack and label to each marketplace's rules.
 - **Quick commerce supply**: purchase orders prepared to each platform's packing and labelling rules and sent on the booked appointment.
-- **C&F services**: stock received from the factory, invoiced and dispatched to distributors, with stock and sales reports.
+- **C&F services** for trade stock: received from the factory, invoiced and sent to distributors.
 - **Pick, pack and dispatch** of every order, checked before it leaves.
 - **Returns handling**: returns are received, checked, and restocked or set aside as damaged.
 - **Kitting and combo packs**, assembled in the warehouse.
@@ -45,4 +45,4 @@ Hair colour comes in many shades, and the wrong shade is a wrong order. Before m
 
 ## Why shade-level accuracy matters
 
-A salon that orders one shade and receives another loses a client appointment, not just an order. Storing and picking every shade as its own SKU, with batch records, keeps orders exact for salons, distributors and online buyers.
+A salon that orders one shade and receives another loses an order and a client appointment with it. Storing and picking every shade as its own SKU, with batch records, keeps orders exact for salons, distributors and online buyers.

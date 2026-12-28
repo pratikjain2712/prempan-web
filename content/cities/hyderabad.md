@@ -30,7 +30,7 @@ related:
 
 PREMPAN provides warehousing, fulfilment and distribution support for businesses in Hyderabad. We offer batch-wise storage, C&F agent services, distributor dispatch and ecommerce and quick commerce fulfilment, which suits the city's pharma, FMCG and D2C brands and companies supplying Telangana and Andhra Pradesh.
 
-## What is Hyderabad's logistics landscape?
+## How does logistics work in Hyderabad?
 
 Hyderabad, the capital of Telangana, is one of India's largest cities and one of its main pharmaceutical centres. Pharma and bulk drug manufacturing is clustered in industrial areas such as Jeedimetla, Patancheru and Bollaram, and life sciences research is concentrated around Genome Valley. The city is also a major technology hub, which has created a large, digitally active consumer market.
 

@@ -326,7 +326,7 @@ export function renderAll(assets) {
   };
 
   /** Shared page frame: head, header, breadcrumbs, footer. */
-  const frame = ({ path, title, description, h1, crumbs, updated, main, graph, ogType = 'website', active, image }) => {
+  const frame = ({ path, title, description, h1, crumbs, updated, main, graph, ogType = 'website', active, image, showDate = false }) => {
     const rel = '../'.repeat(path.split('/').length);
     const url = `${SITE}${path}/`;
     // The four ways to fulfil, shown under Solutions. Keep in step with src/ui/TopBar.tsx.
@@ -455,7 +455,7 @@ export function renderAll(assets) {
         <div class="cp-head-text">
         <nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbHtml}</ol></nav>
         <h1>${esc(h1)}</h1>
-        ${updated ? `<p class="cp-meta">Updated <time datetime="${updated}">${longDate(updated)}</time></p>` : ''}
+        ${updated && showDate ? `<p class="cp-meta">Updated <time datetime="${updated}">${longDate(updated)}</time></p>` : ''}
         </div>
         ${
           image
@@ -602,7 +602,7 @@ ${body}        </article>
 ${faqBlock(p, md)}${relatedBlock(p, rel)}      </div>`;
     out.push({
       path: p.path,
-      html: frame({ path: p.path, title: p.title, description: p.description, h1: p.h1, crumbs: [...crumbsFor(p), { name: p.h1, path: p.path }], updated: p.updated, main, graph, ogType: p.kind === 'guide' ? 'article' : 'website', active: activeFor(p), image: headImage(p.path, p.kind) }),
+      html: frame({ path: p.path, title: p.title, description: p.description, h1: p.h1, crumbs: [...crumbsFor(p), { name: p.h1, path: p.path }], updated: p.updated, main, graph, ogType: p.kind === 'guide' ? 'article' : 'website', active: activeFor(p), image: headImage(p.path, p.kind), showDate: p.kind === 'guide' }),
     });
   }
 

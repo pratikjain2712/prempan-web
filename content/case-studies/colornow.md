@@ -25,21 +25,21 @@ ColorNow is a hair colour brand. PREMPAN has run its warehousing and fulfilment 
 
 Hair colour is a many-shade, expiry-dated product sold on several channels. Before moving to PREMPAN, the brand was dealing with:
 
-- **Slow order turnaround.** Orders took too long to leave the warehouse.
-- **Breached order deadlines.** Marketplace and platform orders missed the time they had to be dispatched by.
-- **Storage problems.** Stock was hard to keep organised as the range and volumes grew.
-- **Wrong dispatches.** The wrong product or quantity sometimes reached the customer.
+- **Orders were slow to dispatch.**
+- **Marketplace dispatch deadlines were missed.**
+- **Similar shades and pack sizes were hard to keep apart in storage.**
+- **Wrong shades or quantities were sometimes sent.**
 
 ## What PREMPAN runs for ColorNow
 
-- **Storage**, with stock recorded by SKU and batch.
+- **Storage** with every shade and pack size held as its own SKU.
 - **B2B fulfilment** for bulk orders to distributors and retail buyers.
-- **Ecommerce fulfilment** for website and marketplace orders: pick, pack and label to each marketplace's rules.
+- **Ecommerce fulfilment** for marketplace orders, with the shade checked against the order before packing.
 - **Quick commerce supply**: purchase orders prepared to each platform's packing and labelling rules and sent on the booked appointment.
 - **C&F services**: stock received from the factory, invoiced and dispatched to distributors, with stock and sales reports.
 - **Pick, pack and dispatch** of every order, checked before it leaves.
 - **Returns handling**: returns are received, checked, and restocked or set aside as damaged.
-- **Kitting and combo packs**, assembled in the warehouse.
+- **Combo packs**, such as colour and developer sets, assembled in the warehouse.
 - **Batch and expiry tracking**, so older batches go out first.
 - **Transport and distribution** for outbound stock.
 

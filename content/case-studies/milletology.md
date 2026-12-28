@@ -25,21 +25,21 @@ Milletology makes millet foods under the Mil8 brand: ready-to-cook mixes, flours
 
 Packaged foods move fast and carry best-before dates. Before moving to PREMPAN, the brand was dealing with:
 
-- **Slow order turnaround.** Orders took too long to leave the warehouse.
-- **Breached order deadlines.** Marketplace and platform orders missed the time they had to be dispatched by.
-- **Storage problems.** Stock was hard to keep organised as the range and volumes grew.
-- **Wrong dispatches.** The wrong product or quantity sometimes reached the customer.
+- **Mixes, flours and snacks left the warehouse late.**
+- **Platform dispatch slots were missed**, delaying stock to marketplaces and quick commerce.
+- **Stock was hard to keep in date order**, with many similar-looking food packs.
+- **Wrong packs were dispatched**, such as one mix in place of another.
 
 ## What PREMPAN runs for Milletology
 
-- **Storage**, with stock recorded by SKU and batch.
-- **B2B fulfilment** for bulk orders to distributors and retail buyers.
+- **Storage** of mixes, flours, cookies and snacks, kept dry and in date order.
+- **B2B fulfilment** for wholesale and distributor orders.
 - **Ecommerce fulfilment** for website and marketplace orders: pick, pack and label to each marketplace's rules.
 - **Quick commerce supply**: purchase orders prepared to each platform's packing and labelling rules and sent on the booked appointment.
 - **C&F services**: stock received from the factory, invoiced and dispatched to distributors, with stock and sales reports.
 - **Pick, pack and dispatch** of every order, checked before it leaves.
 - **Returns handling**: returns are received, checked, and restocked or set aside as damaged.
-- **Kitting and combo packs**, assembled in the warehouse.
+- **Combo packs**, such as breakfast or snack bundles, assembled in the warehouse.
 - **Batch and expiry tracking**, so older batches go out first.
 
 ## Why it suits a packaged food brand

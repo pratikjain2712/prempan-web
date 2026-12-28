@@ -25,10 +25,10 @@ related:
 
 Bottled oils sold across many channels leave little room for error. Before moving to PREMPAN, the brand was dealing with:
 
-- **Slow order turnaround.** Orders took too long to leave the warehouse.
-- **Breached order deadlines.** Marketplace and platform orders missed the time they had to be dispatched by.
-- **Storage problems.** Stock was hard to keep organised as the range and volumes grew.
-- **Wrong dispatches.** The wrong product or quantity sometimes reached the customer.
+- **Slow dispatch** of website and marketplace orders.
+- **Missed platform deadlines** for marketplace and quick commerce orders.
+- **Storage that did not suit bottles**: oils were hard to keep organised and protected as volumes grew.
+- **Wrong products sent**, such as one oil in place of another.
 
 ## What PREMPAN runs for Avimee Herbal
 

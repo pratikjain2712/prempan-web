@@ -25,9 +25,9 @@ Androwash makes medical equipment and wash kits used by fertility clinics. PREMP
 
 Medical stock is low in volume but high in value, and every unit has to be traceable. Before moving to PREMPAN, the brand was dealing with:
 
-- **Slow order turnaround.** Orders took too long to leave the warehouse.
-- **Breached order deadlines.** Marketplace and platform orders missed the time they had to be dispatched by.
-- **Storage problems.** Stock was hard to keep organised as the range and volumes grew.
+- **Late orders.** Clinic and online orders were not leaving on time.
+- **Missed dispatch deadlines** on marketplace orders.
+- **Untidy storage.** Devices and kits were hard to locate quickly as stock grew.
 
 ## What PREMPAN runs for Androwash
 

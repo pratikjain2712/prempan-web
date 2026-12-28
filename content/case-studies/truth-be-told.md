@@ -25,21 +25,21 @@ Truth Be Told is a plant-based, Ayurvedic personal care brand from Maharashtra, 
 
 Glass jars and liquids need careful handling at every step. Before moving to PREMPAN, the brand was dealing with:
 
-- **Slow order turnaround.** Orders took too long to leave the warehouse.
-- **Breached order deadlines.** Marketplace and platform orders missed the time they had to be dispatched by.
-- **Storage problems.** Stock was hard to keep organised as the range and volumes grew.
-- **Wrong dispatches.** The wrong product or quantity sometimes reached the customer.
+- **Orders took too long to pack and ship.**
+- **Marketplace dispatch deadlines were missed.**
+- **Glass jars and bottles were not stored in a way that kept them safe and easy to find.**
+- **The wrong product or quantity sometimes went out.**
 
 ## What PREMPAN runs for Truth Be Told
 
-- **Storage**, with stock recorded by SKU and batch.
+- **Storage** that keeps glass and paper packaging protected and in order.
 - **B2B fulfilment** for bulk orders to distributors and retail buyers.
-- **Ecommerce fulfilment** for website and marketplace orders: pick, pack and label to each marketplace's rules.
+- **Ecommerce fulfilment** with glass jars and bottles packed to a breakage-safe standard.
 - **Quick commerce supply**: purchase orders prepared to each platform's packing and labelling rules and sent on the booked appointment.
 - **C&F services**: stock received from the factory, invoiced and dispatched to distributors, with stock and sales reports.
 - **Pick, pack and dispatch** of every order, checked before it leaves.
 - **Returns handling**: returns are received, checked, and restocked or set aside as damaged.
-- **Kitting and combo packs**, assembled in the warehouse.
+- **Gift boxes and sets**, assembled in the warehouse.
 - **Batch and expiry tracking**, so older batches go out first.
 - **Transport and distribution** for outbound stock.
 
