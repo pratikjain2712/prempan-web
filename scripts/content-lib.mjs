@@ -22,7 +22,7 @@ import { Marked } from 'marked';
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = 'https://prempan.com/';
-export const KINDS = ['city', 'service', 'industry', 'guide', 'faq', 'hub', 'legal'];
+export const KINDS = ['city', 'service', 'industry', 'guide', 'faq', 'hub', 'legal', 'case'];
 
 /* ---------- facts taken from the app's own source (never typed in twice) ---------- */
 
@@ -162,6 +162,15 @@ export const HUBS = {
     nav: 'Guides',
     intro: 'Plain answers to the questions brands ask before they hand over their stock: warehousing, 3PL, C&F, ecommerce and quick commerce.',
     empty: 'Guides are on their way.',
+  },
+  'case-studies': {
+    kind: 'case',
+    title: 'Case studies: brands we work with | PREMPAN',
+    description: 'How PREMPAN runs warehousing and fulfilment for brands across personal care, Ayurvedic, food and pharma.',
+    h1: 'Case studies',
+    nav: 'Case studies',
+    intro: 'How we run warehousing and fulfilment for the brands we work with: what they needed, and what we run for them today. Each brand has approved being named.',
+    empty: 'Case studies are on their way.',
   },
 };
 
@@ -304,6 +313,7 @@ export function renderAll(assets) {
       ...site.filter((s) => s.id !== 'home').map((s) => ({ href: `${rel}${s.path}/`, label: s.nav })),
       { href: `${rel}locations/`, label: 'Locations' },
       { href: `${rel}guides/`, label: 'Guides' },
+      { href: `${rel}case-studies/`, label: 'Case studies' },
       { href: `${rel}faq/`, label: 'FAQ' },
       { href: `${rel}privacy/`, label: 'Privacy' },
       { href: `${rel}terms/`, label: 'Terms' },
@@ -475,6 +485,7 @@ ${p.faq.map((f) => `        <details><summary><h3>${esc(f.q)}</h3></summary><p>$
   const crumbsFor = (p) => {
     if (p.kind === 'city') return [{ name: 'Locations', path: 'locations' }];
     if (p.kind === 'guide') return [{ name: 'Guides', path: 'guides' }];
+    if (p.kind === 'case') return [{ name: 'Case studies', path: 'case-studies' }];
     if (p.kind === 'industry') return [{ name: 'Industries', path: sitePath('industries') }];
     return [];
   };
