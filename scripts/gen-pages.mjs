@@ -53,9 +53,43 @@ const faqLd = (p) => {
   };
   return `    <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n`;
 };
+// Share preview (Open Graph and X/Twitter cards) for each page: title,
+// description, address and a picture of that page's own scene.
+const OG_IMAGE = {
+  home: ['hero/poster', 1600, 900, 'A PREMPAN warehouse with racks, conveyors and a forklift'],
+  warehousing: ['warehouse/poster', 1600, 1000, 'Racks of PREMPAN cartons in a warehouse aisle'],
+  b2b: ['solutions/b2b', 800, 600, 'A wrapped pallet of PREMPAN cartons beside a forklift'],
+  ecom: ['solutions/ecom', 800, 600, 'A PREMPAN carton passing a scanner on a conveyor'],
+  qc: ['solutions/qc', 800, 600, 'Shelves of small orders and crates at a dark store packing table'],
+  cf: ['solutions/cf', 800, 600, 'Cartons loaded into a PREMPAN truck for distributors'],
+  stock: ['inventory/poster', 1600, 1000, 'A stock screen listing SKUs by batch, expiry and bin location'],
+  industries: ['warehouse/poster', 1600, 1000, 'Racks of PREMPAN cartons in a warehouse aisle'],
+  contact: ['closing/poster', 1600, 900, 'A PREMPAN truck at the loading dock'],
+};
+const ogTags = (p) => {
+  const [img, w, h, alt] = OG_IMAGE[p.id] ?? OG_IMAGE.home;
+  const src = `${SITE}${img}.jpg`;
+  return [
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:site_name" content="PREMPAN" />',
+    '<meta property="og:locale" content="en_IN" />',
+    `<meta property="og:title" content="${esc(p.title)}" />`,
+    `<meta property="og:description" content="${esc(p.description)}" />`,
+    `<meta property="og:url" content="${url(p)}" />`,
+    `<meta property="og:image" content="${src}" />`,
+    `<meta property="og:image:width" content="${w}" />`,
+    `<meta property="og:image:height" content="${h}" />`,
+    `<meta property="og:image:alt" content="${esc(alt)}" />`,
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:title" content="${esc(p.title)}" />`,
+    `<meta name="twitter:description" content="${esc(p.description)}" />`,
+    `<meta name="twitter:image" content="${src}" />`,
+    `<meta name="twitter:image:alt" content="${esc(alt)}" />`,
+  ].map((t) => `    ${t}\n`).join('');
+};
 const withSeo = (html, p, rel) =>
   html
-    .replace('</head>', `    <link rel="canonical" href="${url(p)}" />\n${faqLd(p)}  </head>`)
+    .replace('</head>', `    <link rel="canonical" href="${url(p)}" />\n${ogTags(p)}${faqLd(p)}  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${staticBody(p, rel)}</div>`);
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -84,6 +118,6 @@ writeFileSync(join(root, 'public', 'sitemap.xml'),
     ...contentSitemapEntries().map((e) => `  <url><loc>${e.loc}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}</url>`),
   ].join('\n') + `\n</urlset>\n`);
 writeFileSync(join(root, 'public', 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
-writeFileSync(join(root, 'home-seo.json'), JSON.stringify({ canonical: url(home), body: staticBody(home, './') }) + '\n');
+writeFileSync(join(root, 'home-seo.json'), JSON.stringify({ canonical: url(home), head: ogTags(home), body: staticBody(home, './') }) + '\n');
 writeFileSync(join(root, 'pages.json'), JSON.stringify(inputs, null, 2) + '\n');
 console.log(`gen-pages: ${Object.keys(inputs).length - 1} inner pages`);
