@@ -1,6 +1,6 @@
 ---
 title: "Idli Express case study: storage and dispatch | PREMPAN"
-description: "How PREMPAN runs storage, batch tracking and pick, pack and dispatch for Idli Express since 2023."
+description: "How PREMPAN has run storage, batch tracking and pick, pack and dispatch for Idli Express, a food brand, from its Pune warehouse since 2023."
 h1: "Idli Express: storage and dispatch since 2023"
 path: "case-studies/idli-express"
 kind: case

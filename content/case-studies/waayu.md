@@ -1,6 +1,6 @@
 ---
 title: "WAAYU case study: operations across zones | PREMPAN"
-description: "How PREMPAN runs pick, pack and dispatch and returns handling for WAAYU across zones, since 2026."
+description: "How PREMPAN runs pick, pack and dispatch, returns handling and batch control for WAAYU across its delivery zones, since 2026."
 h1: "WAAYU: people and process across zones"
 path: "case-studies/waayu"
 kind: case

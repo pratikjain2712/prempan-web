@@ -1,6 +1,6 @@
 ---
 title: "SKNPOP case study: skincare fulfilment | PREMPAN"
-description: "How PREMPAN runs storage, ecommerce, quick commerce, B2B and C&F for SKNPOP, a skincare brand, since 2026."
+description: "How PREMPAN runs storage, ecommerce, quick commerce, B2B, C&F, returns and kitting for SKNPOP, a skincare brand, from Pune since 2026."
 h1: "SKNPOP: launching a skincare brand on every channel"
 path: "case-studies/sknpop"
 kind: case

@@ -5,7 +5,8 @@
 import type { ReactNode } from 'react';
 import { Picture } from './Picture';
 import { CLOSING, NETWORK } from '../content';
-import { CHAPTERS, PAGE, PAGES, homeHref, pageHref } from '../site';
+import { CHAPTERS, PAGE, PAGES, ROOT, homeHref, pageHref } from '../site';
+import { RELATED } from '../related';
 
 export function PageHead({ children }: { children?: ReactNode }) {
   return (
@@ -92,6 +93,31 @@ export function StoryStep({ id, title, text, image, alt, href, link, note }: { i
         <a className="story-link" href={href}>
           {link}
         </a>
+      </div>
+    </section>
+  );
+}
+
+/** Links from a service page to the case studies, places and guides behind it. */
+export function ReadMore() {
+  const groups = RELATED[PAGE.id];
+  if (!groups) return null;
+  return (
+    <section className="sec read-more" aria-labelledby="read-more-t">
+      <h2 id="read-more-t" className="read-more-h">Read more</h2>
+      <div className="read-more-g">
+        {groups.map((g) => (
+          <div key={g.title}>
+            <h3>{g.title}</h3>
+            <ul>
+              {g.links.map((l) => (
+                <li key={l.path}>
+                  <a href={`${ROOT}${l.path}/`}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );

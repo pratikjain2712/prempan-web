@@ -148,7 +148,7 @@ export const HUBS = {
   locations: {
     kind: 'city',
     title: 'Locations: warehousing and logistics by city | PREMPAN',
-    description: 'Warehousing, fulfilment and distribution support from PREMPAN, by city. Head office in Pune, Maharashtra.',
+    description: 'Warehousing, fulfilment and distribution support from PREMPAN, city by city: Pune, Mumbai, Bengaluru, Delhi and more. Head office and warehouse in Pune.',
     h1: 'Locations',
     nav: 'Locations',
     intro: 'PREMPAN is headquartered in Pune. These pages cover warehousing, fulfilment and distribution support city by city.',
@@ -157,7 +157,7 @@ export const HUBS = {
   guides: {
     kind: 'guide',
     title: 'Warehousing and logistics guides | PREMPAN',
-    description: 'Plain guides for brands on warehousing, 3PL, C&F agents, ecommerce and quick commerce fulfilment in India.',
+    description: 'Plain guides for brands on warehousing, choosing a 3PL, C&F agents, GST, returns, and ecommerce and quick commerce fulfilment in India.',
     h1: 'Guides',
     nav: 'Guides',
     intro: 'Plain answers to the questions brands ask before they hand over their stock: warehousing, 3PL, C&F, ecommerce and quick commerce.',
@@ -166,7 +166,7 @@ export const HUBS = {
   'case-studies': {
     kind: 'case',
     title: 'Case studies: brands we work with | PREMPAN',
-    description: 'How PREMPAN runs warehousing and fulfilment for brands across personal care, Ayurvedic, food and pharma.',
+    description: 'How PREMPAN runs warehousing, fulfilment, C&F and dark store operations for 14 brands across personal care, Ayurvedic, food and pharma.',
     h1: 'Case studies',
     nav: 'Case studies',
     intro: 'How we run warehousing and fulfilment for the brands we work with: what they needed, and what we run for them today. Each brand has approved being named.',

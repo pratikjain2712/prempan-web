@@ -17,7 +17,7 @@ import { Challenge, OnePartner, SolutionsOverview, Solutions, Brands, Why, Faq, 
 import { Warehousing } from './ui/Warehousing';
 import { Services, How, Industries } from './ui/Lists';
 import { Inventory } from './ui/Inventory';
-import { PageHead, Details, PageCta, NextChapter, StoryStep } from './ui/Page';
+import { PageHead, Details, PageCta, NextChapter, StoryStep, ReadMore } from './ui/Page';
 import { INVENTORY, SOLUTIONS, SOLUTION_STEPS, WAREHOUSING } from './content';
 import { PAGE_ID, pageHref, type PageId } from './site';
 import PAGE_FAQ from './pageFaq.json';
@@ -66,6 +66,7 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
         <Details title="What we handle" items={m.points} also={m.tags} />
         <How title={`How ${m.tab.toLowerCase().replace('b2b', 'B2B').replace('c&f', 'C&F')} works`} intro={m.kicker} steps={SOLUTION_STEPS[m.id]} />
         {faqFor(page) && <Faq items={faqFor(page)} />}
+        <ReadMore />
         <NextChapter />
         <PageCta />
       </>
@@ -82,7 +83,8 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
           <Why />
           <OnePartner />
           {faqFor(page) && <Faq items={faqFor(page)} />}
-          <NextChapter />
+          <ReadMore />
+        <NextChapter />
           <PageCta />
         </>
       );
@@ -93,7 +95,8 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
           <Inventory />
           <Visibility />
           {faqFor(page) && <Faq items={faqFor(page)} />}
-          <NextChapter />
+          <ReadMore />
+        <NextChapter />
           <PageCta />
         </>
       );
@@ -104,7 +107,8 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
           <Industries />
           <Brands />
           {faqFor(page) && <Faq items={faqFor(page)} />}
-          <NextChapter />
+          <ReadMore />
+        <NextChapter />
           <PageCta />
         </>
       );
@@ -114,6 +118,7 @@ function PageBody({ page, webgl }: { page: PageId; webgl: boolean }) {
           <PageHead />
           <Contact />
           <Faq />
+          <ReadMore />
         </>
       );
     default:
