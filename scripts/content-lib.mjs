@@ -169,7 +169,7 @@ export const HUBS = {
     description: 'How PREMPAN runs warehousing, fulfilment, C&F and dark store operations for 14 brands across personal care, Ayurvedic, food and pharma.',
     h1: 'Case studies',
     nav: 'Case studies',
-    intro: 'How we run warehousing and fulfilment for the brands we work with: what they needed, and what we run for them today. Each brand has approved being named.',
+    intro: 'How we run warehousing and fulfilment for the brands we work with: what they needed, and what we run for them today. Together these 14 brands send us about 14 lakh orders and dispatches a month. Each brand has approved being named.',
     empty: 'Case studies are on their way.',
   },
 };

@@ -19,7 +19,7 @@ related:
   - case-studies/idli-express
 ---
 
-Milletology makes millet foods under the Mil8 brand: ready-to-cook mixes, flours, cookies and snacks. PREMPAN has run its warehousing and fulfilment since 2026.
+Milletology makes millet foods under the Mil8 brand: ready-to-cook mixes, flours, cookies and snacks. PREMPAN has run its warehousing and fulfilment since 2026. Today we handle about 30,000 orders and dispatches a month for Milletology.
 
 ## The challenge
 

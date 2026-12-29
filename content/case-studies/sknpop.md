@@ -19,7 +19,7 @@ related:
   - case-studies/poppik
 ---
 
-SKNPOP is a skincare brand making serums, face washes, sunscreens and moisturisers. PREMPAN has run its warehousing and fulfilment since 2026.
+SKNPOP is a skincare brand making serums, face washes, sunscreens and moisturisers. PREMPAN has run its warehousing and fulfilment since 2026. Today we handle about 30,000 orders and dispatches a month for SKNPOP.
 
 ## The challenge
 

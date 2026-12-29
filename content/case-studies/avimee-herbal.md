@@ -19,7 +19,7 @@ related:
   - guides/supplying-quick-commerce-dark-stores
 ---
 
-[Avimee Herbal](https://avimeeherbal.com) is an Ayurvedic hair care brand best known for its herbal hair oils, with skin care alongside. It sells on its own website and on marketplaces and quick commerce, including Amazon, Flipkart, Nykaa, Myntra and Blinkit. PREMPAN has run its warehousing and fulfilment since 2026.
+[Avimee Herbal](https://avimeeherbal.com) is an Ayurvedic hair care brand best known for its herbal hair oils, with skin care alongside. It sells on its own website and on marketplaces and quick commerce, including Amazon, Flipkart, Nykaa, Myntra and Blinkit. PREMPAN has run its warehousing and fulfilment since 2026. Today we handle about 60,000 orders and dispatches a month for Avimee Herbal.
 
 ## The challenge
 

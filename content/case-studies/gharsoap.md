@@ -19,7 +19,7 @@ related:
   - guides/3pl-returns-handling
 ---
 
-[Gharsoap](https://gharsoaps.shop) is a skincare and personal care brand from Pune, known for its soaps, face washes and body care. It sells on its own website and on marketplaces and quick commerce apps, including Amazon, Flipkart, Nykaa, BigBasket and Swiggy Instamart. PREMPAN has run its warehousing and fulfilment since 2024.
+[Gharsoap](https://gharsoaps.shop) is a skincare and personal care brand from Pune, known for its soaps, face washes and body care. It sells on its own website and on marketplaces and quick commerce apps, including Amazon, Flipkart, Nykaa, BigBasket and Swiggy Instamart. PREMPAN has run its warehousing and fulfilment since 2024. Today we handle about 9.9 lakh orders and dispatches a month for Gharsoap.
 
 ## The challenge
 

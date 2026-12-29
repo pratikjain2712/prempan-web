@@ -19,7 +19,7 @@ related:
   - guides/3pl-returns-handling
 ---
 
-Blinkit is a leading quick commerce platform, delivering groceries and essentials in minutes from dark stores across Indian cities. PREMPAN has run dark store operations for Blinkit since 2024.
+Blinkit is a leading quick commerce platform, delivering groceries and essentials in minutes from dark stores across Indian cities. PREMPAN has run dark store operations for Blinkit since 2024. Today we handle about 66,000 orders a month for Blinkit.
 
 ## The challenge
 

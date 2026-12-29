@@ -19,7 +19,7 @@ related:
   - case-studies/colornow
 ---
 
-Proads is a professional hair colour and hair care brand that sells to salons, distributors and online shoppers. PREMPAN has run its warehousing and fulfilment since 2026.
+Proads is a professional hair colour and hair care brand that sells to salons, distributors and online shoppers. PREMPAN has run its warehousing and fulfilment since 2026. Today we handle about 30,000 orders and dispatches a month for Proads.
 
 ## The challenge
 

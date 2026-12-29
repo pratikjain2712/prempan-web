@@ -19,7 +19,7 @@ related:
   - case-studies/blinkit
 ---
 
-Zepto is one of India's largest quick commerce platforms, delivering groceries and daily essentials in minutes from a network of dark stores. PREMPAN has run dark store operations for Zepto since 2024.
+Zepto is one of India's largest quick commerce platforms, delivering groceries and daily essentials in minutes from a network of dark stores. PREMPAN has run dark store operations for Zepto since 2024. Today we handle about 50,000 orders a month for Zepto.
 
 ## The challenge
 

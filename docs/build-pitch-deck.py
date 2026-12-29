@@ -62,7 +62,7 @@ notes(s,'Introduce PREMPAN in one line: we run the warehouse so the brand can fo
 s=new(PAPER); h2(s,'One partner from the factory gate to your customer',NIGHT,1300)
 text(s,128,330,1250,220,'PREMPAN stores your stock, picks and packs your orders, and ships them to distributors, marketplaces, quick commerce dark stores and customers. You focus on selling. We run the warehouse.',40,FOGL,ls=1.25)
 rect(s,128,760,1664,2,NIGHT)
-for i,(b,t) in enumerate([('Pune','Head office and warehouse in Dhayari'),('14 brands','Trust us with their stock today'),('Since 2023','Our longest-running client relationships'),('[__] sq ft','Of storage space')]):
+for i,(b,t) in enumerate([('Pune','Head office and warehouse in Dhayari'),('14 brands','Trust us with their stock, some since 2023'),('14 lakh','Orders and dispatches a month, approx.'),('[__] sq ft','Of storage space')]):
     x=128+i*416; text(s,x,792,390,70,b,56,NIGHT,True,ls=1.0); text(s,x,872,360,80,t,24,FOGL)
 notes(s,'Fill in the warehouse size before sending.')
 
@@ -149,4 +149,4 @@ for i,(h,v) in enumerate(info):
     x=128+(i%2)*450; y=560+(i//2)*200
     text(s,x,y,420,40,h,26,SOD,True); text(s,x,y+44,420,160,v.split('\n'),34,PAPER,ls=1.3)
 prs.core_properties.title='PREMPAN: warehousing and fulfilment'
-out='/home/user/vector-call-assist/PREMPAN-pitch-deck.pptx'; prs.save(out); print(out)
+out='/home/user/vector-call-assist/prempan-v3/docs/PREMPAN-pitch-deck.pptx'; prs.save(out); print(out)

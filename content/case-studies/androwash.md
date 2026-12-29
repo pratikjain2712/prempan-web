@@ -19,7 +19,7 @@ related:
   - case-studies/bhs-pharma
 ---
 
-Androwash makes medical equipment and wash kits used by fertility clinics. PREMPAN has handled its warehousing, C&F and fulfilment since 2023.
+Androwash makes medical equipment and wash kits used by fertility clinics. PREMPAN has handled its warehousing, C&F and fulfilment since 2023. Today we handle about 110 dispatches a month for Androwash.
 
 ## The challenge
 

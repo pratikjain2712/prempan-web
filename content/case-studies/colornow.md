@@ -19,7 +19,7 @@ related:
   - case-studies/proads
 ---
 
-ColorNow is a hair colour brand. PREMPAN has run its warehousing and fulfilment since 2026.
+ColorNow is a hair colour brand. PREMPAN has run its warehousing and fulfilment since 2026. Today we handle about 30,000 orders and dispatches a month for ColorNow.
 
 ## The challenge
 

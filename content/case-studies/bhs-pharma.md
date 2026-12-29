@@ -19,7 +19,7 @@ related:
   - case-studies/androwash
 ---
 
-BHS Pharma is a pharmaceutical business. PREMPAN has handled its warehousing, C&F and distribution since 2023.
+BHS Pharma is a pharmaceutical business. PREMPAN has handled its warehousing, C&F and distribution since 2023. Today we handle about 30,000 dispatches a month for BHS Pharma.
 
 ## The challenge
 

@@ -18,7 +18,7 @@ related:
   - guides/logistics-companies-pune-what-to-compare
 ---
 
-WAAYU has worked with PREMPAN since 2026. We run pick, pack and dispatch and returns handling for it across several zones, with batch tracking on everything that moves.
+WAAYU has worked with PREMPAN since 2026. We run pick, pack and dispatch and returns handling for it across several zones, with batch tracking on everything that moves. Today we handle about 15,000 orders a month for WAAYU.
 
 ## The challenge
 

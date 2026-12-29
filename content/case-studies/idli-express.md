@@ -18,7 +18,7 @@ related:
   - guides/godown-to-3pl
 ---
 
-Idli Express has worked with PREMPAN since 2023. We store its stock and pick, pack and dispatch its orders, with every batch tracked.
+Idli Express has worked with PREMPAN since 2023. We store its stock and pick, pack and dispatch its orders, with every batch tracked. Today we handle about 45,000 orders and dispatches a month for Idli Express.
 
 ## The challenge
 

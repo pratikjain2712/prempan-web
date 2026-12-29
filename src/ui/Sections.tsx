@@ -378,6 +378,7 @@ function BrandWall() {
         <li className="wall-head" style={{ ['--i' as string]: 0 }}>
           <span className="wall-chip">Our clients</span>
           <h2 id="brands-t">Brands across FMCG, beauty, food and pharma trust us with their stock</h2>
+          <p className="wall-total">About 14 lakh orders and dispatches a month, across 14 brands.</p>
           <a className="wall-next" href={pageHref('contact')}>
             Your brand next
           </a>

@@ -19,7 +19,7 @@ related:
   - case-studies/sknpop
 ---
 
-Poppik is a colour cosmetics brand making kajal, eyeliners, lipsticks and nail paints. PREMPAN has run its warehousing and fulfilment since 2026.
+Poppik is a colour cosmetics brand making kajal, eyeliners, lipsticks and nail paints. PREMPAN has run its warehousing and fulfilment since 2026. Today we handle about 30,000 orders and dispatches a month for Poppik.
 
 ## The challenge
 

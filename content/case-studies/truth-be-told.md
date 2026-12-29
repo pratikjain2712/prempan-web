@@ -19,7 +19,7 @@ related:
   - case-studies/avimee-herbal
 ---
 
-Truth Be Told is a plant-based, Ayurvedic personal care brand from Maharashtra, packed in glass and paper. PREMPAN has run its warehousing and fulfilment since 2026.
+Truth Be Told is a plant-based, Ayurvedic personal care brand from Maharashtra, packed in glass and paper. PREMPAN has run its warehousing and fulfilment since 2026. Today we handle about 30,000 orders and dispatches a month for Truth Be Told.
 
 ## The challenge
 
